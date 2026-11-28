@@ -1,100 +1,4 @@
 {
-  "https://www.nytimes.com/2026/09/28/business/nvidia-stock-buyback.html": {
-    "title": "Nvidia Adds $150 Billion to Massive Stock Buyback, the Largest Ever",
-    "source": "rss.nytimes.com",
-    "published_at": "Mon, 28 Sep 2026 14:41:14 +0000",
-    "processed_at": "2026-09-28T14:54:13.998148",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/27/us/politics/trump-amodei-anthropic-artificial-intelligence.html": {
-    "title": "Dario Amodei of Anthropic to Dine With Trump at White House",
-    "source": "rss.nytimes.com",
-    "published_at": "Sun, 27 Sep 2026 22:12:24 +0000",
-    "processed_at": "2026-09-28T14:54:14.070520",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.businessofapps.com/marketplace/growth-marketing/": {
-    "title": "Top Growth Marketing Agencies (2026) - Business of Apps",
-    "source": "Google News Search",
-    "published_at": "Thu, 24 Sep 2026 07:00:00 GMT",
-    "processed_at": "2026-09-28T14:54:30.239994",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.citybiz.co/article/908053/warschawski-selected-as-marketing-agency-for-beards-hill-liquors-to-elevate-brand-and-digital-presence/": {
-    "title": "Warschawski Selected as Marketing Agency for Beards Hill Liquors to Elevate Brand and Digital Presence - citybiz",
-    "source": "Google News Search",
-    "published_at": "Wed, 23 Sep 2026 14:45:50 GMT",
-    "processed_at": "2026-09-28T14:54:30.625884",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMia0FVX3lxTE5DSVN5TndyOE9IYmtyUnBOdjBSNnplMkUtaXRfa0QtYV9mVWJRd3MweUFaTDdmM1VIREt4MUhqS2tGbjRlLXlCTHdzRDF3TGJ1RjJsWnRTY0NEX1ZkV1FsV2M5U0pxSEExbk1Z?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "The Psychology of Almost There - thewisemarketer.com",
-    "source": "Google News Search",
-    "published_at": "Fri, 25 Sep 2026 12:15:56 GMT",
-    "processed_at": "2026-09-28T14:54:30.756377",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://myhfa.org/blog/keeping-top-talent-what-todays-workforce-really-wants/": {
-    "title": "Keeping Top Talent: What Today’s Workforce Really Wants - Home Furnishings Association",
-    "source": "Google News Search",
-    "published_at": "Mon, 28 Sep 2026 04:37:54 GMT",
-    "processed_at": "2026-09-28T14:54:31.005949",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.claconnect.com/en/resources/blogs/real-estate/how-new-irs-guidance-may-affect-real-estate-benefit-strategies": {
-    "title": "How New IRS Guidance May Affect Real Estate Benefit Strategies - CLA (CliftonLarsonAllen)",
-    "source": "Google News Search",
-    "published_at": "Mon, 28 Sep 2026 14:20:16 GMT",
-    "processed_at": "2026-09-28T14:54:31.279904",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nature.com/articles/s41372-026-02913-5": {
-    "title": "Randomized pilot study comparing standard vs high-calorie feeding in infants with Neonatal Opioid Withdrawal Syndrome - Nature",
-    "source": "Google News Search",
-    "published_at": "Mon, 28 Sep 2026 09:30:03 GMT",
-    "processed_at": "2026-09-28T14:54:32.590605",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.tycoonstory.com/business-jargon/": {
-    "title": "Business Jargon: 75 Terms, Meanings & Examples 2026 - Tycoonstory Media",
-    "source": "Google News Search",
-    "published_at": "Sat, 26 Sep 2026 05:52:25 GMT",
-    "processed_at": "2026-09-28T14:54:33.272323",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.hostinger.com/my/tutorials/ai-tools-for-social-media/": {
-    "title": "7 best AI tools for social media in 2026 - Hostinger",
-    "source": "Google News Search",
-    "published_at": "Fri, 25 Sep 2026 13:34:25 GMT",
-    "processed_at": "2026-09-28T14:54:43.380601",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.techtarget.com/enterprise-software/tip/Top-8-knowledge-base-products-in-2023": {
-    "title": "Top 8 customer support knowledge base software platforms - TechTarget",
-    "source": "Google News Search",
-    "published_at": "Tue, 22 Sep 2026 07:00:00 GMT",
-    "processed_at": "2026-09-28T14:54:43.697187",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.financemagnates.com/thought-leadership/broker-growth-strategies-free-webinar/": {
-    "title": "Broker Growth Strategies: Free Webinar with Devexperts - Finance Magnates",
-    "source": "Google News Search",
-    "published_at": "Mon, 28 Sep 2026 11:45:32 GMT",
-    "processed_at": "2026-09-28T14:54:44.350153",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/09/28/technology/openai-astra-safety.html": {
     "title": "OpenAI Says It Will Not Release Newest Astra A.I. Model Over Safety Concerns",
     "source": "rss.nytimes.com",
@@ -4764,6 +4668,38 @@
     "source": "www.marketingbrew.com",
     "published_at": "Tue, 24 Nov 2026 18:42:58 +0000",
     "processed_at": "2026-11-27T17:10:32.384023",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.streetinsider.com/ACCESS+Newswire/Qrvey+Launches+Monetization+Lab+to+Help+SaaS+Companies+Quantify+the+Revenue+Impact+of+Embedded+Analytics/27393553.html": {
+    "title": "Qrvey Launches Monetization Lab to Help SaaS Companies Quantify the Revenue Impact of Embedded Analytics - StreetInsider",
+    "source": "Google News Search",
+    "published_at": "Tue, 24 Nov 2026 20:13:04 GMT",
+    "processed_at": "2026-11-28T15:57:12.328437",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.team-bhp.com/news/hmsi-prioritise-dealer-margins-and-customer-retention": {
+    "title": "HMSI to prioritise dealer margins and customer retention - Team-BHP",
+    "source": "Google News Search",
+    "published_at": "Fri, 27 Nov 2026 13:45:48 GMT",
+    "processed_at": "2026-11-28T15:57:15.480559",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://kalkinemedia.com/us/news/market-updates/can-qnity-electronics-nyseq-strengthen-customer-retention": {
+    "title": "Can Qnity Electronics (NYSE:Q) Strengthen Customer Retention? - Kalkine Media",
+    "source": "Google News Search",
+    "published_at": "Wed, 25 Nov 2026 22:09:00 GMT",
+    "processed_at": "2026-11-28T15:57:15.805477",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.digitaljournal.com/article/qa-ai-agents-are-changing-customer-service-but-can-businesses-trust-what-they-know/": {
+    "title": "Q&A: AI agents are changing customer service, but can businesses trust what they know? - Digital Journal",
+    "source": "Google News Search",
+    "published_at": "Tue, 24 Nov 2026 20:10:39 GMT",
+    "processed_at": "2026-11-28T15:57:28.405501",
     "status": "ignored",
     "telegram_message_id": null
   }
