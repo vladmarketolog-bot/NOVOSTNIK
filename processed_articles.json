@@ -1,124 +1,4 @@
 {
-  "https://www.nytimes.com/2026/09/29/us/politics/ai-trump-meta-microsoft-openai.html": {
-    "title": "At A.I. Event, Trump Asks Meta, OpenAI and Microsoft to Make Safety Decisions Themselves",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 29 Sep 2026 23:20:44 +0000",
-    "processed_at": "2026-09-30T13:18:19.084877",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/29/technology/openai-warnings-security.html": {
-    "title": "OpenAI Ignored Employees’ Warnings About Safely Testing A.I. Models",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 29 Sep 2026 22:53:40 +0000",
-    "processed_at": "2026-09-30T13:18:19.179794",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/29/technology/openai-dots-ai-agents.html": {
-    "title": "OpenAI Unveils Dots, New A.I. Agents to Rival Meta’s Muse",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 29 Sep 2026 18:29:40 +0000",
-    "processed_at": "2026-09-30T13:18:19.276144",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/30/technology/personaltech/how-to-listen-to-your-favorite-music-online-or-off-the-grid.html": {
-    "title": "How to Listen to Your Favorite Music, Online or Off the Grid",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 30 Sep 2026 09:03:07 +0000",
-    "processed_at": "2026-09-30T13:18:19.364978",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/30/technology/william-draper-dead.html": {
-    "title": "He Was a Tech Investor Before There Was a Silicon Valley",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 30 Sep 2026 09:02:28 +0000",
-    "processed_at": "2026-09-30T13:18:19.441420",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/30/technology/meta-ai-data-centers-taxes.html": {
-    "title": "How Meta Uses A.I. Data Centers to Avoid Billions in Federal Taxes",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 30 Sep 2026 09:00:48 +0000",
-    "processed_at": "2026-09-30T13:18:19.536975",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/29/science/ukraine-science-academy-russia-attack.html": {
-    "title": "Ukrainian Science Academy, Struck by Drone, Played Key Role in Research",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 29 Sep 2026 19:55:20 +0000",
-    "processed_at": "2026-09-30T13:18:19.662464",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/29/us/anthropic-claude-morals-ai.html": {
-    "title": "Is Claude Conscious? Inside Anthropic’s Quest to Instill Morality Into Its A.I. Models",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 30 Sep 2026 00:09:48 +0000",
-    "processed_at": "2026-09-30T13:18:19.755171",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.forbes.com/sites/shephyken/2026/09/29/former-chick-fil-a-leader-says-stop-chasing-new-customers-and-focus-on-retention/": {
-    "title": "Former Chick-Fil-A Leader Says Stop Chasing New Customers And Focus On Retention - Forbes",
-    "source": "Google News Search",
-    "published_at": "Tue, 29 Sep 2026 16:25:10 GMT",
-    "processed_at": "2026-09-30T13:19:15.370505",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://vocal.media/01/why-strategic-email-marketing-is-the-essential-retention-engine-for-uk-brands-in-2026": {
-    "title": "Why Strategic Email Marketing Is the Essential Retention Engine for UK Brands in 2026 - Vocal",
-    "source": "Google News Search",
-    "published_at": "Wed, 30 Sep 2026 09:30:03 GMT",
-    "processed_at": "2026-09-30T13:19:53.852626",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.benefitnews.com/news/ceos-share-advice-for-hr-strategy-employee-retention-in-2027-part-1": {
-    "title": "CEOs share advice for HR strategy, employee retention in 2027, part 1 - Employee Benefit News",
-    "source": "Google News Search",
-    "published_at": "Tue, 29 Sep 2026 16:56:22 GMT",
-    "processed_at": "2026-09-30T13:19:54.167544",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://riograndeguardian.com/premium/stacker/stories/the-new-meaning-of-staying-put-as-job-tenures-rebound,85490?": {
-    "title": "The new meaning of staying put as job tenures rebound - Rio Grande Guardian",
-    "source": "Google News Search",
-    "published_at": "Mon, 28 Sep 2026 16:30:04 GMT",
-    "processed_at": "2026-09-30T13:19:54.700624",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.sas.com/es_mx/insights/articles/analytics/insurance-customer-retention-in-the-ai-age.html": {
-    "title": "Insurance customer retention in the AI age - SAS: Data and AI Solutions",
-    "source": "Google News Search",
-    "published_at": "Tue, 29 Sep 2026 14:58:58 GMT",
-    "processed_at": "2026-09-30T13:19:55.528156",
-    "status": "posted",
-    "telegram_message_id": 151
-  },
-  "https://www.franchisetimes.com/franchise_news/mountain-mike-s-cmo-sees-untapped-potential-in-local-marketing-activations/article_707fe9c8-84d6-49f0-92a3-0d8cdeb79301.html": {
-    "title": "Mountain Mike’s CMO Sees ‘Untapped Potential’ in Local Marketing Activations - franchisetimes.com",
-    "source": "Google News Search",
-    "published_at": "Tue, 29 Sep 2026 21:15:00 GMT",
-    "processed_at": "2026-09-30T13:19:55.533269",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.analyticsinsight.net/ampstories/business/key-marketing-formulas-to-measure-your-results": {
-    "title": "Key Marketing Formulas to Measure Your Results - Analytics Insight",
-    "source": "Google News Search",
-    "published_at": "Tue, 29 Sep 2026 14:35:02 GMT",
-    "processed_at": "2026-09-30T13:19:55.539372",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/09/30/technology/openai-brockman-super-pac-leading-the-future.html": {
     "title": "OpenAI’s Greg Brockman Backs Out of Second $25 Million Donation to A.I. Super PAC",
     "source": "rss.nytimes.com",
@@ -4604,6 +4484,94 @@
     "source": "neilpatel.com",
     "published_at": "Wed, 25 Nov 2026 20:00:00 +0000",
     "processed_at": "2026-11-29T15:56:27.331430",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/11/30/business/nvidia-compliance-officer-chips.html": {
+    "title": "Nvidia Tightens Chip Controls With Chief Compliance Officer and Tracking Software",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 30 Nov 2026 16:08:48 +0000",
+    "processed_at": "2026-11-30T19:49:49.733592",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/11/30/podcasts/the-daily/ai-gemini-schools-remove-google-search.html": {
+    "title": "Why A.I. Is Pitting Schools Against Google",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 30 Nov 2026 15:11:32 +0000",
+    "processed_at": "2026-11-30T19:49:49.799355",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.businessofapps.com/podcasts/japanese-app-users-buy-slower-but-stay-longer-with-allen-park-global-partnership-manager-at-aix/": {
+    "title": "284: “Japanese app users buy slower but stay longer” with Allen Park, Global Partnership Manager at AIX - Business of Apps",
+    "source": "Google News Search",
+    "published_at": "Mon, 30 Nov 2026 11:05:46 GMT",
+    "processed_at": "2026-11-30T19:56:05.487417",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://blog.startupstash.com/7-practical-ways-to-reduce-customer-churn-and-build-sustainable-growth-a5a38b2b75ba": {
+    "title": "7 Practical Ways to Reduce Customer Churn And Build Sustainable Growth | by Shray Talks | Nov, 2026 - Startup Stash",
+    "source": "Google News Search",
+    "published_at": "Sun, 29 Nov 2026 19:46:01 GMT",
+    "processed_at": "2026-11-30T19:56:08.916696",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://dataconomy.com/2026/11/30/building-a-b2b-lifecycle-strategy-how-hubspot-and-marketo-power-long-term-customer-retention/": {
+    "title": "Building a B2B lifecycle strategy: how HubSpot and Marketo power long-term customer retention - Dataconomy",
+    "source": "Google News Search",
+    "published_at": "Mon, 30 Nov 2026 10:55:23 GMT",
+    "processed_at": "2026-11-30T19:56:09.387983",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.customerexperiencedive.com/news/red-lobster-turns-transaction-data-into-customer-insights/875371/": {
+    "title": "How Red Lobster turns transaction data into customer insights - CX Dive",
+    "source": "Google News Search",
+    "published_at": "Mon, 30 Nov 2026 13:41:15 GMT",
+    "processed_at": "2026-11-30T19:56:22.370780",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://martech.org/predictive-triggers-for-lifecycle-automation/": {
+    "title": "Lifecycle automation 2.0: Using predictive triggers instead of static journeys - MarTech",
+    "source": "Google News Search",
+    "published_at": "Mon, 30 Nov 2026 15:15:16 GMT",
+    "processed_at": "2026-11-30T19:56:22.424288",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.businessofapps.com/marketplace/growth-marketing/": {
+    "title": "Top Growth Marketing Agencies (2026) - Business of Apps",
+    "source": "Google News Search",
+    "published_at": "Fri, 27 Nov 2026 08:00:00 GMT",
+    "processed_at": "2026-11-30T19:56:22.455434",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.mckinsey.com/industries/retail/our-insights/state-of-fashion": {
+    "title": "State of Fashion 2027: Designing the next wave of growth - McKinsey & Company",
+    "source": "Google News Search",
+    "published_at": "Mon, 30 Nov 2026 00:00:00 GMT",
+    "processed_at": "2026-11-30T19:56:38.563699",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://progressivegrocer.com/giant-eagle-eyes-growth-beyond-traditional-merchandising-glp-1-shoppers": {
+    "title": "Giant Eagle Eyes Growth Beyond Traditional Merchandising for GLP-1 Shoppers - Progressive Grocer",
+    "source": "Google News Search",
+    "published_at": "Mon, 30 Nov 2026 13:19:57 GMT",
+    "processed_at": "2026-11-30T19:56:39.830649",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://securityboulevard.com/2026/11/your-vertical-saas-product-is-profitable-today-can-it-survive-an-ai-native-competitor-in-2027/": {
+    "title": "Your Vertical SaaS Product Is Profitable Today. Can It Survive an AI-Native Competitor in 2027? - Security Boulevard",
+    "source": "Google News Search",
+    "published_at": "Mon, 30 Nov 2026 14:59:50 GMT",
+    "processed_at": "2026-11-30T19:56:39.898875",
     "status": "ignored",
     "telegram_message_id": null
   }
