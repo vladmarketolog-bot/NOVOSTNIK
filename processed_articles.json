@@ -1,124 +1,4 @@
 {
-  "https://www.nytimes.com/2026/09/30/technology/openai-brockman-super-pac-leading-the-future.html": {
-    "title": "OpenAI’s Greg Brockman Backs Out of Second $25 Million Donation to A.I. Super PAC",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 30 Sep 2026 22:27:26 +0000",
-    "processed_at": "2026-10-01T14:08:18.485701",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/30/business/media/google-hollywood-krya-sedgwick.html": {
-    "title": "Google Wants Hollywood to Stop Being So Afraid of Technology",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 30 Sep 2026 21:18:56 +0000",
-    "processed_at": "2026-10-01T14:08:18.587825",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/30/technology/ftc-openai-anthropic-investigation.html": {
-    "title": "F.T.C. Investigates OpenAI and Anthropic Over Potential Consumer Harms",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 30 Sep 2026 19:26:02 +0000",
-    "processed_at": "2026-10-01T14:08:18.683631",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/01/podcasts/hard-fork-whats-next.html": {
-    "title": "What’s Next for ‘Hard Fork’?",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 01 Oct 2026 11:00:22 +0000",
-    "processed_at": "2026-10-01T14:08:18.784130",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/01/climate/data-center-pollution-study-pennsylvania.html": {
-    "title": "When Data Centers Cluster Together, How Dirty Are They? One County Wants Answers.",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 01 Oct 2026 09:02:57 +0000",
-    "processed_at": "2026-10-01T14:08:18.871923",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/09/30/technology/google-gemini-4-argon-ai-safety.html": {
-    "title": "Google Releases New Gemini Model With Guardrails Amid A.I. Safety Debate",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 30 Sep 2026 20:24:33 +0000",
-    "processed_at": "2026-10-01T14:08:18.967979",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://neilpatel.com/blog/ai-visibility-myths-data/": {
-    "title": "AI Visibility at Scale: Learning From 9M Prompts and 400+ Enterprise Brands",
-    "source": "neilpatel.com",
-    "published_at": "Wed, 30 Sep 2026 16:00:00 +0000",
-    "processed_at": "2026-10-01T14:08:19.041325",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.aol.ca/articles/upswell-marketing-expands-executive-leadership-120000000.html": {
-    "title": "UpSwell Marketing Expands Executive Leadership with New Digital Strategy and Technology Appointments - AOL.ca",
-    "source": "Google News Search",
-    "published_at": "Wed, 30 Sep 2026 12:01:53 GMT",
-    "processed_at": "2026-10-01T14:09:49.294530",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.hrmorning.com/articles/employee-retention-strategies-mid-market/": {
-    "title": "Employee Retention Strategies: 5 That Work When You Can’t Pay More - HRMorning",
-    "source": "Google News Search",
-    "published_at": "Wed, 30 Sep 2026 16:09:14 GMT",
-    "processed_at": "2026-10-01T14:11:14.434705",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.entrepreneur.com/building-a-business/what-a-simple-tie-taught-me-about-winning-customers-for-life": {
-    "title": "What a Simple Tie Taught Me About Winning Customers for Life - entrepreneur.com",
-    "source": "Google News Search",
-    "published_at": "Thu, 01 Oct 2026 14:02:05 GMT",
-    "processed_at": "2026-10-01T14:11:15.528009",
-    "status": "posted",
-    "telegram_message_id": 152
-  },
-  "https://wingify.com/blog/the-relevance-loop-wingz-agentic-ai/": {
-    "title": "The Relevance Loop: How Wingz Runs It for You",
-    "source": "vwo.com",
-    "published_at": "Tue, 29 Sep 2026 08:22:28 +0000",
-    "processed_at": "2026-10-01T14:11:15.535680",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://pulse2.com/outersignal-raises-22-million-series-a-to-expand-agentic-customer-personalization-platform/": {
-    "title": "OuterSignal Raises $22 Million Series A To Expand Agentic Customer Personalization Platform - pulse2.com",
-    "source": "Google News Search",
-    "published_at": "Wed, 30 Sep 2026 10:14:50 GMT",
-    "processed_at": "2026-10-01T14:11:15.542839",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.citybiz.co/article/911491/upswell-marketing-names-tony-hobley-chief-digital-strategy-officer-and-maureen-moran-cto/": {
-    "title": "UpSwell Marketing Names Tony Hobley Chief Digital & Strategy Officer and Maureen Moran CTO - citybiz",
-    "source": "Google News Search",
-    "published_at": "Wed, 30 Sep 2026 13:18:47 GMT",
-    "processed_at": "2026-10-01T14:11:15.549930",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://wingify.com/blog/insights-into-action-wingz-ai/": {
-    "title": "Turn Insights Into Action: How Wingz AI Closes the Loop",
-    "source": "vwo.com",
-    "published_at": "Thu, 01 Oct 2026 08:27:48 +0000",
-    "processed_at": "2026-10-01T14:11:15.557024",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://biz.chosun.com/en/en-it/2026/10/01/LFFNBNZCQRCV7HVT5OOKAMDIUY/": {
-    "title": "HyperM Korea merges with Roots & Wings to expand AI-driven marketing - CHOSUNBIZ - biz.chosun.com",
-    "source": "Google News Search",
-    "published_at": "Thu, 01 Oct 2026 08:30:00 GMT",
-    "processed_at": "2026-10-01T14:11:15.564006",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/01/business/changpeng-zhao-binance.html": {
     "title": "Inside Binance Founder Changpeng Zhao’s Life After Prison",
     "source": "rss.nytimes.com",
@@ -4572,6 +4452,126 @@
     "source": "Google News Search",
     "published_at": "Mon, 30 Nov 2026 14:59:50 GMT",
     "processed_at": "2026-11-30T19:56:39.898875",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html": {
+    "title": "Restricted Nvidia Chips Found at Firms in China Linked to Alice Huang",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 02 Dec 2026 00:50:42 +0000",
+    "processed_at": "2026-12-02T03:47:06.051534",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html": {
+    "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 02 Dec 2026 03:01:51 +0000",
+    "processed_at": "2026-12-02T03:47:06.115123",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html": {
+    "title": "Nvidia’s Jensen Huang Tells Congress He Doesn’t Think He Revealed Secrets During Affair",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 02 Dec 2026 03:20:15 +0000",
+    "processed_at": "2026-12-02T03:47:06.200681",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/01/technology/tacit-ai-dictation.html": {
+    "title": "The Next Way to Talk to A.I. Might Be Not Talking at All",
+    "source": "rss.nytimes.com",
+    "published_at": "Tue, 01 Dec 2026 10:03:57 +0000",
+    "processed_at": "2026-12-02T03:47:06.272413",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/01/technology/openai-foundation-largest-charity.html": {
+    "title": "OpenAI’s Nonprofit Becomes Largest U.S. Charity, With $167 Billion",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 02 Dec 2026 01:45:42 +0000",
+    "processed_at": "2026-12-02T03:47:06.369983",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/01/technology/ai-agents-black-friday.html": {
+    "title": "Who Used A.I. Agents to Shop Over Black Friday? Hardly Anyone.",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 02 Dec 2026 02:45:54 +0000",
+    "processed_at": "2026-12-02T03:47:06.467180",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/01/science/ai-encryption-anthorpic-crack-code.html": {
+    "title": "A.I. Hasn’t Cracked Encryption Yet. But It’s Getting Closer.",
+    "source": "rss.nytimes.com",
+    "published_at": "Tue, 01 Dec 2026 16:47:02 +0000",
+    "processed_at": "2026-12-02T03:47:06.553583",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/01/business/ford-germany-automobiles-cologne.html": {
+    "title": "Ford Plans to Stop Making Cars in Germany After Almost a Century",
+    "source": "rss.nytimes.com",
+    "published_at": "Tue, 01 Dec 2026 17:41:01 +0000",
+    "processed_at": "2026-12-02T03:47:06.656586",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/11/30/us/college-board-hacked-data-ai.html": {
+    "title": "College Board Says Hackers Used A.I. Tool to Access Student Accounts",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 30 Nov 2026 22:12:39 +0000",
+    "processed_at": "2026-12-02T03:47:06.774183",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/coworking-with-brennan-white?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Coworking with Brennan White",
+    "source": "www.marketingbrew.com",
+    "published_at": "Mon, 30 Nov 2026 18:03:15 +0000",
+    "processed_at": "2026-12-02T03:47:14.977591",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://neilpatel.com/blog/ubersuggest-vs-semrush/": {
+    "title": "Ubersuggest vs. Semrush vs. Ahrefs: Which SEO Tool Is Best?",
+    "source": "neilpatel.com",
+    "published_at": "Mon, 23 Nov 2026 20:00:00 +0000",
+    "processed_at": "2026-12-02T03:47:42.406557",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://neilpatel.com/blog/right-keywords-seo/": {
+    "title": "Keyword Ranking: How to Track and Improve SEO Performance",
+    "source": "neilpatel.com",
+    "published_at": "Sat, 21 Nov 2026 20:00:00 +0000",
+    "processed_at": "2026-12-02T03:48:03.840636",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://neilpatel.com/blog/local-seo-checker/": {
+    "title": "Local SEO Checker: See Where You Rank on Google Maps at Every Point Around Your Business",
+    "source": "neilpatel.com",
+    "published_at": "Wed, 18 Nov 2026 20:00:00 +0000",
+    "processed_at": "2026-12-02T03:48:27.139984",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://insideretail.asia/2026/11/27/the-quiet-rebrand-that-tripled-conserving-beautys-customer-retention/": {
+    "title": "The quiet rebrand that tripled Conserving Beauty’s customer retention - Inside Retail Asia",
+    "source": "Google News Search",
+    "published_at": "Fri, 27 Nov 2026 02:09:31 GMT",
+    "processed_at": "2026-12-02T03:48:58.808597",
+    "status": "posted",
+    "telegram_message_id": 201
+  },
+  "https://www.housingwire.com/videos/onity-nonqm-ai-retention-growth/": {
+    "title": "Onity Mortgage’s next chapter: Andy Peach on non-QM growth, AI and customer retention - HousingWire",
+    "source": "Google News Search",
+    "published_at": "Mon, 30 Nov 2026 16:26:29 GMT",
+    "processed_at": "2026-12-02T03:48:58.813113",
     "status": "ignored",
     "telegram_message_id": null
   }
