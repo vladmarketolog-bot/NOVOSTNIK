@@ -1,124 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/05/world/asia/south-korea-ai-humanoid-robot-park.html": {
-    "title": "The Humanoid Robot Future Has Arrived at a South Korean Park. Sort of.",
-    "source": "rss.nytimes.com",
-    "published_at": "Mon, 05 Oct 2026 12:57:32 +0000",
-    "processed_at": "2026-10-05T15:30:45.076824",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/05/business/energy-environment/tandem-solar-panels-us-china.html": {
-    "title": "US Solar Panel Makers Try to Catch China With a Big Leap in Technology",
-    "source": "rss.nytimes.com",
-    "published_at": "Mon, 05 Oct 2026 15:05:39 +0000",
-    "processed_at": "2026-10-05T15:30:45.169723",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/05/science/consciousness-brain-babies.html": {
-    "title": "Are Babies Conscious?",
-    "source": "rss.nytimes.com",
-    "published_at": "Mon, 05 Oct 2026 15:12:12 +0000",
-    "processed_at": "2026-10-05T15:30:45.250869",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/04/us/manslaughter-conviction-overturned-ai-video-statement.html": {
-    "title": "Court Tosses ​​Sentence After A.I. Video of Victim ‘Forgiving’ His Killer Is Played",
-    "source": "rss.nytimes.com",
-    "published_at": "Sun, 04 Oct 2026 21:04:45 +0000",
-    "processed_at": "2026-10-05T15:30:45.335399",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMimgFBVV95cUxONFNxY3pFMzY2VTBGZE1jTURMamRhRks2RUl2WnNOdm4zS252a1c0NmQ3b2NZTm5hWkt5NDQxbXk2MkZyZTFPVndpLUhRLWtYT1FIWW0ydnlyU0FSVHl1SW9UMkprby1RazhKM2FXcFIzQmhZT1VZS3pqWk1nZmFWTHBRNTZmNUcxemk1YlI5RHBfT29hS2VxUjV3?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "AppNava raises $2.3M to predict mobile app users' future value - Dealroom",
-    "source": "Google News Search",
-    "published_at": "Mon, 05 Oct 2026 13:11:38 GMT",
-    "processed_at": "2026-10-05T15:30:45.466707",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRHZsSkRQb1BXc1h6Ul9WVDYxT1RORDRLU2xHY0xsSG9JTmRoMk5SMm5RUXJ6X2FRUlltQzdpYXhXVG9jZTNkd3d6SnE3TGxMYzBLZTAxUkZoWEplaEg0TVQwSjZhU0lFT0g0c01tVVZHLTJlN0otZVRBZEt4VXJhVWxOUHRjMUVyTTRrVmFn?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "TSB and Coventry make further rate increases - Mortgage Strategy",
-    "source": "Google News Search",
-    "published_at": "Mon, 05 Oct 2026 11:14:11 GMT",
-    "processed_at": "2026-10-05T15:30:45.591825",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB4N0liaHgxTlZ5aEtKcnNYb29DVUVWWjMtU0hPRVJpQ3ExaE96b0ZDUnprNWZZNS0tWWZPTUlqT05BNUo4TGVoc3lmXzA5NFgxNXhlVzliMzdDMmQxVFRHWkxR?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Episode 63: Beyond the Marketplace – Jeff Frost on DoorDash Direct - PMQ Pizza",
-    "source": "Google News Search",
-    "published_at": "Tue, 29 Sep 2026 20:42:49 GMT",
-    "processed_at": "2026-10-05T15:30:45.729973",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMibEFVX3lxTE5FdnZVNmk4cTJ6a2ZwNlZyTG9LRmJLc25mR1gyLUFIRXdYLUtKaEFEZlo4UHpMVER5N1k5ckptbTJxUU1RSnBncGlqdEgxbmw5d2FTcmFmc2Mxc0dubjloblA0dGxRdm1vVXBKVg?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Top Mobile Marketing Companies (2026) - Business of Apps",
-    "source": "Google News Search",
-    "published_at": "Thu, 01 Oct 2026 07:00:00 GMT",
-    "processed_at": "2026-10-05T15:30:45.872529",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMixgFBVV95cUxQV0xQZjNXMVl1TGJHRWk0YWU5dVZ6RnhZVjVEdE9QbzZEWVRIMmlXWXNvTFctSlRvMmx2WjdhYWw2NVl6QTEwRlJ1VE1GeWxGNW9Qb2VnX1I2YjZzU2hxYkcxZnJlQTZId1FMTno0SmhtcjloSXhIRmNQZVNlY1hFcnBzekQ2NVRPaGcwOFIxaTZkSmc2ZUxPMFpQWFJZVmJlWTlLNEJpcXNLelBQdHFPYS1yUGh0SVAtbjFkZENaZVhON1VWN3c?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "UpSwell Marketing Names Tony Hobley Chief Digital & Strategy Officer and Maureen Moran CTO - citybiz",
-    "source": "Google News Search",
-    "published_at": "Wed, 30 Sep 2026 13:18:47 GMT",
-    "processed_at": "2026-10-05T15:30:45.999879",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiigFBVV95cUxQb2ZSZ1lYMXBhY054T1lXN1FNd0VxdnJFb2tzME9rTkZJS295TXI2eW5KSWFhNlZNS0FpLWZsVVo4a2YxaTY4U3lUX2ZCVVpOQm1lWFdxVmVYNjlCS0tmbThQZHpva0hmT2Z6b3AtaU5ldldxS0ppb2JXRzNYcG5sTXFvZ3VWX1pFU2c?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Amazon Prime's Vice President Says Loyalty Isn't a Reward - ClickZ",
-    "source": "Google News Search",
-    "published_at": "Fri, 02 Oct 2026 00:29:40 GMT",
-    "processed_at": "2026-10-05T15:30:46.151188",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMmRGREdfU0VpaC1xSy1RLWUxSUdzZ1VSOGw3R0JWT3c5NE9sN1Axbmw0eWJmTW5nZFJRSWxnZnBtSnZsS1Fjc2lKZFZJOXNTOS1SWlgzcVZCMElhLWhQNjA3MTdxemt1MWxSaE1qaGw0bUFkTXZQWWdSdWUycE55cDhn?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Employee Retention Strategies: 5 That Work When You Can’t Pay More - HRMorning",
-    "source": "Google News Search",
-    "published_at": "Wed, 30 Sep 2026 16:09:14 GMT",
-    "processed_at": "2026-10-05T15:30:46.275250",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRWpwQTJlOThlVG9DdDFZTnVvMVZ3YlRBYnU3WE5tSF9ydXBIalBBbVJYSjkxbkVNRy1YVTJ5WDFaZi1qYm9QTHVaeGdGb3FVcG9WeHh4cWt3YlRJeWVNWXlZTkNfNl9kYU1SRUxKbF84Rlh0aTNmeTBIQ3IzNVVBRTZLcXpvcTRwdUlHRS1QZVNCcW1QLUtJcU9FQmFSOHBmZHc?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "CEOs share advice for HR strategy, employee retention in 2027, part 1 - Employee Benefit News",
-    "source": "Google News Search",
-    "published_at": "Tue, 29 Sep 2026 16:56:22 GMT",
-    "processed_at": "2026-10-05T15:30:46.404402",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQnlCejZqaVdIbzVQNC1DWWt4Q0dETEFocWtzMUpJSmxtSjF6eEotd1RfX1ZELWU3WHVjbXZCbnZ1a3BpYklMNElQRWdlMlF6bUVLMnc2VlZ6MFgwTWkzRTN4VlNTVHRmVm1hRzVqcXJlbnVLcUtYUTcyNHpJSWljeTFmLVdtanRuNVltR2J3NnRYc0Y5X1ExemtGYm5mWEpoOEU4SlJUWExodw?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "State audit flags CCSD spending on recruitment, retention and district cards - KSNV",
-    "source": "Google News Search",
-    "published_at": "Fri, 02 Oct 2026 02:32:45 GMT",
-    "processed_at": "2026-10-05T15:30:46.551091",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYmRibWNCd0l4R0dySkFPcG1jR28wNW1qUnJnYjQtNVViOFItZG9EZ0ctVHEydk9sV2ZTRDFpUWE5ZnNVVEdLUmktc3ZSM0d3QUhEN1VnS0MxZlB5RFI2SFRBN0VsMUtqRkxXVjQySUdVQUtQRmFNa05ka2Y5R2VHSVhjbnZ4NjJMUVF3dXhkQ1ZxM0NGM1paRHh4OFNKNFlkQk9NRC0ybXBvZXRVUWc?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Winning the Long Game: Advanced Strategies for Sustainable App Retention - Business of Apps",
-    "source": "Google News Search",
-    "published_at": "Mon, 28 Sep 2026 22:20:55 GMT",
-    "processed_at": "2026-10-05T15:30:46.695897",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQmlKd3F6REN4elFMMEtEV0JoUHNnX3pGX1RjN09haUgyVDhmZUE1OHkwWkZEOFV1cEtQT2FkeHZNM1llWkNMaWJBWDVELTgwcWR3dmVkZHBZOWpaZmZoZTJhcXVLWlJocm5MVFNJaE5Fc3hRd1BHUHFRcWRGYklWVHptdw?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Director of Engagement and Inclusion • Human Resources - Carthage College",
-    "source": "Google News Search",
-    "published_at": "Tue, 29 Sep 2026 10:53:45 GMT",
-    "processed_at": "2026-10-05T15:30:46.851083",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/06/science/in-race-with-us-china-struggles-to-recruit-foreign-ai-researchers.html": {
     "title": "In Race With U.S., China Struggles to Recruit Foreign A.I. Researchers",
     "source": "rss.nytimes.com",
@@ -4412,6 +4292,54 @@
     "source": "www.marketingbrew.com",
     "published_at": "Fri, 04 Dec 2026 10:00:00 +0000",
     "processed_at": "2026-12-04T15:31:22.360314",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/05/world/asia/sympathy-china-huang-congress.html": {
+    "title": "Sympathy and Indignation in China After Huang’s Grilling in Congress",
+    "source": "rss.nytimes.com",
+    "published_at": "Sat, 05 Dec 2026 09:55:43 +0000",
+    "processed_at": "2026-12-05T16:00:22.344750",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/05/world/europe/ai-us-china-arms-race-existential.html": {
+    "title": "U.S.-China A.I. Race Creates Leaves the Rest of the World Nervous",
+    "source": "rss.nytimes.com",
+    "published_at": "Sat, 05 Dec 2026 05:01:08 +0000",
+    "processed_at": "2026-12-05T16:00:22.518752",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/04/technology/jensen-huang-congress-testimony.html": {
+    "title": "Nvidia C.E.O. Said He Met With Alice Huang After Trump’s May Visit to China",
+    "source": "rss.nytimes.com",
+    "published_at": "Sat, 05 Dec 2026 13:08:28 +0000",
+    "processed_at": "2026-12-05T16:00:22.754968",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/04/technology/nvidia-quarterly-deadline.html": {
+    "title": "Nvidia Lays Out Internal Failures in Communications and Controls",
+    "source": "rss.nytimes.com",
+    "published_at": "Fri, 04 Dec 2026 23:56:41 +0000",
+    "processed_at": "2026-12-05T16:00:22.827582",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/adobes-f1-sports-sponsorship?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Why Adobe’s first F1 deal embodies the brand’s new approach to sports",
+    "source": "www.marketingbrew.com",
+    "published_at": "Fri, 04 Dec 2026 16:00:00 +0000",
+    "processed_at": "2026-12-05T16:01:00.756261",
+    "status": "posted",
+    "telegram_message_id": 203
+  },
+  "https://www.marketingbrew.com/stories/brands-partering-with-the-new-york-public-library?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "‘The library is actually cool’: Brands are lining up to collab with the New York Public Library",
+    "source": "www.marketingbrew.com",
+    "published_at": "Thu, 03 Dec 2026 13:35:34 +0000",
+    "processed_at": "2026-12-05T16:01:00.760144",
     "status": "ignored",
     "telegram_message_id": null
   }
