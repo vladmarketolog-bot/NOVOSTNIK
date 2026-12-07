@@ -1,124 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/07/technology/personaltech/chatgpt-teens-openai.html": {
-    "title": "Why My Conversations with OpenAI’s ‘ChatGPT for Teens’ Made Me Very Worried",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 07 Oct 2026 09:07:18 +0000",
-    "processed_at": "2026-10-07T14:10:34.648681",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/06/climate/nuclear-power-plant-google-data-centers.html": {
-    "title": "Energy Firms Try to Squeeze More Power Out of Old Nuclear Plants",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 06 Oct 2026 19:37:09 +0000",
-    "processed_at": "2026-10-07T14:10:34.743347",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/06/science/china-ai-research-recruitment.html": {
-    "title": "In Race With U.S., China Struggles to Recruit Foreign A.I. Researchers",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 06 Oct 2026 17:00:14 +0000",
-    "processed_at": "2026-10-07T14:10:34.825050",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://wingify.com/blog/data-overload-how-wingz-turns-signals-into-decisive-optimization/": {
-    "title": "Data Overload: How Wingz Turns Signals Into Decisive Optimization",
-    "source": "vwo.com",
-    "published_at": "Wed, 07 Oct 2026 11:30:05 +0000",
-    "processed_at": "2026-10-07T14:11:14.637672",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5xNTdZWGp6Q2VGN0NCUGcxUjZ3VEJDblV4bUgxMTQ4MFRKMEM1TmpvSzV3bkQ1TDc2Mm1aMnpfQWVPTUNyOWZPV3NCbEt2V3puMzN2ZDdGMFAwdw?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Triple Whale Revenue 2025: $21.6M ARR, $55.4M Raised - GetLatka",
-    "source": "Google News Search",
-    "published_at": "Sat, 03 Oct 2026 07:00:00 GMT",
-    "processed_at": "2026-10-07T14:11:14.808655",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ILVIzLVRwaDhUc3M3cWp6SlkwZ0NVdlhZT04xSm5wZ1ZzWjFldzBab24xYXgzVmwwOHVxREVMd0N6WDBuWjcwZnA2QkJIMlhtQ1JjZHJiMDg2aVhiclZ4MnFFY0p4bmZ1bHBqTUVKTk10LXUyaldZSTNDUnJLMkE?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Umesh Sahu on LTV, CAC payback and audience overlap - MediaBrief",
-    "source": "Google News Search",
-    "published_at": "Wed, 07 Oct 2026 07:33:22 GMT",
-    "processed_at": "2026-10-07T14:11:14.936980",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUE02aG1GRGVDVkVQYmFwc1JMZUVrdjdmQi02TGh6alVOZExHXzBVWWNHY2cwRHNSSFFIbERXTUdESVFUcWRSRkJtWnZHczQxUEF0QVoxZ1o5N2FXWU9NUVoyczFXM1lrclNuaUpzaGVNbUhOa19vOEtybnUwcEsxcTlXalJzWnFTT2M4NTZKYUZGb3A4U1dEdkd3OHJ4aUpOc3c?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Teachers for Intermediaries ups new-build lending to 95% LTV - Mortgage Strategy",
-    "source": "Google News Search",
-    "published_at": "Tue, 06 Oct 2026 14:33:45 GMT",
-    "processed_at": "2026-10-07T14:11:15.080220",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMirAFBVV95cUxPT0F6eFV1Ujc1OG1CVVdVNEh1Ty1ZblBtVVBXSHdGMXhoWTJQTF82M0hJV05pcy1pUWpqVTdLb1RJb0d6LWVuX0NjWmN6NTRjMTNSWXF5QXktWGI4czJReWVIZFRKQUs1eEhDb3Q3c2xfemQ1NjJtUF9sMzkyVGtFcnR0eEdUYnVIQWVVd2dEMW8wc3Zvcm9RTFl6SEtIR1RUek9UZlhpbXgzdE1L?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Shawbrook cuts buy-to-let rates as Foundation pulls 90% LTV products - Mortgage Strategy",
-    "source": "Google News Search",
-    "published_at": "Tue, 06 Oct 2026 15:03:21 GMT",
-    "processed_at": "2026-10-07T14:11:15.223210",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPcmhFZHlnMmdpUGt5ZTFDbnRub0hJUHI5X0h2MHBicEdnN2w2QWNLUUdRX0FLeDM1eElXYkFHMThTSG96TTl1WG5rUC1nQXI0cDFBN2NGdWlHaWlGYm1YMG5ILVdnUjdVaDlJX3pVQUVfcjdKb0RrNVdmbVJmbDdGOXNsb0xmMTZhNGtfcmthZkMtU0pqWFRHNDZUVW9NamtoZHpISmpMVk1jUk5EZlZ4cHZld0pRNnlObXh6THpmQm1DNnN1WlVzOGFsMmFBRVkxemxJUER1UWJac0ZXTzZXYVJXTndJZkJ5bXhZRk1FNmhsQ2s?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "How to Make Customer Interactions More Meaningful at Scale - The Business of Fashion",
-    "source": "Google News Search",
-    "published_at": "Wed, 07 Oct 2026 04:00:00 GMT",
-    "processed_at": "2026-10-07T14:11:15.369837",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOHJkNzY0djlRSmFUd2RwaDRGVmdhNDBWMmdZV05wVGdUN3pxa3BXVFB5b3JMWmpEN1BZT3JCdjlDdkkycms2YXJoaEJRb3RtTUs2WG5fMHpuUEE2Y3Q1MW1TYWw3RVlXczN5WmtYZzVvSXBYaHNzdk9Rd2xoNFpvZ3hXdU5oTjAzNHM0aTJFWTZ0bG04WkVKajVKRVNlZ2cxSWhXcm8zQnl6VzBQakE?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "How modern marketers are navigating the shift to agentic marketing - Performance Marketing World",
-    "source": "Google News Search",
-    "published_at": "Tue, 06 Oct 2026 08:52:41 GMT",
-    "processed_at": "2026-10-07T14:11:15.488340",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOSHFiUC1ZVmdVQ2EtVnA1RHExWTZ2SGk1WkpUNTRCZnU0aHJlWDlKTXNpbGVveE5uXzN1M1Z5SFpBRUJ6QUNpZlE2NnRXM0RzbDUyTjA1OF91UWt6U01jeVRCVVNRRTVtUjU3dmdtU2QtNDFqWUVrZ3B2UjY0NzFoSTFDTU9nZjJ4RmxqaFV3bGF1ZWtyTFBSa3ZjdG8zU0NVblJBSjZkUTdJM25nNjUwRTF1N2tfOGppbmtGb2R6OF8zREs2X3V2THlrVzRVaDgtQUJteVFBZ3ZrMDhlbVA3czVKZkVUUQ?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Can AMC's Loyalty Strategy Strengthen Customer Engagement and Visits? - The Globe and Mail",
-    "source": "Google News Search",
-    "published_at": "Tue, 06 Oct 2026 17:12:00 GMT",
-    "processed_at": "2026-10-07T14:11:15.633599",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdUFHUG9YWFp1T19mOUp6cTdtZ2JIWWlSLUVKZk80RGVhX2s0Wlp0aE5PNDF1ZlNRQXRWVExOaU9neEc1blRRazZoYkVHQmJtRXNSQXJUSTJiUkpnWjJPeERPX094N2pkTTFlZXh6eVVYLWIyZHBxWXg3cWhSOHZSVmI0Sk9JY2NLSkZGRXdycW9vQkFhaE9kMTM5b2tnYjVKV3I2UzFkUFRHVTBNOUE?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Everflow, PartnerGap, PlatformPay.io Host ERA Ecommerce Event in Vilnius, Lithuania - Newswire",
-    "source": "Google News Search",
-    "published_at": "Mon, 05 Oct 2026 13:35:00 GMT",
-    "processed_at": "2026-10-07T14:11:15.761213",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiPkFVX3lxTE9WZ01qNE0zU3haaFlENXNPazJFWnpVUVN2eUstZTFId2pYYzRjQ0NCZ2hqX1hKVG1ndXVGMmZB?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Explaining at risk - PPC Land",
-    "source": "Google News Search",
-    "published_at": "Mon, 05 Oct 2026 21:13:04 GMT",
-    "processed_at": "2026-10-07T14:11:15.895240",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNUm02ajZlbVowdmU4cVhXdU9mVDN4RmZOZldJTW9fZWNhcXlmd1d1azI5bzd1QTFiWnBnQjFwSy0xVEFhblR3SzhZdFRncUpKWGVnYjdlS3UzQmtadmJrQXZscW5wTnBCY2V0aUhBU0lXZmt1LVdTNHdWeDZENnBwR1lYRXRseDdlcXpzRHZ4UVItZDlwYS1fTDBndF9UbHFpb3hDVDRZN25acV92U0ZaNlZIUS1NeExEUENSZHNDY0txeUpBaGtiNWNfMmM0QXE5ZnA3ZTVsS1p3d1RFd2NMSjdkbDZudnFxcklVY09tMGxuQQ?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Treasure AI Launches Personalization Studio To Turn Customer Context into Real-Time Website Experiences - Business Wire",
-    "source": "Google News Search",
-    "published_at": "Tue, 06 Oct 2026 14:30:00 GMT",
-    "processed_at": "2026-10-07T14:11:16.029742",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTEhxQktQWnFOZ0VOSDRLYjkydGxyY3QxY1hEWEcyeHRSUmYyaGJxMWlZWlg5cldQN0l6WXg5Y2hhY0c2NzBTemQwMEVELUpiUEI4YkNkMjRqMnk3QnVyVkhsOTBkQ0tFaU9qTGZXa2VpWm50SDFxNEFjNlAyX2kzZW1jZzhuS2cwekVCWk81VktJdFRFMmNEWDh4bUtXbUI3dFphTHZqYkE?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "UpSwell Marketing Announces New Digital Strategy and Technology Appointments - MarTech Cube",
-    "source": "Google News Search",
-    "published_at": "Mon, 05 Oct 2026 21:17:35 GMT",
-    "processed_at": "2026-10-07T14:11:16.168490",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/08/technology/human-robot-cage-fights-california-rek.html": {
     "title": "Man vs. ‘Terminator’-Like Robot in a Cage. California Called It Illegal.",
     "source": "rss.nytimes.com",
@@ -4244,6 +4124,70 @@
     "source": "neilpatel.com",
     "published_at": "Wed, 02 Dec 2026 20:00:00 +0000",
     "processed_at": "2026-12-06T16:06:29.651654",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/07/technology/nvidia-chips-wall-street-china-southeast-asia.html": {
+    "title": "How China Exploited a Loophole to Access Nvidia Chips and American Money",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 07 Dec 2026 18:07:03 +0000",
+    "processed_at": "2026-12-07T20:22:20.416578",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/07/business/economy/jensen-huang-nvidia-taxes.html": {
+    "title": "How Jensen Huang Avoids Paying Taxes on Billions Worth of Nvidia Shares",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 07 Dec 2026 15:18:30 +0000",
+    "processed_at": "2026-12-07T20:22:20.490957",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/07/business/tesla-spacex-merger-talks-musk.html": {
+    "title": "Tesla and SpaceX End Merger Talks as Companies Disgree on Valuation",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 07 Dec 2026 18:01:29 +0000",
+    "processed_at": "2026-12-07T20:22:20.565789",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/07/us/charles-o-rear-dead-microsoft-windows-xp-wallpaper.html": {
+    "title": "Charles O’Rear, Whose Verdant Landscape Became the Backdrop for Windows XP, Dies",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 07 Dec 2026 17:20:15 +0000",
+    "processed_at": "2026-12-07T20:22:20.640987",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/06/science/james-russell-dead.html": {
+    "title": "James Russell Has Died. He Created the Technology Behind Compact Discs.",
+    "source": "rss.nytimes.com",
+    "published_at": "Sun, 06 Dec 2026 16:24:50 +0000",
+    "processed_at": "2026-12-07T20:22:20.712903",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/coworking-with-cristina-tazza?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Coworking with Cristina Tazza",
+    "source": "www.marketingbrew.com",
+    "published_at": "Mon, 07 Dec 2026 19:52:42 +0000",
+    "processed_at": "2026-12-07T20:22:46.300446",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/morgan-and-morgan-monster-jam-truck?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Morgan & Morgan expands monster sponsorship roster with Monster Jam truck",
+    "source": "www.marketingbrew.com",
+    "published_at": "Mon, 07 Dec 2026 13:00:00 +0000",
+    "processed_at": "2026-12-07T20:24:26.819060",
+    "status": "posted",
+    "telegram_message_id": 205
+  },
+  "https://www.marketingbrew.com/stories/ogilvy-caa-echo-ai-generated-celeb-ad-platform?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Inside Ogilvy and CAA’s new platform for AI-generated celeb ads",
+    "source": "www.marketingbrew.com",
+    "published_at": "Mon, 07 Dec 2026 17:00:00 +0000",
+    "processed_at": "2026-12-07T20:24:26.823992",
     "status": "ignored",
     "telegram_message_id": null
   }
