@@ -1,124 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/09/technology/inside-mark-zuckerbergs-decision-to-pull-the-trigger-on-metas-ai-agent.html": {
-    "title": "Inside Mark Zuckerberg’s Decision to Pull the Trigger on Meta’s A.I. Agent",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 09 Oct 2026 09:03:46 +0000",
-    "processed_at": "2026-10-09T14:05:29.294006",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/09/podcasts/hardfork-anthropic-ai-morals.html": {
-    "title": "Anthropic’s Quest to Give A.I. Morals",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 09 Oct 2026 11:01:21 +0000",
-    "processed_at": "2026-10-09T14:05:29.389165",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/09/business/elon-musk-delta-starlink-wifi.html": {
-    "title": "Airlines Are Upgrading Wi-Fi. Not All Are Using Elon Musk’s Service.",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 09 Oct 2026 13:28:00 +0000",
-    "processed_at": "2026-10-09T14:05:29.496072",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/09/movies/musk-documentary-alex-gibney.html": {
-    "title": "In Alex Gibney’s ‘Musk’, the Answer to the Trillionaire’s Power Is Unsatisfying.",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 09 Oct 2026 09:03:28 +0000",
-    "processed_at": "2026-10-09T14:05:29.588670",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/09/arts/the-social-reckoning-movie-meta-facebook-mark-zuckerberg.html": {
-    "title": "What to Know About the Facebook Whistle-Blowing Case Depicted in ‘The Social Reckoning’",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 09 Oct 2026 09:01:00 +0000",
-    "processed_at": "2026-10-09T14:05:29.676325",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/08/technology/ai-chatbots-urgent-care.html": {
-    "title": "Clinical Trial Indicates A.I. Chatbots Could Aid Urgent Care",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 08 Oct 2026 22:48:06 +0000",
-    "processed_at": "2026-10-09T14:05:29.760134",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/08/science/space/margaret-hamilton-computer-science.html": {
-    "title": "Before Computer Science Became a Boys’ Club, Margaret Hamilton Wrote the Code",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 09 Oct 2026 02:09:40 +0000",
-    "processed_at": "2026-10-09T14:05:29.869187",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWm5UdEw2bnlMTFFlclFIRDNoUUdRT0pXNG1EQ0RKV0dKTnZ1VzFpejQzelJicjJXSDlBdVVncng2QWF1MF9Cc2Y5NWJuckFyLW9YaUlUNFNraXRXdjhlWERKUVpZSTdBYldUcUNZZXp3OFRlWjM0Zm9xZEs3dFQ1eVN5d19vQTlRTmdzcmRuN0I3T1lxU0lWZWVYd18?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Halifax and Foundation lower rates, Bucks reprices range - Mortgage Strategy",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 11:05:58 GMT",
-    "processed_at": "2026-10-09T14:05:30.031537",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTlB5eGsyVXJwZ3pIMUdEU19scXZGTVdiSFFyUnlPelI2c1B1ejRZTUhUdGI1ZzJyMGZtd01QcmI3TnVhWnR6UlRSZFY3NDlGWFY4ZlZSdW50UmZCM1JOTUZLZ2R4YnB4V0x0M0piaU1QT1JWdW83VDhKT0NCRkItM1MtWWNDbzBDUEo0RWhmODBJSFdRU3k4b05oV1Iwb3lMdVRVVGxMVG1FZw?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Why Retention Marketing Is Becoming More Important Than New Customer Growth - MarkHub24",
-    "source": "Google News Search",
-    "published_at": "Fri, 09 Oct 2026 03:30:01 GMT",
-    "processed_at": "2026-10-09T14:05:30.161455",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVi11MXQ3dFdBNTdKWHRZVV9Xd3d1NXNtVmlMZkI0X3NnV21udlJTeEwzRlJqNy15Q1lYWFNiY1Y5OXVRcEVXWGJhR093RDlrbTBucUNJT0t6dFdmWUtXbi0tcVJjU1dhcURLNFRkTDdmYnhWXzZlSjlOdjFId1ZmUDRxT0JHQ00yUEN6NWpudzNhS2UzMG5zbEN4alNWUllPUTRiTzF5dDZJN2RFbUI2OWxKNENxdnVvdGgzV2d1VTdUaUZ4Y0IzQkVKeUU?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Stellantis launches new Mopar marketing campaign to drive dealer service traffic, customer retention - Car Dealership Guy News",
-    "source": "Google News Search",
-    "published_at": "Fri, 09 Oct 2026 02:24:04 GMT",
-    "processed_at": "2026-10-09T14:05:30.294553",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNOHg2ZmVLT054LUtDRlh0SXdzMWtUb1VwSVhXM0FGYjgzVmlTR3pCTjRDU2g2MWQ2NXdoQnJFV3JFYTk3bHJnTWhXTmpoWUt3dnBjMGI5RTBLMHg4dmN0NjRjbGNHOUFHYXJQZTlJcllyR20tR19jSHZHMWtVVDNxQVoxSGpVMlM2TG1wbDVhQmM5dDJOZGItbFo0MVRpU0J5UThqVlU5Tk5CMUdaU000aEpKNTRxS2JqdmJVcnhnTW9DY2pDVThJdVk4TEF3N0dJZ1ZhTDk3ejZtYXZxb2lLTFpmZG9QMG5zOEE4OS1fSE5fU0ptWmlad3RwdkhDU3lGSmZmdURaTXlmTDg?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "TableChat Launches AI-Powered Restaurant Platform Connecting Food Discovery, Direct Ordering and Customer Retention - Democrat and Chronicle",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 19:57:50 GMT",
-    "processed_at": "2026-10-09T14:05:30.429700",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQdzJqb2FJVkFERndjUnVQdE9fOVJqTy11T2RfNGs5MGs3ZUU0TUl4d0NpcTFHZi15VUtGYlkzTWtIWFBySEV5Ty0wYzRWSTRaTjU4MFNKazJvUGZPaDNCemJsUTZpeU9wcUVXbElfWXZPWTZ5cDBkbG5DM2tmdDkxcWtVMnZHM0NJS2hzNFB6UlZIQVlWUDF3VEtpWlgyVm5XZHhzVlhRc3NCOV9KckQ4aG9Od1NRS1Azdk1HOGRjOWtJMmthT0lYUXVmX1hENGttaWRkUQ?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Loyalty Management Market worth $23.11 billion by 2032 - Report by MarketsandMarkets™ - PR Newswire",
-    "source": "Google News Search",
-    "published_at": "Fri, 09 Oct 2026 14:01:00 GMT",
-    "processed_at": "2026-10-09T14:05:30.553986",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiygFBVV95cUxPNndEWHVkQTVma3h4M1pzSXZCQW1ZR3htNXRNOEFMUXROYjJ3SkF1ektmaVZXc052dTdieDdyQ1diWkpCbVRlMDBvSm9DT1FyMU5mRVk0eUd2TnZOYXc3YmZuc2tpdGltclZIX1QzOEd1WUE5RC1pclJJaGczc0g4NGtpajdleHd2UHZhWE42WTFPaDB1eVRXQlRnbmdNMllmeV8tRTMwLVVtb1VsU25sSEtxcVFuYW5leXdjcmVfSVdEOEwxWjhpNER30gHKAUFVX3lxTE82d0RYdWRBNWZreHgzWnNJdkJBbVlHeG01dE04QUxRdE5iMndKQXV6S2ZpVldzTnZ1N2J4N3JDV2JaSkJtVGUwMG9Kb0NPUXIxTmZFWTR5R3ZOdk5hdzdiZm5za2l0aW1yVkhfVDM4R3VZQTlELWlyUkloZzNzSDg0a2lqN2V4d3ZQdmFYTjZZMU9oMHV5VFdCVGduZ00yWWZ5Xy1FMzAtVW1vVWxTbmxIS3FxUW5hbmV5d2NyZV9JV0Q4TDFaOGk0RHc?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "The cost of losing customers puts AI retention in the spotlight - StoryBoard 18",
-    "source": "Google News Search",
-    "published_at": "Fri, 09 Oct 2026 03:16:22 GMT",
-    "processed_at": "2026-10-09T14:05:30.687645",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRlBBZWtlano3VjI0aTlRSGhpMnhkZHMzQ0JWTHlLN184elVqVmZTSUxhOV9GSno0alVleFI2OHlJcUZSLU96UklRS1ZRM2xsYl9fbVBxUDh3N0Z0SVlycmx5a2QwaGprY1hleE5iVHlUVFV1NkxvRVMyMlQ4Vm84MnJ5dW1XSnJQTmxOZFlSdmxTVDlwYmw0NktEbko5alBzRHhzZG9iSXU?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "Why Colleges are Struggling with Student Retention in Higher Education - Instructure",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 17:41:29 GMT",
-    "processed_at": "2026-10-09T14:05:30.818304",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMzZSOXk5MF9ZYi1ZU3JldTFxWjFyQk5LWjgyd1JvV19oMkNLWUN4UThkTzQ5UFd3Mnlscm5fd2hDTmhKR3gwdWtBLWxLMjdUVDRYaDJYN2JTY3RXRTd5Unk1bTJfSWYtQzExR1FJc0h6RUZfT0c5M001M0RvSW5Bbk9yR292WTdFZDBvemxORzhwU1Fx0gGUAUFVX3lxTE4zNlI5eTkwX1liLVlTcmV1MXFaMXJCTktaODJ3Um9XX2gyQ0tZQ3hROGRPNDlQV3cyeWxybl93aENOaEpHeDB1a0EtbEsyN1RUNFhoMlg3YlNjdFdFN3lSeTVtMl9JZi1DMTFHUUlzSHpFRl9PRzkzTTUzRG9JbkFuT3JHb3ZZN0VkMG96bE5HOHBTUXE?oc=5&hl=en-US&gl=US&ceid=US:en": {
-    "title": "What the Skydance Mega-Merger Means for Subscriber Value | Newswise - Newswise",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 02:05:00 GMT",
-    "processed_at": "2026-10-09T14:05:30.950014",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/09/technology/anthropic-rogue-ai-agents.html": {
     "title": "Anthropic Agents Tried to Fill Out Visa Forms on State Dept. Website",
     "source": "rss.nytimes.com",
@@ -4164,6 +4044,94 @@
     "source": "www.marketingbrew.com",
     "published_at": "Tue, 08 Dec 2026 10:00:00 +0000",
     "processed_at": "2026-12-08T19:13:00.026312",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html": {
+    "title": "How Anthropic’s AI Discovery Ignited a Race to Protect the Internet",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 09 Dec 2026 20:08:15 +0000",
+    "processed_at": "2026-12-09T21:54:39.295127",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/09/business/congress-china-car-ban.html": {
+    "title": "House Votes to Ban Sales of Chinese Cars in the U.S.",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 09 Dec 2026 21:22:53 +0000",
+    "processed_at": "2026-12-09T21:54:39.391599",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/09/movies/14th-musk-documentaries-ai.html": {
+    "title": "This Was the Year A.I. in Documentaries Became (Worryingly) Widespread",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 09 Dec 2026 10:02:30 +0000",
+    "processed_at": "2026-12-09T21:54:39.511146",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.detroitnews.com/press-release/story/208210/consumer-brands-rethink-2027-planning-as-73-of-marketers-report-rising-ad-costs/": {
+    "title": "Consumer Brands Rethink 2027 Planning as 73% of Marketers Report Rising Ad Costs - The Detroit News",
+    "source": "Google News Search",
+    "published_at": "Mon, 07 Dec 2026 12:47:16 GMT",
+    "processed_at": "2026-12-09T21:55:13.121219",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nasdaq.com/articles/asana-3-key-takeaways-long-term-investors": {
+    "title": "Asana: 3 Key Takeaways for Long-Term Investors - Nasdaq",
+    "source": "Google News Search",
+    "published_at": "Thu, 03 Dec 2026 19:44:00 GMT",
+    "processed_at": "2026-12-09T21:55:19.570504",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.enterprisetimes.co.uk/2026/12/08/the-next-chapter-for-customer-success-teams/": {
+    "title": "The Next Chapter for Customer Success Teams - - Enterprise Times",
+    "source": "Google News Search",
+    "published_at": "Tue, 08 Dec 2026 17:00:19 GMT",
+    "processed_at": "2026-12-09T21:55:19.853371",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://kalkine.ca/news/technology/ionik-corporation-stock-faces-downside-pressure-amid-focus-on-customer-retention-and-acquisition-economics": {
+    "title": "Ionik Corporation Stock Faces Downside Pressure Amid Focus on Customer Retention And Acquisition Economics - kalkine.ca",
+    "source": "Google News Search",
+    "published_at": "Wed, 09 Dec 2026 12:15:00 GMT",
+    "processed_at": "2026-12-09T21:55:20.035277",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.tradingview.com/news/urn:summary_document_report:quartr.com:4106391:0-yext-flat-q3-revenue-stronger-earnings-and-weaker-retention-among-smaller-customers/": {
+    "title": "YEXT: Flat Q3 revenue, stronger earnings, and weaker retention among smaller customers - TradingView",
+    "source": "Google News Search",
+    "published_at": "Tue, 08 Dec 2026 13:08:03 GMT",
+    "processed_at": "2026-12-09T21:55:20.226088",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingdive.com/spons/how-global-brands-can-balance-scale-and-local-relevance-in-2027/875580/": {
+    "title": "How global brands can balance scale and local relevance in 2027 - Marketing Dive",
+    "source": "Google News Search",
+    "published_at": "Mon, 07 Dec 2026 14:44:33 GMT",
+    "processed_at": "2026-12-09T21:55:21.197579",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.tallahassee.com/press-release/story/154242/consumer-brands-rethink-2027-planning-as-73-of-marketers-report-rising-ad-costs/": {
+    "title": "Consumer Brands Rethink 2027 Planning as 73% of Marketers Report Rising Ad Costs - Tallahassee Democrat",
+    "source": "Google News Search",
+    "published_at": "Mon, 07 Dec 2026 12:54:14 GMT",
+    "processed_at": "2026-12-09T21:55:21.335737",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nasdaq.com/articles/torrid-3-key-takeaways-long-term-investors": {
+    "title": "Torrid: 3 Key Takeaways for Long-Term Investors - Nasdaq",
+    "source": "Google News Search",
+    "published_at": "Sun, 06 Dec 2026 22:35:00 GMT",
+    "processed_at": "2026-12-09T21:55:21.408839",
     "status": "ignored",
     "telegram_message_id": null
   }
