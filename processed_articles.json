@@ -1,44 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/11/movies/mark-zuckerberg-social-network-reckoning.html": {
-    "title": "Three Mark Zuckerbergs, Three Surprisingly Different Men",
-    "source": "rss.nytimes.com",
-    "published_at": "Sun, 11 Oct 2026 09:01:17 +0000",
-    "processed_at": "2026-10-11T13:38:56.827662",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/10/business/media/trump-justice-department-tv-networks.html": {
-    "title": "Justice Dept. Is Investigating TV Networks Over Trump Pool Coverage",
-    "source": "rss.nytimes.com",
-    "published_at": "Sun, 11 Oct 2026 02:40:52 +0000",
-    "processed_at": "2026-10-11T13:38:56.937698",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.marketbeat.com/instant-alerts/event-stitch-fix-conference-ai-client-retention-fuel-growth-ambitions-2026-10-08/": {
-    "title": "Stitch Fix Conference: AI, Client Retention Fuel Growth Ambitions - MarketBeat",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 20:17:30 GMT",
-    "processed_at": "2026-10-11T13:38:57.279763",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.blockhead.co/2026/10/08/binances-interim-cmo-ran-trust-wallet-on-a-marketing-budget-of-about-20-000-a-month/": {
-    "title": "Binance Will Judge Its Marketing on User Retention, Interim CMO Eowyn Chen Says - Blockhead",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 09:32:59 GMT",
-    "processed_at": "2026-10-11T13:39:32.237505",
-    "status": "posted",
-    "telegram_message_id": 156
-  },
-  "https://www.ipsos.com/en-hk/why-ai-efficiency-alone-isnt-enough-great-customer-experience": {
-    "title": "Why AI Efficiency Alone Isn’t Enough for Great Customer Experience - Ipsos",
-    "source": "Google News Search",
-    "published_at": "Tue, 06 Oct 2026 08:05:33 GMT",
-    "processed_at": "2026-10-11T13:39:32.242237",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/12/technology/universal-basic-income-silicon-valley.html": {
     "title": "Is Universal Basic Income the Answer to A.I.-Fueled Job Losses?",
     "source": "rss.nytimes.com",
@@ -3900,6 +3860,62 @@
     "source": "www.marketingbrew.com",
     "published_at": "Tue, 08 Dec 2026 19:29:45 +0000",
     "processed_at": "2026-12-10T23:41:32.741354",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/11/world/africa/border-control-hack-passports-harry-meghan-bill-gates.html": {
+    "title": "Hack Exposes Passport Details of Prince Harry, Bill Gates and More Leaders",
+    "source": "rss.nytimes.com",
+    "published_at": "Fri, 11 Dec 2026 19:37:27 +0000",
+    "processed_at": "2026-12-12T00:00:35.203032",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/11/business/energy-environment/energy-demand-permits-data-centers.html": {
+    "title": "New Permitting Law Will Lead to More Power Lines and Pipelines",
+    "source": "rss.nytimes.com",
+    "published_at": "Fri, 11 Dec 2026 15:27:08 +0000",
+    "processed_at": "2026-12-12T00:00:35.280326",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/11/podcasts/hardfork-chips-nvidia.html": {
+    "title": "The Chips at the Center of Everything",
+    "source": "rss.nytimes.com",
+    "published_at": "Fri, 11 Dec 2026 12:56:05 +0000",
+    "processed_at": "2026-12-12T00:00:35.382491",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/11/magazine/movie-supervillain-tech-bros.html": {
+    "title": "Meet the New Movie Supervillain. His Power Is Money, and His Lair Is Silicon Valley.",
+    "source": "rss.nytimes.com",
+    "published_at": "Fri, 11 Dec 2026 10:00:46 +0000",
+    "processed_at": "2026-12-12T00:00:35.462054",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/coworking-with-jonathan-chanti?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Coworking with Jonathan Chanti",
+    "source": "www.marketingbrew.com",
+    "published_at": "Fri, 11 Dec 2026 16:32:30 +0000",
+    "processed_at": "2026-12-12T00:00:47.281616",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/ritual-perimenopause-products-marketing-strategy?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Inside Ritual’s push into perimenopause products",
+    "source": "www.marketingbrew.com",
+    "published_at": "Fri, 11 Dec 2026 17:10:43 +0000",
+    "processed_at": "2026-12-12T00:00:56.738503",
+    "status": "posted",
+    "telegram_message_id": 208
+  },
+  "https://www.marketingbrew.com/stories/agentic-shopping-growth-obstacles-to-adoption?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Agentic shopping accounted for a tiny percentage of sales in 2026. How big could it get in 2027?",
+    "source": "www.marketingbrew.com",
+    "published_at": "Fri, 11 Dec 2026 15:45:52 +0000",
+    "processed_at": "2026-12-12T00:00:56.741776",
     "status": "ignored",
     "telegram_message_id": null
   }
