@@ -1,92 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/12/technology/universal-basic-income-silicon-valley.html": {
-    "title": "Is Universal Basic Income the Answer to A.I.-Fueled Job Losses?",
-    "source": "rss.nytimes.com",
-    "published_at": "Mon, 12 Oct 2026 09:00:17 +0000",
-    "processed_at": "2026-10-12T16:18:42.512497",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/11/insider/new-york-times-space-editor-victoria-jaggard.html": {
-    "title": "The Times’s New Space Editor Has Her Eye on the Cosmos",
-    "source": "rss.nytimes.com",
-    "published_at": "Sun, 11 Oct 2026 18:14:28 +0000",
-    "processed_at": "2026-10-12T16:18:42.607027",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.resonate.com/blog/3-key-takeaways-for-revenue-boosting-customer-retention/": {
-    "title": "3 Key Takeaways for Revenue-Boosting Customer Retention - www.resonate.com",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 02:31:28 GMT",
-    "processed_at": "2026-10-12T16:19:21.150559",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.hospitalitynet.org/opinion/4134626/beyond-points-elevating-hotel-loyalty-rewards-and-customer-insights": {
-    "title": "Beyond Points: Elevating Hotel Loyalty, Rewards, and Customer Insights - Hospitality Net",
-    "source": "Google News Search",
-    "published_at": "Mon, 12 Oct 2026 07:00:00 GMT",
-    "processed_at": "2026-10-12T16:19:21.863814",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.einnews.com/pr_news/948268656/tablechat-launches-ai-powered-restaurant-platform-connecting-food-discovery-direct-ordering-and-customer-retention": {
-    "title": "TableChat Launches AI-Powered Restaurant Platform Connecting Food Discovery, Direct Ordering and Customer Retention - EIN News",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 18:29:00 GMT",
-    "processed_at": "2026-10-12T16:19:30.083298",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://business.inquirer.net/614975/human-hedonism-a-springboard-to-excellent-customer-service": {
-    "title": "Human hedonism, a springboard to excellent customer service - Inquirer.net",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 18:12:00 GMT",
-    "processed_at": "2026-10-12T16:19:30.309306",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.marketingweek.com/marketing-mindset-not-just-function/": {
-    "title": "Marketing is a mindset, not just a function - Marketing Week",
-    "source": "Google News Search",
-    "published_at": "Fri, 09 Oct 2026 18:02:56 GMT",
-    "processed_at": "2026-10-12T16:19:30.562930",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://martech.org/when-marketing-automation-moves-too-fast/": {
-    "title": "When marketing automation moves too fast - MarTech",
-    "source": "Google News Search",
-    "published_at": "Wed, 07 Oct 2026 13:14:26 GMT",
-    "processed_at": "2026-10-12T16:19:34.514482",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://adage.com/trends-predictions/future-of-advertising-2030/aa-cmo-moves-future-proof-role/": {
-    "title": "5 moves CMOs are making now to future-proof the role—from AI infrastructure to creator partnerships - Ad Age",
-    "source": "Google News Search",
-    "published_at": "Tue, 06 Oct 2026 13:00:00 GMT",
-    "processed_at": "2026-10-12T16:19:34.679743",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.performancemarketingworld.com/article/1971749/modern-marketers-navigating-shift-agentic-marketing": {
-    "title": "How modern marketers are navigating the shift to agentic marketing - Performance Marketing World",
-    "source": "Google News Search",
-    "published_at": "Tue, 06 Oct 2026 08:52:41 GMT",
-    "processed_at": "2026-10-12T16:19:39.636806",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://wingify.com/blog/introducing-journey-analytics/": {
-    "title": "Introducing Journey Analytics: Find Where Users Drop Off and See Why",
-    "source": "vwo.com",
-    "published_at": "Thu, 08 Oct 2026 10:44:35 +0000",
-    "processed_at": "2026-10-12T16:20:16.579062",
-    "status": "posted",
-    "telegram_message_id": 157
-  },
   "https://www.nytimes.com/2026/10/12/technology/meta-muse-wonder-full-models.html": {
     "title": "Meta Unveils New Series of Advanced A.I. Models",
     "source": "rss.nytimes.com",
@@ -3916,6 +3828,46 @@
     "source": "www.marketingbrew.com",
     "published_at": "Fri, 11 Dec 2026 15:45:52 +0000",
     "processed_at": "2026-12-12T00:00:56.741776",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/12/business/energy-environment/iran-war-oil-gas-renewable-energy-electric-vehicles.html": {
+    "title": "Iran War Could Usher in a New Energy World Order",
+    "source": "rss.nytimes.com",
+    "published_at": "Sat, 12 Dec 2026 10:01:04 +0000",
+    "processed_at": "2026-12-12T22:50:26.867381",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/12/us/politics/ai-gun-crime-revelen-police.html": {
+    "title": "Police Turn to A.I., Seeking More Tools to Help Solve Gun Crime",
+    "source": "rss.nytimes.com",
+    "published_at": "Sat, 12 Dec 2026 10:00:09 +0000",
+    "processed_at": "2026-12-12T22:50:26.952646",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://neilpatel.com/blog/track-subdomain-subfolder-seo/": {
+    "title": "Track a Subdomain or Subfolder: SEO Data for Just One Section of Your Site",
+    "source": "neilpatel.com",
+    "published_at": "Fri, 11 Dec 2026 20:00:00 +0000",
+    "processed_at": "2026-12-12T22:50:33.098187",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://neilpatel.com/blog/what-is-a-marketing-engineer/": {
+    "title": "What Is a Marketing Engineer & How Are They Reshaping Marketing in 2027",
+    "source": "neilpatel.com",
+    "published_at": "Mon, 07 Dec 2026 20:00:00 +0000",
+    "processed_at": "2026-12-12T22:51:13.145134",
+    "status": "posted",
+    "telegram_message_id": 209
+  },
+  "https://neilpatel.com/blog/seo-metrics-2/": {
+    "title": "SEO Metrics: The Key KPIs You Need to Track",
+    "source": "neilpatel.com",
+    "published_at": "Wed, 09 Dec 2026 20:00:00 +0000",
+    "processed_at": "2026-12-12T22:51:13.149002",
     "status": "ignored",
     "telegram_message_id": null
   }
