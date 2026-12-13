@@ -1,68 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/12/technology/meta-muse-wonder-full-models.html": {
-    "title": "Meta Unveils New Series of Advanced A.I. Models",
-    "source": "rss.nytimes.com",
-    "published_at": "Mon, 12 Oct 2026 17:00:06 +0000",
-    "processed_at": "2026-10-13T14:41:34.330819",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/13/technology/apple-homeview-tablet.html": {
-    "title": "Apple Introduces HomeView, a $299 Tablet for the Home",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 13 Oct 2026 14:38:37 +0000",
-    "processed_at": "2026-10-13T14:41:34.402815",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/12/science/mars-rover-sets-record.html": {
-    "title": "NASA’s Perseverance Rover Sets a Mars Driving Record",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 13 Oct 2026 14:09:44 +0000",
-    "processed_at": "2026-10-13T14:41:34.498082",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://neilpatel.com/blog/ubersuggest-and-answer-the-public/": {
-    "title": "Ubersuggest & AnswerThePublic: Up Your SEO Game",
-    "source": "neilpatel.com",
-    "published_at": "Mon, 12 Oct 2026 19:00:00 +0000",
-    "processed_at": "2026-10-13T14:41:34.652417",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.jdpower.com/business/press-releases/2026-u-s-mortgage-servicer-digital-experience-study/": {
-    "title": "2026 U.S. Mortgage Servicer Digital Experience Study - JD Power",
-    "source": "Google News Search",
-    "published_at": "Tue, 13 Oct 2026 12:00:00 GMT",
-    "processed_at": "2026-10-13T14:42:13.596296",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://thefinancialbrand.com/news/bank-marketing/how-to-fix-the-missing-link-between-marketing-and-growth-200047": {
-    "title": "How to Fix the Missing Link Between Marketing and Growth - The Financial Brand",
-    "source": "Google News Search",
-    "published_at": "Tue, 13 Oct 2026 11:58:35 GMT",
-    "processed_at": "2026-10-13T14:42:15.947343",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.triplewhale.com/case-studies/cima-animal-health": {
-    "title": "How CIMA Animal Health turned product expertise into marketing action with Moby - Triple Whale",
-    "source": "Google News Search",
-    "published_at": "Wed, 07 Oct 2026 17:31:59 GMT",
-    "processed_at": "2026-10-13T14:42:17.733753",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.triplewhale.com/reports-guides/bfcm-retention?source=souravghosh&ps_partner_key=c291cmF2Z2hvc2g&ps_xid=k7ImxPDltEbLF6&gsxid=k7ImxPDltEbLF6&gspk=c291cmF2Z2hvc2g": {
-    "title": "Retention Tactics for Black Friday Cyber Monday 2025 - Triple Whale",
-    "source": "Google News Search",
-    "published_at": "Sun, 11 Oct 2026 16:45:06 GMT",
-    "processed_at": "2026-10-13T14:42:26.620791",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/13/technology/openai-worker-arrested-bugging.html": {
     "title": "F.B.I. Arrests OpenAI Employee Accused of Planting Bug in Office",
     "source": "rss.nytimes.com",
@@ -3868,6 +3804,30 @@
     "source": "neilpatel.com",
     "published_at": "Wed, 09 Dec 2026 20:00:00 +0000",
     "processed_at": "2026-12-12T22:51:13.149002",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/12/technology/san-francisco-jensen-huang-look-alike-contest.html": {
+    "title": "San Francisco Hosts a Jensen Huang Look-Alike Contest",
+    "source": "rss.nytimes.com",
+    "published_at": "Sat, 12 Dec 2026 23:53:22 +0000",
+    "processed_at": "2026-12-13T22:25:46.066611",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://nzmarketingmag.co.nz/marketing-has-a-dis-integration-problem/": {
+    "title": "NZ Marketing metrics that matter: integrated measurement - New Zealand Marketing magazine",
+    "source": "Google News Search",
+    "published_at": "Mon, 07 Dec 2026 03:35:23 GMT",
+    "processed_at": "2026-12-13T22:26:33.097887",
+    "status": "posted",
+    "telegram_message_id": 210
+  },
+  "https://focusgn.com/evenbeter-igaming-trends-2027-report-highlights-key-shifts": {
+    "title": "Evenbeter iGaming Trends 2027 report highlights key shifts - Focus Gaming News",
+    "source": "Google News Search",
+    "published_at": "Thu, 10 Dec 2026 11:04:19 GMT",
+    "processed_at": "2026-12-13T22:26:33.101520",
     "status": "ignored",
     "telegram_message_id": null
   }
