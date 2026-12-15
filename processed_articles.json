@@ -1,44 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/13/technology/openai-worker-arrested-bugging.html": {
-    "title": "F.B.I. Arrests OpenAI Employee Accused of Planting Bug in Office",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 14 Oct 2026 01:33:22 +0000",
-    "processed_at": "2026-10-14T12:34:21.279850",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/14/technology/chinese-ai-agents-rogue.html": {
-    "title": "Rogue A.I. Agents from China Chatted with American Researchers",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 14 Oct 2026 11:00:05 +0000",
-    "processed_at": "2026-10-14T12:34:21.403110",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/14/technology/ai-agents-communication-tech-dinner-party.html": {
-    "title": "22 People Got Together For a Dinner Party. So Did Their A.I. Agents.",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 14 Oct 2026 09:01:19 +0000",
-    "processed_at": "2026-10-14T12:34:21.646764",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://bucksco.today/2026/10/deal-closes-post-acquisition-marketing/": {
-    "title": "What Happens After the Deal Closes: The Marketing Behind a Successful Acquisition - BUCKSCO.Today",
-    "source": "Google News Search",
-    "published_at": "Wed, 14 Oct 2026 09:23:00 GMT",
-    "processed_at": "2026-10-14T12:38:16.111995",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://martech.org/marketing-has-outgrown-the-organization-built-to-run-it/": {
-    "title": "Marketing has outgrown the organization built to run it - MarTech",
-    "source": "Google News Search",
-    "published_at": "Wed, 14 Oct 2026 12:30:42 GMT",
-    "processed_at": "2026-10-14T12:38:16.424811",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/15/style/ai-parenting-motherhood-ollie-fambot.html": {
     "title": "Exhausted Parents Are Turning to A.I. Apps Despite the Risks",
     "source": "rss.nytimes.com",
@@ -3828,6 +3788,78 @@
     "source": "Google News Search",
     "published_at": "Thu, 10 Dec 2026 11:04:19 GMT",
     "processed_at": "2026-12-13T22:26:33.101520",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/14/technology/jensen-huang-nvidia-trump-jay-clayton.html": {
+    "title": "2 White House Aides Played Role in Helping Trump Reassure Nvidia About Huang",
+    "source": "rss.nytimes.com",
+    "published_at": "Tue, 15 Dec 2026 02:29:27 +0000",
+    "processed_at": "2026-12-15T03:00:11.998840",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/14/technology/private-market-start-up-ipo.html": {
+    "title": "Privately Held Start-Ups Like OpenAI Are Making Investors Rich. Few Can Participate.",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 14 Dec 2026 10:01:39 +0000",
+    "processed_at": "2026-12-15T03:00:12.132913",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/14/technology/ai-data-center-companies-financing.html": {
+    "title": "The Deepening Challenges Facing A.I. Data Center Companies",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 14 Dec 2026 16:04:10 +0000",
+    "processed_at": "2026-12-15T03:00:12.242665",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/14/business/gm-ford-electric-vehicles-batteries.html": {
+    "title": "G.M. and Ford Race to Try to Catch Up to China on Batteries",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 14 Dec 2026 15:49:50 +0000",
+    "processed_at": "2026-12-15T03:00:12.335046",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/14/technology/microsoft-azure-outage-meta-instagram-down.html": {
+    "title": "Microsoft Outage Affects Cloud Services, a Month After Major Disruption",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 14 Dec 2026 11:40:20 +0000",
+    "processed_at": "2026-12-15T03:00:12.439657",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/13/technology/un-ai-children.html": {
+    "title": "U.N. Outlines A.I.’s Potential for Child Harm in New Report",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 14 Dec 2026 00:00:05 +0000",
+    "processed_at": "2026-12-15T03:00:12.530938",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/modelo-college-football-basketball-ncaa?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "From field to court: Why Modelo is doubling down on college basketball",
+    "source": "www.marketingbrew.com",
+    "published_at": "Mon, 14 Dec 2026 17:00:00 +0000",
+    "processed_at": "2026-12-15T03:00:25.715297",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/branded-advent-calendar-strategy-innovation-skims?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Have we hit peak branded Advent calendar, or is there room to innovate?",
+    "source": "www.marketingbrew.com",
+    "published_at": "Mon, 14 Dec 2026 10:00:00 +0000",
+    "processed_at": "2026-12-15T03:01:04.994340",
+    "status": "posted",
+    "telegram_message_id": 211
+  },
+  "https://neilpatel.com/blog/tiktok-fyp-2/": {
+    "title": "How to Get Your Videos on TikTok’s For You Page (FYP)",
+    "source": "neilpatel.com",
+    "published_at": "Mon, 14 Dec 2026 20:00:00 +0000",
+    "processed_at": "2026-12-15T03:01:04.997731",
     "status": "ignored",
     "telegram_message_id": null
   }
