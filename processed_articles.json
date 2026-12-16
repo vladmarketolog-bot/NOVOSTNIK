@@ -1,20 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/16/podcasts/hardfork-elizabeth-holmes.html": {
-    "title": "Why No One Can Look Away From Elizabeth Holmes",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 16 Oct 2026 11:00:03 +0000",
-    "processed_at": "2026-10-16T12:00:52.111696",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/15/us/175-anniversary-history-corrections-pulitzer-martian.html": {
-    "title": "Ms., Martians and Guacamole: Their First Time in The Times",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 15 Oct 2026 19:50:16 +0000",
-    "processed_at": "2026-10-16T12:00:52.239036",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/16/technology/meta-midterms-funding.html": {
     "title": "Meta Withdraws $25 Million from Its Midterms Push",
     "source": "rss.nytimes.com",
@@ -3804,6 +3788,78 @@
     "source": "www.marketingbrew.com",
     "published_at": "Tue, 15 Dec 2026 16:26:13 +0000",
     "processed_at": "2026-12-16T02:43:43.586915",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/16/business/china-nvidia-ai-chips.html": {
+    "title": "Cut Off From Nvidia, China’s A.I. Companies Fear Becoming ‘Cannon Fodder’",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 16 Dec 2026 16:54:35 +0000",
+    "processed_at": "2026-12-16T17:40:39.348361",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/15/us/politics/nvidia-chief-affairs-testimony.html": {
+    "title": "Jensen Huang, Nvidia CEO, Admitted Sex With More Foreign Women, Prompting Concerns",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 16 Dec 2026 00:12:24 +0000",
+    "processed_at": "2026-12-16T17:40:39.411641",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html": {
+    "title": "States Sue A.I. Companies Over ‘Ultrahazardous Activity’",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 16 Dec 2026 16:58:15 +0000",
+    "processed_at": "2026-12-16T17:40:39.457730",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/16/technology/hackers-ai-cyberattack-ransom.html": {
+    "title": "How Hackers Are Stealing Your Deepest Secrets",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 16 Dec 2026 14:15:31 +0000",
+    "processed_at": "2026-12-16T17:40:39.507265",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/16/technology/google-search-ai-schools.html": {
+    "title": "Google Agrees to Pay $1 Billion and Let Students Search Online Without A.I.",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 16 Dec 2026 17:32:05 +0000",
+    "processed_at": "2026-12-16T17:40:39.555062",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/16/world/europe/tommy-robinson-sentence-uk.html": {
+    "title": "Tommy Robinson, Far-Right Activist, Is Spared Prison After Harassing Journalists",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 16 Dec 2026 13:32:31 +0000",
+    "processed_at": "2026-12-16T17:40:39.606644",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/16/technology/personaltech/passwords-digital-security-tips.html": {
+    "title": "How to Protect Your Private Information From Hackers",
+    "source": "rss.nytimes.com",
+    "published_at": "Wed, 16 Dec 2026 16:11:02 +0000",
+    "processed_at": "2026-12-16T17:40:39.661090",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/business-leaders-agencies-harris-poll-4as-research?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Business leaders see the value of agencies. But they still plan to put them in review: report",
+    "source": "www.marketingbrew.com",
+    "published_at": "Wed, 16 Dec 2026 13:00:00 +0000",
+    "processed_at": "2026-12-16T17:41:03.993853",
+    "status": "posted",
+    "telegram_message_id": 213
+  },
+  "https://www.marketingbrew.com/stories/dune-brand-partnerships-strategy-cerave-kfc-glamnetic?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "‘Dune: Part Three’ is shaping up to be the blockbuster brand partner of the year",
+    "source": "www.marketingbrew.com",
+    "published_at": "Wed, 16 Dec 2026 17:00:16 +0000",
+    "processed_at": "2026-12-16T17:41:03.997567",
     "status": "ignored",
     "telegram_message_id": null
   }
