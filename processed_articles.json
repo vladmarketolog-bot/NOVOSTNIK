@@ -1,84 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/15/style/ai-parenting-motherhood-ollie-fambot.html": {
-    "title": "Exhausted Parents Are Turning to A.I. Apps Despite the Risks",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 15 Oct 2026 10:52:08 +0000",
-    "processed_at": "2026-10-15T12:17:37.815810",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/15/business/tesla-roadster-2026-ev-sports-car.html": {
-    "title": "Tesla Debuts 2026 Roadster, an EV Sports Car at Least $200,000",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 15 Oct 2026 09:01:58 +0000",
-    "processed_at": "2026-10-15T12:17:37.961141",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/14/technology/openai-engineer-hidden-device-saudi-government.html": {
-    "title": "OpenAI Engineer, Who Is Charged With Planting Bug, Advised Saudis",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 15 Oct 2026 02:27:53 +0000",
-    "processed_at": "2026-10-15T12:17:38.094554",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/14/technology/anthropic-ipo-revenue-profit.html": {
-    "title": "Anthropic Says Revenue Jumped 45% to $16.8 Billion in Third Quarter",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 14 Oct 2026 23:57:26 +0000",
-    "processed_at": "2026-10-15T12:17:38.235209",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/14/business/media/netflix-layoffs-ted-sarandos.html": {
-    "title": "Netflix, Facing Slowing Growth, Cuts 6% of Its Work Force",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 14 Oct 2026 17:21:26 +0000",
-    "processed_at": "2026-10-15T12:17:38.371607",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/14/technology/meta-senators-tax-avoidance.html": {
-    "title": "Senators Question Meta’s Data Center Tax Strategy",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 14 Oct 2026 19:12:32 +0000",
-    "processed_at": "2026-10-15T12:17:38.515218",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://neilpatel.com/blog/website-credibility/": {
-    "title": "How Websites Are Becoming a Key Trust Signal for Consumers",
-    "source": "neilpatel.com",
-    "published_at": "Wed, 14 Oct 2026 16:00:00 +0000",
-    "processed_at": "2026-10-15T12:17:38.602227",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.adexchanger.com/content-studio/after-two-decades-of-performance-marketing-dominance-brand-is-poised-for-a-renaissance/": {
-    "title": "After Two Decades Of Performance Marketing Dominance, Brand Is Poised For A Renaissance - AdExchanger",
-    "source": "Google News Search",
-    "published_at": "Wed, 14 Oct 2026 12:00:41 GMT",
-    "processed_at": "2026-10-15T12:24:25.836426",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.usatoday.com/story/special/contributor-content/2026/10/08/why-live-sports-calls-for-a-modern-production-supply-chain/92158504007/": {
-    "title": "Why Live Sports Calls For a Modern Production Supply Chain - USA Today",
-    "source": "Google News Search",
-    "published_at": "Thu, 08 Oct 2026 20:08:00 GMT",
-    "processed_at": "2026-10-15T12:24:26.172392",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.prnewswire.com/news-releases/loyalty-management-market-worth-23-11-billion-by-2032--report-by-marketsandmarkets-302903358.html": {
-    "title": "Loyalty Management Market worth $23.11 billion by 2032 - Report by MarketsandMarkets™ - PR Newswire",
-    "source": "Google News Search",
-    "published_at": "Fri, 09 Oct 2026 14:01:00 GMT",
-    "processed_at": "2026-10-15T12:24:32.286426",
-    "status": "posted",
-    "telegram_message_id": 158
-  },
   "https://www.nytimes.com/2026/10/16/podcasts/hardfork-elizabeth-holmes.html": {
     "title": "Why No One Can Look Away From Elizabeth Holmes",
     "source": "rss.nytimes.com",
@@ -3860,6 +3780,30 @@
     "source": "neilpatel.com",
     "published_at": "Mon, 14 Dec 2026 20:00:00 +0000",
     "processed_at": "2026-12-15T03:01:04.997731",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/15/business/general-motors-sterling-anderson-mary-barra.html": {
+    "title": "Former Tesla Executive Sterling Anderson Could Succeed Mary Barra at GM",
+    "source": "rss.nytimes.com",
+    "published_at": "Tue, 15 Dec 2026 17:23:10 +0000",
+    "processed_at": "2026-12-16T02:43:09.727256",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.tradingview.com/news/seekingalpha:d739dab89094b:0-godaddy-executives-confident-in-its-ai-transition-wedbush/": {
+    "title": "GoDaddy executives confident in its AI transition: Wedbush - TradingView",
+    "source": "Google News Search",
+    "published_at": "Thu, 10 Dec 2026 15:28:58 GMT",
+    "processed_at": "2026-12-16T02:43:43.583678",
+    "status": "posted",
+    "telegram_message_id": 212
+  },
+  "https://www.marketingbrew.com/stories/pop-tarts-bowl-mascot-cannibalism-marketing-strategy?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Brace yourself for mascot cannibalism at this year’s Pop-Tarts Bowl",
+    "source": "www.marketingbrew.com",
+    "published_at": "Tue, 15 Dec 2026 16:26:13 +0000",
+    "processed_at": "2026-12-16T02:43:43.586915",
     "status": "ignored",
     "telegram_message_id": null
   }
