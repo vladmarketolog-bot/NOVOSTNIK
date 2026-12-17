@@ -1,36 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/16/technology/meta-midterms-funding.html": {
-    "title": "Meta Withdraws $25 Million from Its Midterms Push",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 16 Oct 2026 20:58:41 +0000",
-    "processed_at": "2026-10-17T11:16:49.466517",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://neilpatel.com/blog/ai-content-systems/": {
-    "title": "Why AI Makes Content Ecosystems Essential",
-    "source": "neilpatel.com",
-    "published_at": "Fri, 16 Oct 2026 16:00:00 +0000",
-    "processed_at": "2026-10-17T11:16:49.534814",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.uschamber.com/co/good-company/launch-pad/modern-loyalty-retention-programs": {
-    "title": "How Brands Are Reinventing Loyalty Programs - U.S. Chamber of Commerce",
-    "source": "Google News Search",
-    "published_at": "Fri, 16 Oct 2026 14:16:36 GMT",
-    "processed_at": "2026-10-17T11:17:40.799019",
-    "status": "posted",
-    "telegram_message_id": 159
-  },
-  "https://www.adgully.com/post/22403/beyond-acquisition-pharmeasys-gaurav-verma-on-marketing-for-lifetime-value": {
-    "title": "Beyond acquisition: PharmEasy’s Gaurav Verma on marketing for lifetime value - Adgully",
-    "source": "Google News Search",
-    "published_at": "Fri, 16 Oct 2026 06:31:57 GMT",
-    "processed_at": "2026-10-17T11:17:40.806549",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nationalmortgagenews.com/news/for-servicer-customer-retention-focus-on-digital-experience": {
     "title": "For servicer customer retention, focus on digital experience - National Mortgage News",
     "source": "Google News Search",
@@ -3860,6 +3828,102 @@
     "source": "www.marketingbrew.com",
     "published_at": "Wed, 16 Dec 2026 17:00:16 +0000",
     "processed_at": "2026-12-16T17:41:03.997567",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/live/2026/12/17/technology/lutnick-nvidia-huang-senate-testimony/what-are-the-export-controls-at-issue-in-lutnicks-testimony": {
+    "title": "What are the export controls at issue in Lutnick’s testimony?",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 13:16:36 +0000",
+    "processed_at": "2026-12-17T13:54:02.886951",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/17/technology/lutnicks-nvidia-china-raimondo-export-biden-trump.html": {
+    "title": "Lutnick’s latest strategy: Blame the Biden administration.",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 12:51:41 +0000",
+    "processed_at": "2026-12-17T13:54:02.959436",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/17/technology/cantor-fitzgerald-howard-lutnick.html": {
+    "title": "Cantor Fitzgerald Gets Defensive on Ties to Howard Lutnick",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 12:34:17 +0000",
+    "processed_at": "2026-12-17T13:54:03.050850",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/live/2026/12/17/technology/lutnick-nvidia-huang-senate-testimony/lutnick-took-a-softer-line-on-nvidia-as-calls-for-tougher-controls-grew": {
+    "title": "Lutnick took a softer line on Nvidia as calls for tougher controls grew.",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 11:55:24 +0000",
+    "processed_at": "2026-12-17T13:54:03.131414",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/live/2026/12/17/technology/lutnick-nvidia-huang-senate-testimony/heres-the-latest": {
+    "title": "Here’s the latest.",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 13:15:30 +0000",
+    "processed_at": "2026-12-17T13:54:03.203262",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html": {
+    "title": "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 10:05:04 +0000",
+    "processed_at": "2026-12-17T13:54:03.284168",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/abercrombie-and-fitch-off-campus-couple-holiday-campaign?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "How Abercrombie & Fitch got real-life ‘Off Campus’ couple to play themselves in new holiday spot",
+    "source": "www.marketingbrew.com",
+    "published_at": "Thu, 17 Dec 2026 10:00:00 +0000",
+    "processed_at": "2026-12-17T13:55:34.458664",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://neilpatel.com/blog/reverse-video-search/": {
+    "title": "How to Perform a Reverse Video Search in the AI Search Era",
+    "source": "neilpatel.com",
+    "published_at": "Wed, 16 Dec 2026 20:00:00 +0000",
+    "processed_at": "2026-12-17T14:00:50.444512",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://finance.biggo.com/news/JP_7095.T_2026-12-15": {
+    "title": "[Macbee Planet FY2027 Q2 Earnings Call] Japan's Macbee Planet Cuts Operating Profit Forecast to ¥800 Million From ¥3 Billion; Impairs ¥590 Million of PR Cloud Tech Goodwill; Targets ¥5 Billion EBITDA and 15% ROE - finance.biggo.com",
+    "source": "Google News Search",
+    "published_at": "Tue, 15 Dec 2026 13:34:00 GMT",
+    "processed_at": "2026-12-17T14:00:51.034352",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nasdaq.com/articles/can-home-depots-digital-investments-enhance-customer-loyalty": {
+    "title": "Can Home Depot's Digital Investments Enhance Customer Loyalty? - Nasdaq",
+    "source": "Google News Search",
+    "published_at": "Tue, 15 Dec 2026 15:33:00 GMT",
+    "processed_at": "2026-12-17T14:00:51.253761",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/jennifer-lawrence-mes-celeb-beauty-brand-steps-to-success?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Jennifer Lawrence made a Mes. Now what?",
+    "source": "www.marketingbrew.com",
+    "published_at": "Wed, 16 Dec 2026 10:00:00 +0000",
+    "processed_at": "2026-12-17T14:01:28.343258",
+    "status": "posted",
+    "telegram_message_id": 214
+  },
+  "https://www.tribuneindia.com/news/business/why-customer-retention-is-becoming-the-next-big-growth-lever-for-indias-d2c-brands/": {
+    "title": "Why Customer Retention Is Becoming the Next Big Growth Lever for Indias D2C Brands - The Tribune",
+    "source": "Google News Search",
+    "published_at": "Mon, 14 Dec 2026 08:23:21 GMT",
+    "processed_at": "2026-12-17T14:01:28.347242",
     "status": "ignored",
     "telegram_message_id": null
   }
