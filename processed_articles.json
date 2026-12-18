@@ -1,20 +1,4 @@
 {
-  "https://www.nationalmortgagenews.com/news/for-servicer-customer-retention-focus-on-digital-experience": {
-    "title": "For servicer customer retention, focus on digital experience - National Mortgage News",
-    "source": "Google News Search",
-    "published_at": "Tue, 13 Oct 2026 18:02:00 GMT",
-    "processed_at": "2026-10-18T11:53:25.148235",
-    "status": "posted",
-    "telegram_message_id": 160
-  },
-  "https://www.customerexperiencedive.com/news/dominos-ceo-plans-on-getting-closer-to-the-customer/832889/": {
-    "title": "Domino’s new CEO plans on ‘getting closer to the customer’ - CX Dive",
-    "source": "Google News Search",
-    "published_at": "Tue, 13 Oct 2026 19:06:39 GMT",
-    "processed_at": "2026-10-18T11:53:25.156436",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.restaurantdive.com/news/dominos-ceo-plans-on-getting-closer-to-the-customer/833028/": {
     "title": "Domino’s new CEO plans on ‘getting closer to the customer’ - Restaurant Dive",
     "source": "Google News Search",
@@ -3924,6 +3908,70 @@
     "source": "Google News Search",
     "published_at": "Mon, 14 Dec 2026 08:23:21 GMT",
     "processed_at": "2026-12-17T14:01:28.347242",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/18/podcasts/hardfork-lutnick-year-in-tech.html": {
+    "title": "2026: The Most Surprising Year Ever in Tech",
+    "source": "rss.nytimes.com",
+    "published_at": "Fri, 18 Dec 2026 11:00:19 +0000",
+    "processed_at": "2026-12-18T13:29:55.543778",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/17/business/stock-market-tech-ai.html": {
+    "title": "Stocks Rally After Weeks of Steep Losses",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 21:13:52 +0000",
+    "processed_at": "2026-12-18T13:29:55.584362",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/17/technology/lutnick-testimony-nvidia-chip-sales-china.html": {
+    "title": "Lutnick Obfuscates Over Ways Megaspeed Was Blocked From Chips",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 22:29:44 +0000",
+    "processed_at": "2026-12-18T13:29:55.625762",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/17/technology/howard-lutnick-megaspeed-nvidia-testimony-takeaways.html": {
+    "title": "Takeaways From Lutnick’s Senate Testimony on Nvidia and Megaspeed",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 21:24:04 +0000",
+    "processed_at": "2026-12-18T13:29:55.661303",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/17/technology/google-ai-search-schools.html": {
+    "title": "Inside Google’s Decision to Roll Out A.I. for Kids",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 20:24:05 +0000",
+    "processed_at": "2026-12-18T13:29:55.701389",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/17/technology/nvidia-board-testify-senate.html": {
+    "title": "Senators Ask Nvidia’s Board and Others to Testify",
+    "source": "rss.nytimes.com",
+    "published_at": "Thu, 17 Dec 2026 20:50:30 +0000",
+    "processed_at": "2026-12-18T13:29:55.743320",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/overhyped-marketing-trends-2026?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Fake content and ‘jumping on the brandwagon’: The most overhyped marketing strategies of 2026, according to executives",
+    "source": "www.marketingbrew.com",
+    "published_at": "Thu, 17 Dec 2026 21:46:05 +0000",
+    "processed_at": "2026-12-18T13:33:22.480552",
+    "status": "posted",
+    "telegram_message_id": 215
+  },
+  "https://www.marketingbrew.com/stories/biggest-social-marketing-trends-2026?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "The social marketing trends that took over our feeds in 2026",
+    "source": "www.marketingbrew.com",
+    "published_at": "Fri, 18 Dec 2026 10:00:00 +0000",
+    "processed_at": "2026-12-18T13:33:22.485191",
     "status": "ignored",
     "telegram_message_id": null
   }
