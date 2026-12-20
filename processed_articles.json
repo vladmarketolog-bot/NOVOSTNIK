@@ -1,68 +1,4 @@
 {
-  "https://www.restaurantdive.com/news/dominos-ceo-plans-on-getting-closer-to-the-customer/833028/": {
-    "title": "Domino’s new CEO plans on ‘getting closer to the customer’ - Restaurant Dive",
-    "source": "Google News Search",
-    "published_at": "Wed, 14 Oct 2026 20:43:14 GMT",
-    "processed_at": "2026-10-19T14:13:13.000757",
-    "status": "posted",
-    "telegram_message_id": 161
-  },
-  "https://news.dealershipguy.com/p/ev-owners-show-weakest-brand-loyalty-among-new-car-buyers-creating-conquest-opportunities-for-dealer": {
-    "title": "EV owners show weakest brand loyalty among new-car buyers, creating conquest opportunities for dealers - Car Dealership Guy News",
-    "source": "Google News Search",
-    "published_at": "Mon, 19 Oct 2026 00:11:17 GMT",
-    "processed_at": "2026-10-19T14:13:13.008062",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/19/technology/saudis-aided-family-openai-engineer.html": {
-    "title": "Saudis Aided Family of Engineer Accused of Bugging OpenAI, Prosecutors Say",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 20 Oct 2026 02:27:47 +0000",
-    "processed_at": "2026-10-20T12:23:59.077120",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/19/technology/elon-musk-spacex-stock-anthropic-giveaway.html": {
-    "title": "Elon Musk Says He Will Give a SpaceX Share to ‘Every Kid in America’",
-    "source": "rss.nytimes.com",
-    "published_at": "Mon, 19 Oct 2026 22:12:02 +0000",
-    "processed_at": "2026-10-20T12:23:59.172455",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/20/technology/google-cloud-down-outage-europe.html": {
-    "title": "Google Reports Cloud Disruptions in Europe Region",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 20 Oct 2026 11:34:52 +0000",
-    "processed_at": "2026-10-20T12:23:59.245849",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://neilpatel.com/blog/seo-templates/": {
-    "title": "SEO Templates, Guides and Checklists to Streamline Your Strategy",
-    "source": "neilpatel.com",
-    "published_at": "Mon, 19 Oct 2026 19:00:00 +0000",
-    "processed_at": "2026-10-20T12:24:19.359319",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://wingify.com/blog/graco-baby-cxperts-guest-blog/": {
-    "title": "The Power of Less: How Graco Baby & CXperts Used Qualitative Insights to Streamline Product Assortment and Boost Revenue",
-    "source": "vwo.com",
-    "published_at": "Mon, 19 Oct 2026 12:32:51 +0000",
-    "processed_at": "2026-10-20T12:27:08.647616",
-    "status": "posted",
-    "telegram_message_id": 162
-  },
-  "https://wingify.com/blog/ab-testing-heatmap-tools/": {
-    "title": "7 Top A/B Testing Tools with Heatmaps for 2026",
-    "source": "vwo.com",
-    "published_at": "Thu, 15 Oct 2026 05:30:03 +0000",
-    "processed_at": "2026-10-20T12:27:08.655372",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/20/technology/spacex-earnings-elon-musk.html": {
     "title": "SpaceX Swings to a Profit, as A.I. Business Grows",
     "source": "rss.nytimes.com",
@@ -4020,6 +3956,30 @@
     "source": "www.marketingbrew.com",
     "published_at": "Fri, 18 Dec 2026 22:53:52 +0000",
     "processed_at": "2026-12-19T12:57:07.708199",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/coworking-with-tiffany-lynch-kimicata?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Coworking with Tiffany Lynch Kimicata",
+    "source": "www.marketingbrew.com",
+    "published_at": "Fri, 18 Dec 2026 19:02:18 +0000",
+    "processed_at": "2026-12-20T12:58:40.809299",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingbrew.com/stories/ai-usefulness-to-marketers-in-2026?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Dynamic personalization and pressure-testing ideas: How AI was most useful to marketers in 2026",
+    "source": "www.marketingbrew.com",
+    "published_at": "Fri, 18 Dec 2026 20:10:23 +0000",
+    "processed_at": "2026-12-20T12:59:32.575590",
+    "status": "posted",
+    "telegram_message_id": 217
+  },
+  "https://www.marketingbrew.com/stories/marketing-brew-most-read-stories-of-2026?utm_source=&utm_medium=syndication&utm_campaign=feed": {
+    "title": "Marketing Brew’s most-read stories of 2026",
+    "source": "www.marketingbrew.com",
+    "published_at": "Fri, 18 Dec 2026 17:21:47 +0000",
+    "processed_at": "2026-12-20T12:59:32.579711",
     "status": "ignored",
     "telegram_message_id": null
   }
