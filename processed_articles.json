@@ -1,76 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/20/technology/spacex-earnings-elon-musk.html": {
-    "title": "SpaceX Swings to a Profit, as A.I. Business Grows",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 20 Oct 2026 22:37:38 +0000",
-    "processed_at": "2026-10-21T12:34:58.618698",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/20/technology/meta-joel-kaplan-policy-chief-depart.html": {
-    "title": "Joel Kaplan, Meta’s Global Policy Chief, to Leave After 15 Years",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 20 Oct 2026 18:18:07 +0000",
-    "processed_at": "2026-10-21T12:34:58.711712",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/21/world/europe/uk-underground-headphones-commuters.html": {
-    "title": "UK to Headphone Dodgers on Trains: Shush",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 21 Oct 2026 11:01:21 +0000",
-    "processed_at": "2026-10-21T12:34:58.829601",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/20/world/asia/china-deepseek-us-ban.html": {
-    "title": "China Criticizes U.S. Ban on DeepSeek A.I. in Government Systems",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 21 Oct 2026 03:15:01 +0000",
-    "processed_at": "2026-10-21T12:34:58.932820",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/20/business/media/netflix-earnings-ted-sarandos-peter-rice.html": {
-    "title": "Netflix Is Great at Making Money. Its Problem Is Keeping Viewers Hooked.",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 20 Oct 2026 22:39:40 +0000",
-    "processed_at": "2026-10-21T12:34:59.032576",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/20/business/boeing-737-max-10-faa.html": {
-    "title": "Boeing’s Large 737 Max Jet Secures U.S. Approval",
-    "source": "rss.nytimes.com",
-    "published_at": "Tue, 20 Oct 2026 20:04:15 +0000",
-    "processed_at": "2026-10-21T12:34:59.129832",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.tradingview.com/news/reuters.com,2026:newsml_TUC5HY7CV:0-segro-says-q3-occupancy-increases-to-94-7-since-hy-2026-customer-retention-at-80/": {
-    "title": "Segro Says Q3 Occupancy Increases To 94.7% Since HY 2026, Customer Retention At 80% - TradingView",
-    "source": "Google News Search",
-    "published_at": "Wed, 21 Oct 2026 06:16:00 GMT",
-    "processed_at": "2026-10-21T12:35:47.228352",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://wingify.com/blog/roi-enterprise-ab-testing-platform/": {
-    "title": "How to Calculate ROI for an Enterprise A/B Testing Platform",
-    "source": "vwo.com",
-    "published_at": "Tue, 13 Oct 2026 11:01:21 +0000",
-    "processed_at": "2026-10-21T12:36:02.591471",
-    "status": "posted",
-    "telegram_message_id": 163
-  },
-  "https://beinsure.com/news/arx-insurance-customer-loyalty-nps-reaches-83-8/": {
-    "title": "ARX insurance customer loyalty NPS reaches 83.8 - Beinsure",
-    "source": "Google News Search",
-    "published_at": "Mon, 19 Oct 2026 13:45:47 GMT",
-    "processed_at": "2026-10-21T12:36:02.598891",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/21/technology/mark-zuckerberg-meta-california-wealth-tax.html": {
     "title": "How Mark Zuckerberg Pushed Meta to Shield Him From California’s Proposed Wealth Tax",
     "source": "rss.nytimes.com",
@@ -3980,6 +3908,102 @@
     "source": "www.marketingbrew.com",
     "published_at": "Fri, 18 Dec 2026 17:21:47 +0000",
     "processed_at": "2026-12-20T12:59:32.579711",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/21/business/energy-environment/texas-data-centers-gina-hinojosa.html": {
+    "title": "Data Center Developers Bet Texas Democrats Won’t Derail Them",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 21 Dec 2026 10:00:38 +0000",
+    "processed_at": "2026-12-21T16:27:46.816347",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html": {
+    "title": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 21 Dec 2026 16:06:32 +0000",
+    "processed_at": "2026-12-21T16:27:46.889166",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.nytimes.com/2026/12/21/technology/nvidia-ai-open-weight-models-openai-anthropic.html": {
+    "title": "Nvidia’s Political Problems Complicate a Drive to Make A.I. a Commodity",
+    "source": "rss.nytimes.com",
+    "published_at": "Mon, 21 Dec 2026 15:54:44 +0000",
+    "processed_at": "2026-12-21T16:27:46.953387",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.businessofapps.com/marketplace/user-acquisition/": {
+    "title": "Top User Acquisition Agencies (2027) - Business of Apps",
+    "source": "Google News Search",
+    "published_at": "Tue, 15 Dec 2026 08:00:00 GMT",
+    "processed_at": "2026-12-21T16:30:56.835024",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://yespress.io/mobileaction": {
+    "title": "MobileAction - App Store Growth Software - yespress.io",
+    "source": "Google News Search",
+    "published_at": "Thu, 17 Dec 2026 08:00:00 GMT",
+    "processed_at": "2026-12-21T16:30:57.080192",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.biztoday.news/2026/12/19/beyond-customer-acquisition-why-retention-and-unit-economics-matter-for-business-growth/": {
+    "title": "Beyond Customer Acquisition: Why Retention and Unit Economics Matter for Business Growth - Biz Today",
+    "source": "Google News Search",
+    "published_at": "Sat, 19 Dec 2026 10:54:24 GMT",
+    "processed_at": "2026-12-21T16:31:01.360599",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.telecoms.com/communications-service-provider/starlink-economics-and-ai-why-csps-should-refocus-efforts-on-retention": {
+    "title": "Starlink, economics and AI: Why CSPs should refocus efforts on retention - Telecoms",
+    "source": "Google News Search",
+    "published_at": "Mon, 21 Dec 2026 11:46:54 GMT",
+    "processed_at": "2026-12-21T16:31:10.691055",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.infosys.com/aster/thought-leadership/winning-beyond-sale.html": {
+    "title": "Winning Beyond the Sale: Rethinking the Automotive Customer Journey - Infosys",
+    "source": "Google News Search",
+    "published_at": "Fri, 18 Dec 2026 13:46:14 GMT",
+    "processed_at": "2026-12-21T16:31:11.926964",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.marketingdive.com/news/how-nestle-built-a-consumer-data-hub-by-itself-to-fix-fragmentation/876888/": {
+    "title": "How Nestlé built a consumer data hub by itself to fix fragmentation - Marketing Dive",
+    "source": "Google News Search",
+    "published_at": "Mon, 21 Dec 2026 13:00:57 GMT",
+    "processed_at": "2026-12-21T16:31:12.085918",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://business.adobe.com/blog/adobe-expands-end-to-end-marketing-in-chatgpt": {
+    "title": "Adobe expands the power of end-to-end marketing in ChatGPT. - Adobe for Business",
+    "source": "Google News Search",
+    "published_at": "Fri, 18 Dec 2026 23:11:45 GMT",
+    "processed_at": "2026-12-21T16:31:27.339537",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.beaconjournal.com/press-release/story/274208/capillary-technologies-wins-the-economic-times-most-innovative-ai-product-of-the-year-2026-award-for-aira/": {
+    "title": "Capillary Technologies Wins The Economic Times’ Most Innovative AI Product of the Year 2026 Award for aiRA - Akron Beacon Journal",
+    "source": "Google News Search",
+    "published_at": "Tue, 15 Dec 2026 18:10:17 GMT",
+    "processed_at": "2026-12-21T16:31:29.209392",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://app.dealroom.co/news/note/be-closer-buys-loyalty-firm-advice-group-eyes-150m-revenue-in-2027": {
+    "title": "Be Closer buys loyalty firm Advice Group, eyes €150M revenue in 2027 - Dealroom",
+    "source": "Google News Search",
+    "published_at": "Fri, 18 Dec 2026 09:52:34 GMT",
+    "processed_at": "2026-12-21T16:31:29.344622",
     "status": "ignored",
     "telegram_message_id": null
   }
