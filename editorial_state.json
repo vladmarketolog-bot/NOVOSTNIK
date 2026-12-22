@@ -1,6 +1,17 @@
 {
   "update_offset": 632078231,
   "briefs": {},
-  "published_posts": [],
-  "last_rubric_runs": {}
+  "published_posts": [
+    {
+      "rubric": "feature",
+      "title": "Умный дозаказ по циклу использования",
+      "summary": "Автоматическое напоминание о повторной покупке до того, как клиент забудет про ваш продукт.",
+      "url": "",
+      "telegram_message_id": 221,
+      "published_at": "2026-12-22T15:16:26.451824"
+    }
+  ],
+  "last_rubric_runs": {
+    "feature": "2026-12-22T15:16:26.451831"
+  }
 }
