@@ -302,6 +302,18 @@ def run_inbox_sync():
         return
 
     state = db.load_editorial_state()
+    # Повторно отправляем превью, если оно ранее не дошло до админа
+    for bid, brief in list(state.get("briefs", {}).items()):
+        if brief.get("status") == "draft_ready" and not brief.get("preview_message_id") and brief.get("draft_post_html"):
+            pid = bot.send_draft_preview_to_admin(
+                brief_id=bid,
+                post_html=brief["draft_post_html"],
+                source_url=brief.get("url") or None,
+                reels_hook=brief.get("reels_hook", ""),
+            )
+            if pid:
+                db.update_brief(bid, preview_message_id=pid)
+
     offset = state.get("update_offset")
 
     try:

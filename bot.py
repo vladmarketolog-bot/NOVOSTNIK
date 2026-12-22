@@ -18,14 +18,29 @@ else:
     logger.warning("TELEGRAM_BOT_TOKEN не установлен! Бот не сможет отправлять сообщения.")
 
 
+ALLOWED_TELEGRAM_TAG_RE = re.compile(
+    r"</?(?!b\b|strong\b|i\b|em\b|u\b|ins\b|s\b|strike\b|del\b|code\b|pre\b|a\b|tg-spoiler\b|blockquote\b)[a-zA-Z0-9-]+[^>]*>",
+    flags=re.IGNORECASE,
+)
+
+
 def normalize_telegram_html(text: str) -> str:
-    """Приводит текст от модели к валидному Telegram HTML."""
+    """Приводит текст от модели к валидному Telegram HTML без неподдерживаемых тегов (<br>, <p> и т.д.)."""
     cleaned = text.strip()
+    # Конвертируем <br>, <p>, <li> в переносы строк и буллеты
+    cleaned = re.sub(r"<br\s*/?>", "\n", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"</p>\s*<p>", "\n\n", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"</?p[^>]*>", "\n", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"<li[^>]*>", "• ", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"</li>", "\n", cleaned, flags=re.IGNORECASE)
+    # Убираем остальные неподдерживаемые Telegram HTML-теги
+    cleaned = ALLOWED_TELEGRAM_TAG_RE.sub("", cleaned)
     # Если модель все же вставила **жирный**, конвертируем в <b>
     cleaned = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", cleaned, flags=re.DOTALL)
     # Убираем случайные markdown-заголовки ### в начале строк
     cleaned = re.sub(r"(?m)^#{1,4}\s*", "", cleaned)
-    return cleaned
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
 def format_post_html(post_html: str, source_url: str | None = None) -> str:
@@ -190,8 +205,19 @@ def send_draft_preview_to_admin(brief_id: str, post_html: str, source_url: str |
         )
         return msg.message_id
     except Exception as e:
-        logger.error(f"Не удалось отправить превью черновика в админ-чат: {e}")
-        return None
+        logger.error(f"Не удалось отправить HTML-превью черновика в админ-чат: {e}")
+        try:
+            plain = re.sub(r"<[^>]+>", "", text)[:4000]
+            msg = bot.send_message(
+                chat_id=config.ADMIN_CHAT_ID,
+                text=plain,
+                disable_web_page_preview=True,
+                reply_markup=_build_preview_keyboard(brief_id),
+            )
+            return msg.message_id
+        except Exception as ex:
+            logger.error(f"Критическая ошибка отправки превью: {ex}")
+            return None
 
 
 def notify_admin(text: str):
