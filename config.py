@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 # Находим путь к .env файлу в корне проекта
 BASE_DIR = Path(__file__).resolve().parent
-ENV_PATH = BASE_DIR / '.env'
+ENV_PATH = BASE_DIR / ".env"
 
 # Загружаем переменные окружения
 if ENV_PATH.exists():
@@ -12,41 +12,48 @@ if ENV_PATH.exists():
 else:
     load_dotenv()  # fallback на системные переменные окружения
 
-# Переменные конфигурации
+# Telegram конфигурация
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+# Опционально: ID личного чата с автором (для режима AI-продюсера и Voice-to-Post)
+ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID")
 
-# Настройки ИИ моделей (по умолчанию gemini-3.5-flash)
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+# Настройки Gemini (SDK google-genai + Interactions API)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+
+# Порог качества материала (0-100): ниже порога статьи отсекаются и не публикуются
+MIN_RELEVANCE_SCORE = int(os.getenv("MIN_RELEVANCE_SCORE", "75"))
 
 # Настройки базы данных
 DATABASE_PATH = os.getenv("DATABASE_PATH", str(BASE_DIR / "bot_database.db"))
 
-# Настройки скрапера новостей
-# Ключевые слова для поиска новостей на английском
+# Целевые поисковые запросы в Google News (строго retention, LTV, unit-экономика, без ипотеки и HR)
 SEARCH_KEYWORDS = [
-    "marketing LTV -mortgage -loan",
-    "customer retention -employee -staff -teacher",
-    "customer lifetime value marketing",
-    "user retention product marketing",
-    "growth marketing LTV retention"
+    '"customer retention" ("case study" OR "benchmark" OR "%") -mortgage -employee -teacher -staff',
+    '"lifetime value" (marketing OR subscription OR ecommerce OR SaaS OR CRM) -mortgage -loan -motorhome -rv',
+    '"churn rate" OR "repeat purchase" (retention OR loyalty OR cohort) marketing -employee',
+    '(CRM OR onboarding OR loyalty) ("repeat customers" OR "customer retention") AI automation',
 ]
 
-# RSS источники для мониторинга
+# Проверенные профильные RSS-источники (Product Growth, Retention, Subscription LTV, CRM, CRO)
 RSS_FEEDS = [
-    "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
-    "https://www.marketingbrew.com/feed",
-    "https://feedpress.me/growthhackers",
-    "https://neilpatel.com/feed/",
-    "https://www.hubspot.com/blog/rss.xml",
-    "https://vwo.com/blog/feed/",
+    "https://www.lennysnewsletter.com/feed",
+    "https://chartmogul.com/blog/feed.xml",
+    "https://www.revenuecat.com/blog/rss.xml",
+    "https://clevertap.com/blog/feed/",
+    "https://www.elenaverna.com/feed",
+    "https://rss.beehiiv.com/feeds/ypPdTTDhTZ.xml",
+    "https://www.howtheygrow.co/feed",
+    "https://churnkey.co/blog/rss.xml",
+    "https://posthog.com/rss.xml",
+    "https://www.caseyaccidental.com/feed",
 ]
+
 
 def validate_config():
-    """
-    Проверяет наличие обязательных параметров конфигурации.
-    """
+    """Проверяет наличие обязательных параметров конфигурации."""
     missing = []
     if not TELEGRAM_BOT_TOKEN:
         missing.append("TELEGRAM_BOT_TOKEN")
@@ -54,16 +61,14 @@ def validate_config():
         missing.append("TELEGRAM_CHANNEL_ID")
     if not GEMINI_API_KEY:
         missing.append("GEMINI_API_KEY")
-    
+
     if missing:
         raise ValueError(
             f"Критическая ошибка конфигурации! Отсутствуют обязательные переменные: {', '.join(missing)}. "
-            f"Пожалуйста, создайте файл .env в папке проекта и заполните их."
+            "Пожалуйста, заполните .env или GitHub Secrets."
         )
 
-# Автоматически валидируем при импорте (полезно при запуске)
-# Если мы просто импортируем config в тестах, мы можем отключить строгую проверку, 
-# но для работы бота она обязательна.
+
 if __name__ == "__main__":
     try:
         validate_config()

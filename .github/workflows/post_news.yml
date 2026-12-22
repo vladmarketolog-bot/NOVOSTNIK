@@ -1,48 +1,92 @@
-name: Post Daily Marketing News
+name: Telegram Growth & Editorial Engine
 
 on:
   schedule:
-    # Запуск каждый день в 07:00 UTC (10:00 по Московскому времени)
-    - cron: '0 7 * * *'
+    # Пн, Ср, Пт 10:00 МСК (07:00 UTC) — поиск сильных кейсов (scout)
+    - cron: '0 7 * * 1,3,5'
+    # Вт 10:00 МСК (07:00 UTC) — Фича недели на внедрение
+    - cron: '0 7 * * 2'
+    # Чт 15:00 МСК (12:00 UTC) — Слепой тест (интерактивный опрос)
+    - cron: '0 12 * * 4'
+    # Вс 18:00 МСК (15:00 UTC) — LTV-дайджест недели
+    - cron: '0 15 * * 0'
+    # Каждый час в XX:20 (без пересечений с другими кронами) — проверка голосовых и кнопок автора
+    - cron: '20 * * * *'
   workflow_dispatch:
-    # Позволяет запускать рабочий процесс вручную из вкладки Actions на GitHub
+    inputs:
+      mode:
+        description: 'Режим запуска (scout, inbox, feature, blind_test, digest)'
+        required: true
+        default: 'scout'
+        type: choice
+        options:
+          - scout
+          - inbox
+          - feature
+          - blind_test
+          - digest
 
 permissions:
-  contents: write  # Разрешение на коммит и пуш изменений базы данных обратно в репозиторий
+  contents: write
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: true
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.11'
-        cache: 'pip'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-    - name: Run news pipeline
-      env:
-        TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      run: |
-        python scheduler.py
+      - name: Run editorial pipeline
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: |
+          EVENT_NAME="${{ github.event_name }}"
+          CRON="${{ github.event.schedule }}"
+          MANUAL_MODE="${{ github.event.inputs.mode }}"
 
-    - name: Commit and push database changes
-      run: |
-        git config --global user.name "github-actions[bot]"
-        git config --global user.email "github-actions[bot]@users.noreply.github.com"
-        git add processed_articles.json
-        # Коммитим только если есть изменения
-        git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update processed articles list [skip ci]" && git push)
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            MODE="$MANUAL_MODE"
+          elif [ "$CRON" = "0 7 * * 2" ]; then
+            MODE="feature"
+          elif [ "$CRON" = "0 12 * * 4" ]; then
+            MODE="blind_test"
+          elif [ "$CRON" = "0 15 * * 0" ]; then
+            MODE="digest"
+          elif [ "$CRON" = "20 * * * *" ]; then
+            MODE="inbox"
+          else
+            MODE="scout"
+          fi
+
+          echo "Running scheduler.py --mode $MODE"
+          python scheduler.py --mode "$MODE"
+
+      - name: Commit and push state changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add processed_articles.json editorial_state.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto-update editorial state [skip ci]"
+            git pull --rebase origin main || true
+            git push
+          else
+            echo "No state changes to commit."
+          fi

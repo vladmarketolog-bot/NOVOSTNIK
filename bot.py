@@ -1,82 +1,222 @@
+import html
 import logging
+import re
+
+import requests
 import telebot
+from telebot.types import InlineKeyboardButton, InlineKeyboardMarkup
+
 import config
 
-# Настройка логирования
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-# Инициализируем бота
 if config.TELEGRAM_BOT_TOKEN:
     bot = telebot.TeleBot(config.TELEGRAM_BOT_TOKEN)
 else:
     bot = None
     logger.warning("TELEGRAM_BOT_TOKEN не установлен! Бот не сможет отправлять сообщения.")
 
-def format_post(text: str, url: str) -> str:
-    """
-    Форматирует текст поста для Telegram.
-    Заменяет markdown-разметку ИИ (**) на разметку Telegram Markdown (*)
-    и подставляет ссылку на первоисточник.
-    """
-    # Gemini часто выделяет жирный через **, а Telegram Markdown (legacy) требует *
-    formatted_text = text.replace("**", "*")
-    
-    # Формируем красивую ссылку на первоисточник
-    source_link = f"\n\n🔗 [Читать первоисточник]({url})"
-    
-    # Заменяем плейсхолдер {link} на ссылку, либо просто дописываем ссылку в конец
-    if "{link}" in formatted_text:
-        formatted_text = formatted_text.replace("{link}", source_link)
-    elif "{{link}}" in formatted_text:
-        formatted_text = formatted_text.replace("{{link}}", source_link)
-    else:
-        formatted_text += source_link
-        
-    return formatted_text
 
-def post_to_channel(text: str, url: str) -> int:
-    """
-    Публикует пост в настроенный Telegram канал.
-    Возвращает ID опубликованного сообщения.
-    """
+def normalize_telegram_html(text: str) -> str:
+    """Приводит текст от модели к валидному Telegram HTML."""
+    cleaned = text.strip()
+    # Если модель все же вставила **жирный**, конвертируем в <b>
+    cleaned = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", cleaned, flags=re.DOTALL)
+    # Убираем случайные markdown-заголовки ### в начале строк
+    cleaned = re.sub(r"(?m)^#{1,4}\s*", "", cleaned)
+    return cleaned
+
+
+def format_post_html(post_html: str, source_url: str | None = None) -> str:
+    """Форматирует HTML-пост и аккуратно подставляет ссылку на первоисточник."""
+    formatted = normalize_telegram_html(post_html)
+    if source_url:
+        safe_url = html.escape(source_url, quote=True)
+        link_block = f'🔗 <a href="{safe_url}">Читать первоисточник</a>'
+        if "{link}" in formatted:
+            formatted = formatted.replace("{link}", link_block)
+        elif "{{link}}" in formatted:
+            formatted = formatted.replace("{{link}}", link_block)
+        else:
+            formatted = f"{formatted}\n\n{link_block}"
+    else:
+        formatted = formatted.replace("{link}", "").replace("{{link}}", "").strip()
+    return formatted
+
+
+def post_to_channel(
+    post_html: str,
+    source_url: str | None = None,
+    disable_preview: bool = False,
+    reply_to_message_id: int | None = None,
+) -> int | None:
+    """Публикует пост в Telegram-канал в режиме HTML с безопасным fallback."""
     if not bot:
         logger.error("Невозможно отправить сообщение: bot не инициализирован.")
         return None
-    
-    formatted_text = format_post(text, url)
-    
+
+    formatted = format_post_html(post_html, source_url)
     try:
         logger.info(f"Публикация поста в канал {config.TELEGRAM_CHANNEL_ID}...")
         message = bot.send_message(
             chat_id=config.TELEGRAM_CHANNEL_ID,
-            text=formatted_text,
-            parse_mode="Markdown",
-            disable_web_page_preview=False # Оставляем превью для красоты
+            text=formatted,
+            parse_mode="HTML",
+            disable_web_page_preview=disable_preview,
+            reply_to_message_id=reply_to_message_id,
         )
         logger.info(f"Пост успешно опубликован! Message ID: {message.message_id}")
         return message.message_id
     except Exception as e:
-        logger.error(f"Ошибка при отправке сообщения в Telegram: {e}")
-        # Если legacy Markdown упал (например, из-за непарных символов), попробуем отправить чистым текстом
+        logger.error(f"Ошибка HTML-публикации в Telegram: {e}")
         try:
-            logger.info("Попытка отправить пост без форматирования (из-за ошибки разметки)...")
-            plain_text = text.replace("**", "").replace("{link}", url).replace("{{link}}", url) + f"\n\nИсточник: {url}"
+            plain = re.sub(r"<[^>]+>", "", formatted)
             message = bot.send_message(
                 chat_id=config.TELEGRAM_CHANNEL_ID,
-                text=plain_text,
-                disable_web_page_preview=False
+                text=plain,
+                disable_web_page_preview=disable_preview,
+                reply_to_message_id=reply_to_message_id,
             )
             return message.message_id
         except Exception as ex:
             logger.error(f"Критическая ошибка при отправке чистого текста: {ex}")
             return None
 
-if __name__ == "__main__":
-    # Тест отправки (нужно заполнить .env перед запуском)
-    if bot:
-        print("Тестирование отправки сообщения...")
-        test_text = "**Тестовый пост**\n\nЭто проверка автопостинга ИИ-новостей. {link}"
-        test_url = "https://example.com"
-        msg_id = post_to_channel(test_text, test_url)
-        print(f"Результат отправки: ID={msg_id}")
+
+def send_poll_to_channel(
+    question: str,
+    options: list[str],
+    explanation_post_html: str | None = None,
+) -> int | None:
+    """Публикует интерактивный опрос ('Слепой тест') в канал и разбор под спойлером следом."""
+    if not bot:
+        logger.error("Невозможно отправить опрос: bot не инициализирован.")
+        return None
+
+    safe_question = question.strip()[:295]
+    safe_options = [opt.strip()[:95] for opt in options[:10] if opt.strip()]
+    if len(safe_options) < 2:
+        logger.error("Недостаточно вариантов ответа для опроса.")
+        return None
+
+    try:
+        poll_msg = bot.send_poll(
+            chat_id=config.TELEGRAM_CHANNEL_ID,
+            question=safe_question,
+            options=safe_options,
+            is_anonymous=True,
+        )
+        logger.info(f"Опрос опубликован! Poll Message ID: {poll_msg.message_id}")
+
+        if explanation_post_html:
+            post_to_channel(
+                explanation_post_html,
+                source_url=None,
+                disable_preview=True,
+                reply_to_message_id=poll_msg.message_id,
+            )
+        return poll_msg.message_id
+    except Exception as e:
+        logger.error(f"Ошибка публикации опроса в Telegram: {e}")
+        return None
+
+
+def _build_brief_keyboard(brief_id: str) -> InlineKeyboardMarkup:
+    kb = InlineKeyboardMarkup()
+    kb.row(
+        InlineKeyboardButton("✅ Выложить авто-разбор", callback_data=f"pub_auto:{brief_id}"),
+        InlineKeyboardButton("❌ Пропустить", callback_data=f"skip:{brief_id}"),
+    )
+    return kb
+
+
+def _build_preview_keyboard(brief_id: str) -> InlineKeyboardMarkup:
+    kb = InlineKeyboardMarkup()
+    kb.row(
+        InlineKeyboardButton("🚀 Опубликовать в канал", callback_data=f"pub_draft:{brief_id}"),
+        InlineKeyboardButton("🗑 Отменить", callback_data=f"skip:{brief_id}"),
+    )
+    return kb
+
+
+def send_brief_to_admin(brief: dict) -> int | None:
+    """Отправляет карточку-бриф автору в личку для голосового комментария или подтверждения."""
+    if not bot or not config.ADMIN_CHAT_ID:
+        return None
+
+    brief_id = brief["id"]
+    facts_text = "\n".join(f"• {html.escape(f)}" for f in brief.get("key_facts", []))
+    safe_url = html.escape(brief.get("url", ""), quote=True)
+
+    text = (
+        f"🧠 <b>Бриф #{brief_id}</b> | Оценка: <b>{brief.get('relevance_score', 0)}/100</b> | {html.escape(brief.get('source', ''))}\n\n"
+        f"<b>{html.escape(brief.get('hook_title', brief.get('title', '')))}</b>\n\n"
+        f"<b>Суть и цифры:</b>\n{facts_text}\n\n"
+        f"<b>Где подвох / о чём спорить:</b>\n{html.escape(brief.get('catch_or_debate', ''))}\n\n"
+        f"🎬 <b>Хук для Reels:</b>\n<i>{html.escape(brief.get('reels_hook', ''))}</i>\n\n"
+        f"🔗 <a href=\"{safe_url}\">Первоисточник</a>\n\n"
+        f"🎙 <i>Ответь (Reply) на это сообщение голосовым или текстом — я вошью твою живую мысль в пост. Или жми кнопку:</i>"
+    )
+    try:
+        msg = bot.send_message(
+            chat_id=config.ADMIN_CHAT_ID,
+            text=text[:4000],
+            parse_mode="HTML",
+            disable_web_page_preview=True,
+            reply_markup=_build_brief_keyboard(brief_id),
+        )
+        return msg.message_id
+    except Exception as e:
+        logger.error(f"Не удалось отправить бриф в админ-чат: {e}")
+        return None
+
+
+def send_draft_preview_to_admin(brief_id: str, post_html: str, source_url: str | None = None, reels_hook: str = "") -> int | None:
+    """Отправляет собранный из голоса/текста черновик автору на финальный клик."""
+    if not bot or not config.ADMIN_CHAT_ID:
+        return None
+
+    preview = format_post_html(post_html, source_url)
+    footer = f"\n\n🎬 <b>Идея хука для Reels:</b> <i>{html.escape(reels_hook)}</i>" if reels_hook else ""
+    text = f"📝 <b>Черновик #{brief_id} (из твоего комментария):</b>\n————————————\n\n{preview}{footer}"
+    try:
+        msg = bot.send_message(
+            chat_id=config.ADMIN_CHAT_ID,
+            text=text[:4000],
+            parse_mode="HTML",
+            disable_web_page_preview=True,
+            reply_markup=_build_preview_keyboard(brief_id),
+        )
+        return msg.message_id
+    except Exception as e:
+        logger.error(f"Не удалось отправить превью черновика в админ-чат: {e}")
+        return None
+
+
+def notify_admin(text: str):
+    """Отправляет короткое сервисное уведомление в админ-чат."""
+    if not bot or not config.ADMIN_CHAT_ID:
+        return
+    try:
+        bot.send_message(chat_id=config.ADMIN_CHAT_ID, text=text, parse_mode="HTML", disable_web_page_preview=True)
+    except Exception as e:
+        logger.warning(f"Не удалось отправить уведомление админу: {e}")
+
+
+def download_telegram_file(file_id: str) -> tuple[bytes, str]:
+    """Скачивает файл (голосовое/аудио) из Telegram и возвращает (bytes, mime_type)."""
+    file_info = bot.get_file(file_id)
+    file_url = f"https://api.telegram.org/file/bot{config.TELEGRAM_BOT_TOKEN}/{file_info.file_path}"
+    resp = requests.get(file_url, timeout=30)
+    resp.raise_for_status()
+    path_lower = (file_info.file_path or "").lower()
+    if path_lower.endswith(".mp3"):
+        mime = "audio/mp3"
+    elif path_lower.endswith(".wav"):
+        mime = "audio/wav"
+    elif path_lower.endswith(".m4a"):
+        mime = "audio/m4a"
+    else:
+        mime = "audio/ogg"
+    return resp.content, mime
