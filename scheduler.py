@@ -78,36 +78,7 @@ def run_scout():
         art = c["article"]
         db.mark_url_processed(art["url"], art["title"], art["source"], art["published_at"], "ignored")
 
-    if config.ADMIN_CHAT_ID:
-        brief_id = db.create_brief(
-            {
-                "rubric": "case",
-                "url": best_art["url"],
-                "title": best_art["title"],
-                "source": best_art["source"],
-                "published_at": best_art["published_at"],
-                "relevance_score": best["score"],
-                "hook_title": best_an.get("hook_title") or best_art["title"],
-                "key_facts": best_an.get("key_facts", []),
-                "catch_or_debate": best_an.get("catch_or_debate", ""),
-                "reels_hook": best_an.get("reels_hook", ""),
-                "auto_post_html": best_an.get("post_text", ""),
-                "draft_post_html": "",
-                "status": "pending_review",
-                "admin_message_id": None,
-                "preview_message_id": None,
-                "channel_message_id": None,
-            }
-        )
-        brief = db.get_brief(brief_id)
-        admin_msg_id = bot.send_brief_to_admin(brief)
-        if admin_msg_id:
-            db.update_brief(brief_id, admin_message_id=admin_msg_id)
-            db.mark_url_processed(best_art["url"], best_art["title"], best_art["source"], best_art["published_at"], "queued", admin_msg_id)
-            logger.info(f"Бриф #{brief_id} отправлен автору в личку.")
-            return
-
-    # Fallback: если ADMIN_CHAT_ID не настроен — публикуем строгий авто-разбор без фейкового 'я'
+    # Полный автопилот: публикуем лучший разбор сразу в канал без ожидания подтверждения
     msg_id = bot.post_to_channel(best_an.get("post_text", ""), best_art["url"])
     if msg_id:
         db.mark_url_processed(best_art["url"], best_art["title"], best_art["source"], best_art["published_at"], "posted", msg_id)
@@ -117,6 +88,10 @@ def run_scout():
             summary="; ".join(best_an.get("key_facts", [])[:2]),
             telegram_message_id=msg_id,
             url=best_art["url"],
+        )
+        bot.notify_admin(
+            f"📰 <b>Вышел авто-разбор в канал:</b> {html.escape(best_an.get('hook_title') or best_art['title'])}\n\n"
+            f"🎬 <b>Хук для Reels:</b> <i>{html.escape(best_an.get('reels_hook', ''))}</i>"
         )
 
 
@@ -195,12 +170,11 @@ def _handle_admin_message(msg):
         cmd = text.split()[0].lower()
         if cmd in ("/start", "/help"):
             bot.notify_admin(
-                f"👋 <b>Редактор канала на связи!</b>\n"
-                f"Твой ADMIN_CHAT_ID: <code>{msg.chat.id}</code>\n\n"
-                f"<b>Как работать за 1 минуту в день:</b>\n"
-                f"1. Отвечай (Reply) голосовым или текстом на любой бриф — соберу живой пост с твоим комментарием.\n"
-                f"2. Кидай голосовое просто так (без Reply) — оформлю пост в рубрику «Лаборатория» + хук для Reels.\n\n"
-                f"<b>Команды:</b> /scout /feature /test /digest"
+                f"👋 <b>Редактор канала на связи (Полный автопилот)!</b>\n"
+                f"Канал сам публикует кейсы (Пн/Ср/Пт), Фичу недели (Вт), Слепой тест (Чт) и Дайджест (Вс).\n\n"
+                f"<b>Как дополнять канал собой:</b>\n"
+                f"Просто кидай сюда голосовое или текст — бот сам красиво оформит и <b>сразу опубликует в канал</b> (плюс пришлёт хук для Reels).\n"
+                f"<i>Если сначала хочешь посмотреть текст до выхода — добавь слово «черновик».</i>"
             )
             return
         if cmd == "/scout":
@@ -275,11 +249,13 @@ def _handle_admin_message(msg):
         )
 
     brief = db.get_brief(brief_id)
-    if any(word in text.lower() for word in ("сразу", "публикуй", "в канал")):
+    wants_preview = any(word in text.lower() for word in ("черновик", "превью", "покажи"))
+    if not wants_preview:
         pub_id = _publish_brief(brief, use_draft=True)
         if pub_id:
             bot.notify_admin(
-                f"🚀 Пост <b>#{brief_id}</b> сразу опубликован в канал!\n\n"
+                f"🚀 <b>Твой пост (#{brief_id}) опубликован в канал!</b>\n"
+                f"<b>{html.escape(result['title'])}</b>\n\n"
                 f"🎬 <b>Хук для Reels:</b> <i>{html.escape(result.get('reels_hook', ''))}</i>"
             )
             return
@@ -302,17 +278,16 @@ def run_inbox_sync():
         return
 
     state = db.load_editorial_state()
-    # Повторно отправляем превью, если оно ранее не дошло до админа
+    # Автоматически публикуем готовые черновики, ожидавшие отправки
     for bid, brief in list(state.get("briefs", {}).items()):
         if brief.get("status") == "draft_ready" and not brief.get("preview_message_id") and brief.get("draft_post_html"):
-            pid = bot.send_draft_preview_to_admin(
-                brief_id=bid,
-                post_html=brief["draft_post_html"],
-                source_url=brief.get("url") or None,
-                reels_hook=brief.get("reels_hook", ""),
-            )
-            if pid:
-                db.update_brief(bid, preview_message_id=pid)
+            pub_id = _publish_brief(brief, use_draft=True)
+            if pub_id:
+                bot.notify_admin(
+                    f"🚀 <b>Твой пост (#{bid}) опубликован в канал!</b>\n"
+                    f"<b>{html.escape(brief.get('draft_title') or brief.get('title', ''))}</b>\n\n"
+                    f"🎬 <b>Хук для Reels:</b> <i>{html.escape(brief.get('reels_hook', ''))}</i>"
+                )
 
     offset = state.get("update_offset")
 
