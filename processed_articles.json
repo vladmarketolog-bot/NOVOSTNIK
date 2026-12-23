@@ -1,148 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/21/technology/mark-zuckerberg-meta-california-wealth-tax.html": {
-    "title": "How Mark Zuckerberg Pushed Meta to Shield Him From California’s Proposed Wealth Tax",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 22 Oct 2026 01:21:13 +0000",
-    "processed_at": "2026-10-22T12:38:11.798925",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/21/technology/meta-penalty-new-mexico.html": {
-    "title": "Meta Ordered to Pay $25 Billion Over Cambridge Analytica Privacy Violations",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 21 Oct 2026 22:57:53 +0000",
-    "processed_at": "2026-10-22T12:38:11.927290",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/21/technology/meta-earnings.html": {
-    "title": "Meta Earnings Show Increased A.I. Spending, Even as Cash Pressures Grow",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 21 Oct 2026 22:42:39 +0000",
-    "processed_at": "2026-10-22T12:38:12.058019",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/21/technology/anthropic-ai-agent-claude-duet.html": {
-    "title": "Anthropic Joins the A.I. Agent Race With Claude Duet",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 21 Oct 2026 22:45:12 +0000",
-    "processed_at": "2026-10-22T12:38:12.207564",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/22/world/php-vulnerability-websites-cybersecurity-ai.html": {
-    "title": "Global Rush to Fix PHP Security Flaw Leaves Some Websites Offline",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 22 Oct 2026 11:48:14 +0000",
-    "processed_at": "2026-10-22T12:38:12.353033",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/22/technology/ai-data-centers-paint.html": {
-    "title": "How the A.I. Boom Is Driving Up Sales of Gray Paint",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 22 Oct 2026 09:02:51 +0000",
-    "processed_at": "2026-10-22T12:38:12.485889",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/21/business/gm-ai-electric-vehicles-china.html": {
-    "title": "GM Aims to Bring ‘Eyes-Off’ Driving to AI-Powered Cars Within 2 Years",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 21 Oct 2026 18:23:52 +0000",
-    "processed_at": "2026-10-22T12:38:12.628585",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/21/insider/trump-ai-videos-photos.html": {
-    "title": "How The New York Times Reports on A.I. Images",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 21 Oct 2026 13:21:54 +0000",
-    "processed_at": "2026-10-22T12:38:12.758724",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://neilpatel.com/blog/an-eye-opening-guide-create-grow-facebook-group/": {
-    "title": "How to Use Facebook Groups for Marketing",
-    "source": "neilpatel.com",
-    "published_at": "Wed, 21 Oct 2026 16:00:00 +0000",
-    "processed_at": "2026-10-22T12:38:46.638207",
-    "status": "posted",
-    "telegram_message_id": 164
-  },
-  "https://www.seroundtable.com/google-ads-customer-lifecycle-goals-update-42358.html": {
-    "title": "Google Ads Updates To Customer Lifecycle Goals For Holidays - Search Engine Roundtable",
-    "source": "Google News Search",
-    "published_at": "Thu, 22 Oct 2026 11:30:00 GMT",
-    "processed_at": "2026-10-22T12:38:46.645427",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/22/technology/tech-lawsuit-settlements-meta-google.html": {
-    "title": "How a Legal Backlash Against Big Tech Is Forcing Big Changes",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 22 Oct 2026 19:29:30 +0000",
-    "processed_at": "2026-10-23T12:17:11.301034",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/22/business/media/ai-disinfo-chatbots-elections.html": {
-    "title": "A.I. and Its Dangers Are Embedded In the Midterm Elections",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 22 Oct 2026 17:07:44 +0000",
-    "processed_at": "2026-10-23T12:17:11.376102",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/23/podcasts/hardfork-billy-evans-holmes.html": {
-    "title": "What’s the Deal With Billy Evans? A Spoiler-Filled Guide to ‘You Can See Everything’",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 23 Oct 2026 11:00:05 +0000",
-    "processed_at": "2026-10-23T12:17:11.468371",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/22/technology/what-is-php-vulnerability-risks.html": {
-    "title": "What Is PHP? Why Are Government and Business Websites Going Offline?",
-    "source": "rss.nytimes.com",
-    "published_at": "Thu, 22 Oct 2026 21:31:29 +0000",
-    "processed_at": "2026-10-23T12:17:11.550244",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/21/us/politics/php-vulnerability-ai-openai-cybersecurity.html": {
-    "title": "A.I. Discovered a Critical Vulnerability in PHP, a Coding Language Behind Many Websites",
-    "source": "rss.nytimes.com",
-    "published_at": "Wed, 21 Oct 2026 19:04:36 +0000",
-    "processed_at": "2026-10-23T12:17:11.653852",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.snowflake.com/en/blog/horizon-context-business-knowledge-ai/": {
-    "title": "Horizon Context: Put Your Business Knowledge to Work for AI - Snowflake",
-    "source": "Google News Search",
-    "published_at": "Tue, 20 Oct 2026 18:58:55 GMT",
-    "processed_at": "2026-10-23T12:17:30.089602",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://ppc.land/google-ads-lets-retailers-multiply-new-customer-values-up-to-5x/": {
-    "title": "Google Ads lets retailers multiply new customer values up to 5x - PPC Land",
-    "source": "Google News Search",
-    "published_at": "Thu, 22 Oct 2026 15:55:59 GMT",
-    "processed_at": "2026-10-23T12:17:41.797726",
-    "status": "posted",
-    "telegram_message_id": 165
-  },
-  "https://appleworld.today/2026/10/creating-brand-loyalty-and-maintaining-customer-retention-on-shopify/": {
-    "title": "Creating brand loyalty and maintaining customer retention on Shopify - Apple World Today",
-    "source": "Google News Search",
-    "published_at": "Thu, 22 Oct 2026 07:15:00 GMT",
-    "processed_at": "2026-10-23T12:17:41.804830",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/23/technology/personaltech/iphone-duo-review-tablet-smartphone.html": {
     "title": "Apple’s Foldable iPhone Duo Arrives in Stores: Smartphone Review",
     "source": "rss.nytimes.com",
@@ -4006,5 +3862,61 @@
     "processed_at": "2026-12-21T16:31:29.344622",
     "status": "ignored",
     "telegram_message_id": null
+  },
+  "https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why": {
+    "title": "How Microsoft fixed Copilot, and why context beats smarter models | Jacob Andreou (Microsoft)",
+    "source": "lennysnewsletter.com",
+    "published_at": "Wed, 23 Dec 2026 13:02:43 GMT",
+    "processed_at": "2026-12-23T14:28:54.501758",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://chartmogul.com/blog/plg-growth-lab-wrap/": {
+    "title": "Seven cities, plenty to talk about: that’s a wrap on the PLG Growth Lab",
+    "source": "chartmogul.com",
+    "published_at": "2026-10-29T00:00:00+00:00",
+    "processed_at": "2026-12-23T14:29:04.257171",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.elenaverna.com/p/my-predictions-for-b2b-in-2027": {
+    "title": "My predictions for B2B in 2027",
+    "source": "elenaverna.com",
+    "published_at": "Thu, 17 Dec 2026 19:31:36 GMT",
+    "processed_at": "2026-12-23T14:29:22.102023",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.howtheygrow.co/p/im-back-but-different": {
+    "title": "I'm back, but different",
+    "source": "howtheygrow.co",
+    "published_at": "Tue, 24 Feb 2026 14:02:51 GMT",
+    "processed_at": "2026-12-23T14:29:30.625643",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://churnkey.co/blog/india-one-click-cancel-subscription-trap": {
+    "title": "India MP demands one-click cancellation for subscriptions",
+    "source": "churnkey.co",
+    "published_at": "Tue, 22 Dec 2026 00:00:00 GMT",
+    "processed_at": "2026-12-23T14:29:34.944171",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://clevertap.com/blog/step-away-from-the-dashboard-not-the-customer/": {
+    "title": "Step Away From the Dashboard, Not the Customer",
+    "source": "clevertap.com",
+    "published_at": "Mon, 14 Dec 2026 13:16:41 +0000",
+    "processed_at": "2026-12-23T14:29:34.948007",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.growthunhinged.com/p/self-driving-gtm": {
+    "title": "Self-driving GTM?",
+    "source": "rss.beehiiv.com",
+    "published_at": "2026-12-16T11:50:00Z",
+    "processed_at": "2026-12-23T14:29:35.485959",
+    "status": "posted",
+    "telegram_message_id": 224
   }
 }
