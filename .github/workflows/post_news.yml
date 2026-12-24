@@ -29,6 +29,11 @@ on:
 permissions:
   contents: write
 
+# Очередь запусков: гарантирует, что cron-задачи не перезапишут editorial_state.json друг друга
+concurrency:
+  group: novostnik-editorial-state
+  cancel-in-progress: false
+
 jobs:
   run-bot:
     runs-on: ubuntu-latest

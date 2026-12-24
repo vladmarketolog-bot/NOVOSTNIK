@@ -324,6 +324,7 @@ def run_inbox_sync():
                 _handle_admin_message(upd.message)
         except Exception as e:
             logger.error(f"Ошибка обработки update {upd.update_id}: {e}")
+            bot.notify_admin("⚠️ Временный сбой при обработке сообщения (Gemini/Telegram). Попробуй переслать ещё раз.")
 
 
 def run_feature():

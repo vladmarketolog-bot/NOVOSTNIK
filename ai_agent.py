@@ -45,7 +45,7 @@ def _get_client() -> genai.Client:
         _client = genai.Client(
             api_key=config.GEMINI_API_KEY,
             http_options=types.HttpOptions(
-                timeout=45_000,
+                timeout=30_000,
                 retry_options=types.HttpRetryOptions(attempts=1),
             ),
         )
@@ -69,7 +69,7 @@ def _run_structured_interaction(
             models_to_try.append(fb)
 
     last_err = None
-    for round_idx in range(3):
+    for round_idx in range(2):
         for model_name in models_to_try:
             try:
                 interaction = client.interactions.create(
@@ -87,8 +87,8 @@ def _run_structured_interaction(
             except Exception as e:
                 last_err = e
                 logger.warning(f"Модель {model_name} (раунд {round_idx + 1}) не ответила: {e}")
-        if round_idx < 2:
-            time.sleep(2 * (round_idx + 1))
+        if round_idx == 0:
+            time.sleep(2)
     logger.error(f"Все модели Gemini API недоступны: {last_err}")
     raise last_err
 
@@ -306,7 +306,7 @@ def _sanitize_poll_payload(res: BlindTestResult) -> dict:
         flags=re.IGNORECASE,
     )
     option_prefix_re = re.compile(
-        r"^\s*(?:вариант\s*[абвabc123]|[абвabc123]\s*[\)\.\:])\s*",
+        r"^\s*(?:вариант\s*[абвabc123]\s*[:\)\.\-–—]*|[абвabc123]\s*[\)\.\:])\s*",
         flags=re.IGNORECASE,
     )
 

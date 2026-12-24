@@ -22,10 +22,15 @@ ALLOWED_TELEGRAM_TAG_RE = re.compile(
     r"</?(?!b\b|strong\b|i\b|em\b|u\b|ins\b|s\b|strike\b|del\b|code\b|pre\b|a\b|tg-spoiler\b|blockquote\b)[a-zA-Z0-9-]+[^>]*>",
     flags=re.IGNORECASE,
 )
+RAW_LT_RE = re.compile(
+    r"<(?!(?:/?(?:b|strong|i|em|u|ins|s|strike|del|code|pre|tg-spoiler|blockquote)\b[^>]*>|a\s+[^>]*>|/a>))",
+    flags=re.IGNORECASE,
+)
+RAW_AMP_RE = re.compile(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)")
 
 
 def normalize_telegram_html(text: str) -> str:
-    """Приводит текст от модели к валидному Telegram HTML без неподдерживаемых тегов (<br>, <p> и т.д.)."""
+    """Приводит текст от модели к валидному Telegram HTML без неподдерживаемых тегов (<br>, <p>) и сырых </> символов."""
     cleaned = text.strip()
     # Конвертируем <br>, <p>, <li> в переносы строк и буллеты
     cleaned = re.sub(r"<br\s*/?>", "\n", cleaned, flags=re.IGNORECASE)
@@ -39,24 +44,42 @@ def normalize_telegram_html(text: str) -> str:
     cleaned = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", cleaned, flags=re.DOTALL)
     # Убираем случайные markdown-заголовки ### в начале строк
     cleaned = re.sub(r"(?m)^#{1,4}\s*", "", cleaned)
+    # Экранируем случайные & (R&D) и < (CAC < LTV), чтобы Telegram HTML парсер не падал
+    cleaned = RAW_AMP_RE.sub("&amp;", cleaned)
+    cleaned = RAW_LT_RE.sub("&lt;", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()
 
 
-def format_post_html(post_html: str, source_url: str | None = None) -> str:
-    """Форматирует HTML-пост и аккуратно подставляет ссылку на первоисточник."""
+def format_post_html(post_html: str, source_url: str | None = None, max_len: int = 4090) -> str:
+    """Форматирует HTML-пост, подставляет ссылку и гарантирует соблюдение лимита Telegram (4096 символов)."""
     formatted = normalize_telegram_html(post_html)
+    link_block = ""
     if source_url:
         safe_url = html.escape(source_url, quote=True)
         link_block = f'🔗 <a href="{safe_url}">Читать первоисточник</a>'
         if "{link}" in formatted:
-            formatted = formatted.replace("{link}", link_block)
+            body, _, _ = formatted.partition("{link}")
+            formatted = f"{body.rstrip()}\n\n{link_block}"
         elif "{{link}}" in formatted:
-            formatted = formatted.replace("{{link}}", link_block)
+            body, _, _ = formatted.partition("{{link}}")
+            formatted = f"{body.rstrip()}\n\n{link_block}"
         else:
             formatted = f"{formatted}\n\n{link_block}"
     else:
         formatted = formatted.replace("{link}", "").replace("{{link}}", "").strip()
+
+    if len(formatted) > max_len:
+        # Безопасно подрезаем текст до лимита (без обрыва тегов в середине)
+        reserve = len(link_block) + 10 if link_block else 10
+        body_part = formatted[: max(200, max_len - reserve)]
+        # Убираем незакрытый обрезанный тег в конце
+        body_part = re.sub(r"<[^>]*$", "", body_part).rstrip()
+        # Закрываем частые теги, если остались незакрытыми
+        for tag in ("tg-spoiler", "blockquote", "code", "pre", "b", "i", "a"):
+            if body_part.lower().count(f"<{tag}") > body_part.lower().count(f"</{tag}>"):
+                body_part += f"</{tag}>"
+        formatted = f"{body_part}...\n\n{link_block}" if link_block else f"{body_part}..."
     return formatted
 
 
@@ -235,7 +258,12 @@ def notify_admin(text: str):
     if not bot or not config.ADMIN_CHAT_ID:
         return
     try:
-        bot.send_message(chat_id=config.ADMIN_CHAT_ID, text=text, parse_mode="HTML", disable_web_page_preview=True)
+        bot.send_message(
+            chat_id=config.ADMIN_CHAT_ID,
+            text=text[:4000],
+            parse_mode="HTML",
+            disable_web_page_preview=True,
+        )
     except Exception as e:
         logger.warning(f"Не удалось отправить уведомление админу: {e}")
 
