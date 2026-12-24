@@ -48,11 +48,19 @@
       "url": "https://www.growthunhinged.com/p/self-driving-gtm",
       "telegram_message_id": 224,
       "published_at": "2026-12-23T14:29:35.489130"
+    },
+    {
+      "rubric": "blind_test",
+      "title": "Слепой тест: Опросник при онбординге",
+      "summary": "Как добавление барьера в виде вопросов подняло конверсию в оплату",
+      "url": "",
+      "telegram_message_id": 225,
+      "published_at": "2026-12-24T18:36:37.272013"
     }
   ],
   "last_rubric_runs": {
     "feature": "2026-12-22T15:16:26.451831",
-    "blind_test": "2026-12-22T15:21:26.731900",
+    "blind_test": "2026-12-24T18:36:37.272021",
     "case": "2026-12-23T14:29:35.489135"
   }
 }
