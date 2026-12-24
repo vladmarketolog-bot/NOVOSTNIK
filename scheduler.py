@@ -348,8 +348,8 @@ def run_feature():
 
 
 def run_blind_test():
-    """Публикует интерактивный 'Слепой тест' (Telegram Poll + разбор под спойлером)."""
-    logger.info("=== Запуск рубрики: Слепой тест ===")
+    """Публикует интерактивный опрос по кейсу: контекст -> опрос -> разбор под спойлером."""
+    logger.info("=== Запуск рубрики: Опрос по кейсу ===")
     config.validate_config()
     recent = db.get_recent_topics()
     res = ai_agent.generate_blind_test(recent)
@@ -357,7 +357,8 @@ def run_blind_test():
     poll_msg_id = bot.send_poll_to_channel(
         question=res["poll_question"],
         options=res["poll_options"],
-        explanation_post_html=res["companion_post_html"],
+        setup_post_html=res["setup_post_html"],
+        answer_post_html=res["answer_post_html"],
     )
     if poll_msg_id:
         db.record_published_post(
@@ -366,7 +367,7 @@ def run_blind_test():
             summary=res["summary"],
             telegram_message_id=poll_msg_id,
         )
-        bot.notify_admin(f"🎯 <b>Слепой тест опубликован!</b> ({html.escape(res['title'])})")
+        bot.notify_admin(f"🎯 <b>Опрос по кейсу опубликован!</b> ({html.escape(res['title'])})")
 
 
 def run_digest():

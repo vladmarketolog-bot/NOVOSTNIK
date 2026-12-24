@@ -204,9 +204,15 @@ def get_recent_published_posts(days: int = 7) -> list[dict]:
 
 
 def get_recent_topics(limit: int = 12) -> list[str]:
-    """Возвращает заголовки последних опубликованных постов, чтобы рубрики не повторялись."""
+    """Возвращает заголовки и суть последних постов, чтобы рубрики не повторялись."""
     posts = load_editorial_state().get("published_posts", [])
-    return [p.get("title", "") for p in posts[-limit:] if p.get("title")]
+    items = []
+    for p in posts[-limit:]:
+        title = p.get("title", "").strip()
+        summary = p.get("summary", "").strip()
+        if title:
+            items.append(f"{title} — {summary}" if summary else title)
+    return items
 
 
 if not DB_FILE_PATH.exists():

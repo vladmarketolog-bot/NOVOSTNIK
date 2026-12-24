@@ -102,9 +102,10 @@ def post_to_channel(
 def send_poll_to_channel(
     question: str,
     options: list[str],
-    explanation_post_html: str | None = None,
+    setup_post_html: str | None = None,
+    answer_post_html: str | None = None,
 ) -> int | None:
-    """Публикует интерактивный опрос ('Слепой тест') в канал и разбор под спойлером следом."""
+    """Публикует в правильном порядке: 1) контекст задачи -> 2) чистый опрос -> 3) разбор под спойлером."""
     if not bot:
         logger.error("Невозможно отправить опрос: bot не инициализирован.")
         return None
@@ -116,22 +117,31 @@ def send_poll_to_channel(
         return None
 
     try:
+        setup_msg_id = None
+        if setup_post_html:
+            setup_msg_id = post_to_channel(
+                setup_post_html,
+                source_url=None,
+                disable_preview=True,
+            )
+
         poll_msg = bot.send_poll(
             chat_id=config.TELEGRAM_CHANNEL_ID,
             question=safe_question,
             options=safe_options,
             is_anonymous=True,
+            reply_to_message_id=setup_msg_id,
         )
         logger.info(f"Опрос опубликован! Poll Message ID: {poll_msg.message_id}")
 
-        if explanation_post_html:
+        if answer_post_html:
             post_to_channel(
-                explanation_post_html,
+                answer_post_html,
                 source_url=None,
                 disable_preview=True,
                 reply_to_message_id=poll_msg.message_id,
             )
-        return poll_msg.message_id
+        return setup_msg_id or poll_msg.message_id
     except Exception as e:
         logger.error(f"Ошибка публикации опроса в Telegram: {e}")
         return None
