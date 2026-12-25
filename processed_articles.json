@@ -1,100 +1,4 @@
 {
-  "https://www.nytimes.com/2026/10/23/technology/personaltech/iphone-duo-review-tablet-smartphone.html": {
-    "title": "Apple’s Foldable iPhone Duo Arrives in Stores: Smartphone Review",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 23 Oct 2026 16:14:56 +0000",
-    "processed_at": "2026-10-24T11:43:55.992991",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/23/business/energy-environment/ohio-election-gas-prices.html": {
-    "title": "Why Anger About Data Centers and Energy Prices May Not Swing Votes",
-    "source": "rss.nytimes.com",
-    "published_at": "Fri, 23 Oct 2026 16:00:09 +0000",
-    "processed_at": "2026-10-24T11:43:56.090079",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.bwmarketingworld.com/article/coco-rides-seeks-lifecycle-marketing-agency-to-drive-rider-retention-growth-630028": {
-    "title": "COCO Rides Seeks Lifecycle Marketing Agency To Drive Rider Retention & Growth - BW Marketing World",
-    "source": "Google News Search",
-    "published_at": "Fri, 23 Oct 2026 07:57:43 GMT",
-    "processed_at": "2026-10-24T11:44:15.958487",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://finance.yahoo.com/technology/ai/articles/gainsight-proves-ai-native-services-050000564.html": {
-    "title": "Gainsight Proves AI-Native Services Model for Retention as Atlas Manages Over $75M in Customer ARR - Yahoo Finance",
-    "source": "Google News Search",
-    "published_at": "Tue, 20 Oct 2026 05:00:00 GMT",
-    "processed_at": "2026-10-24T11:44:29.240866",
-    "status": "posted",
-    "telegram_message_id": 166
-  },
-  "https://neilpatel.com/blog/4-ps-of-marketing/": {
-    "title": "The 4 Ps of Marketing: Product, Price, Place, and Promotion",
-    "source": "neilpatel.com",
-    "published_at": "Fri, 23 Oct 2026 16:00:00 +0000",
-    "processed_at": "2026-10-24T11:44:29.247999",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/25/technology/personaltech/openai-dots-meta-muse-4-killer-tasks.html": {
-    "title": "Put Your A.I. Agents to Work with These 4 Killer Tasks",
-    "source": "rss.nytimes.com",
-    "published_at": "Sun, 25 Oct 2026 09:01:00 +0000",
-    "processed_at": "2026-10-25T12:13:03.429316",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nytimes.com/2026/10/24/world/europe/ukraine-starshield-drone-speed.html": {
-    "title": "Elon Musk Says Ukraine Violated Starlink’s Rules",
-    "source": "rss.nytimes.com",
-    "published_at": "Sun, 25 Oct 2026 09:28:35 +0000",
-    "processed_at": "2026-10-25T12:13:03.577656",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.consumeraffairs.com/news/higher-auto-insurance-bills-are-putting-customer-loyalty-to-the-test-102326.html": {
-    "title": "Higher auto insurance bills are putting customer loyalty to the test - ConsumerAffairs",
-    "source": "Google News Search",
-    "published_at": "Fri, 23 Oct 2026 12:05:45 GMT",
-    "processed_at": "2026-10-25T12:13:03.929501",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.nbcnews.com/business/personal-finance/money-stop-loyal-customer-rcna603023": {
-    "title": "How to avoid the ‘loyalty tax’ on your monthly bills - NBC News",
-    "source": "Google News Search",
-    "published_at": "Mon, 19 Oct 2026 14:20:01 GMT",
-    "processed_at": "2026-10-25T12:13:05.217398",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.salesforce.com/ap/marketing/email/best-email-marketing-platform/small-business/": {
-    "title": "Best Email Marketing Platform for Small Business in 2026 - Salesforce",
-    "source": "Google News Search",
-    "published_at": "Wed, 21 Oct 2026 16:22:49 GMT",
-    "processed_at": "2026-10-25T12:14:54.231393",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
-  "https://www.cmswire.com/customer-experience/can-your-customers-see-your-org-chart-in-every-interaction/": {
-    "title": "Can Your Customers See Your Org Chart in Every Interaction? - CMSWire",
-    "source": "Google News Search",
-    "published_at": "Fri, 23 Oct 2026 18:32:41 GMT",
-    "processed_at": "2026-10-25T12:15:08.936275",
-    "status": "posted",
-    "telegram_message_id": 167
-  },
-  "https://www.techtarget.com/enterprise-software/tip/CX-personalization-Why-its-important-and-how-to-deliver-it": {
-    "title": "CX personalization: Why it's important and how to deliver it - TechTarget",
-    "source": "Google News Search",
-    "published_at": "Wed, 21 Oct 2026 07:00:00 GMT",
-    "processed_at": "2026-10-25T12:15:08.942256",
-    "status": "ignored",
-    "telegram_message_id": null
-  },
   "https://www.nytimes.com/2026/10/25/technology/personaltech/openai-dots-meta-muse-killer-tasks.html": {
     "title": "Put Your A.I. Agents to Work with These 5 Killer Tasks",
     "source": "rss.nytimes.com",
@@ -3918,5 +3822,37 @@
     "processed_at": "2026-12-23T14:29:35.485959",
     "status": "posted",
     "telegram_message_id": 224
+  },
+  "https://www.lennysnewsletter.com/p/why-ai-is-creating-a-boom-of-new": {
+    "title": "Why AI is creating a boom of new artists | Inside the next creator economy",
+    "source": "lennysnewsletter.com",
+    "published_at": "Tue, 22 Dec 2026 13:31:57 GMT",
+    "processed_at": "2026-12-25T14:23:20.648584",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://chartmogul.com/blog/contact-lists-profiles/": {
+    "title": "Your customer data just got a lot more actionable 🚀",
+    "source": "chartmogul.com",
+    "published_at": "2026-10-12T00:00:00+00:00",
+    "processed_at": "2026-12-25T14:28:15.011072",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://clevertap.com/blog/cleverai-campaign-decisioning-agents-the-right-campaign-for-each-customer-in-the-right-moment/": {
+    "title": "CleverAI™ Campaign Decisioning Agents: The Right Campaign for Each Customer, in the Right Moment",
+    "source": "clevertap.com",
+    "published_at": "Mon, 14 Dec 2026 10:02:03 +0000",
+    "processed_at": "2026-12-25T14:28:15.014445",
+    "status": "ignored",
+    "telegram_message_id": null
+  },
+  "https://www.revenuecat.com/blog/growth/koby-conrad-sunflower-sub-club-podcast-2026": {
+    "title": "Sunflower hit a $1M run rate in 10 months, but Koby Conrad wants to make the app free",
+    "source": "revenuecat.com",
+    "published_at": "Wed, 23 Dec 2026 19:29:13 GMT",
+    "processed_at": "2026-12-25T14:28:15.416556",
+    "status": "posted",
+    "telegram_message_id": 227
   }
 }
