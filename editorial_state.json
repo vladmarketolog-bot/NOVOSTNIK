@@ -64,11 +64,20 @@
       "url": "https://www.revenuecat.com/blog/growth/koby-conrad-sunflower-sub-club-podcast-2026",
       "telegram_message_id": 227,
       "published_at": "2026-12-25T14:28:15.421951"
+    },
+    {
+      "rubric": "digest",
+      "title": "LTV-дайджест недели",
+      "summary": "Сводка 5 материалов недели",
+      "url": "",
+      "telegram_message_id": 228,
+      "published_at": "2026-12-27T19:22:57.992736"
     }
   ],
   "last_rubric_runs": {
     "feature": "2026-12-22T15:16:26.451831",
     "blind_test": "2026-12-24T18:36:37.272021",
-    "case": "2026-12-25T14:28:15.421957"
+    "case": "2026-12-25T14:28:15.421957",
+    "digest": "2026-12-27T19:22:57.992745"
   }
 }
