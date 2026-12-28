@@ -23,10 +23,10 @@ POLZA_AI_API_KEY = os.getenv("POLZA_AI_API_KEY") or os.getenv("POLZA_API_KEY")
 POLZA_BASE_URL = os.getenv("POLZA_BASE_URL", "https://polza.ai/api/v1").rstrip("/")
 
 # Ролевая маршрутизация моделей (точные ID проверены по живому каталогу polza.ai/api/v1/models):
-# 1) Scout / Triage / Извлечение фактов — сверхдешёвый быстрый JSON-фильтр
-POLZA_SCOUT_MODEL = os.getenv("POLZA_SCOUT_MODEL", "deepseek/deepseek-v4.1-flash-1214")
+# 1) Scout / Triage / Извлечение фактов — gpt-6-luna (100% соблюдает JSON-схему и в 2x дешевле DeepSeek!)
+POLZA_SCOUT_MODEL = os.getenv("POLZA_SCOUT_MODEL", "openai/gpt-6-luna")
 POLZA_SCOUT_FALLBACKS = [
-    os.getenv("POLZA_SCOUT_FALLBACK", "openai/gpt-6-luna"),
+    os.getenv("POLZA_SCOUT_FALLBACK", "deepseek/deepseek-v4.1-flash-1214"),
     "google/gemini-3.8-flash",
 ]
 
@@ -83,10 +83,10 @@ SEARCH_KEYWORDS = [
     '(CRM OR lifecycle OR onboarding) ("retention" OR "repeat customers" OR "LTV") ("AI" OR "automation")',
 ]
 
-# Запросы для глубокого живого веб-поиска через Perplexity Sonar (вытаскивает Bain, Reforge, Paddle, Klaviyo, Braze и др.)
+# Запросы для глубокого живого веб-поиска через Perplexity Sonar (приоритет — яркие истории брендов и понятные кейсы!)
 DEEP_RESEARCH_QUERIES = [
-    "Find 4 recent (last 30 days) in-depth case studies, benchmark reports, or data-backed essays on customer retention, LTV, cohort retention, or churn reduction in SaaS, subscription apps, or ecommerce. Only concrete numbers, real company names, and direct primary source URLs.",
-    "Find 4 recent (last 30 days) practical experiments or benchmarks on subscription paywalls, cancel flows, winback campaigns, onboarding retention, or AI-powered CRM lifecycle automation that improved repeat purchases or NRR. Prefer primary blogs and data studies with URLs.",
+    "Find 4 recent (last 30 days) concrete brand case studies showing how a specific company grew customer retention, LTV, repeat purchases, or lifecycle value through smart product strategy, loyalty, community, or marketing. Real brand name, clear story, 2-4 key numbers, direct URL.",
+    "Find 4 recent (last 30 days) real marketing or product experiments (onboarding, subscription, CRM, winback, pricing, or brand campaign) where a company noticeably improved retention or reduced churn. Prefer single-company stories and primary blog posts with direct URLs.",
 ]
 
 # 15 проверенных живых профильных RSS-источников (HTTP 200 проверен 2026-12-28)

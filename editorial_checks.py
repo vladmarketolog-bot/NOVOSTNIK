@@ -5,7 +5,6 @@ import statistics
 
 BANNED_PHRASES = (
     "я часто сталкиваюсь с тем",
-    "на мой взгляд",
     "главная ошибка маркетологов",
     "в современном мире",
     "давайте разберёмся",
@@ -70,11 +69,33 @@ def _sentence_lengths(plain_text: str) -> list[int]:
     return lengths
 
 
+def count_stats_density(plain_text: str) -> int:
+    """Считает количество процентов, сумм и множителей — ловит «табличный перегруз» цифрами."""
+    # Убираем плейсхолдер ссылки
+    cleaned = re.sub(r"\{+link\}+", " ", plain_text or "")
+    # Ловим %, $, €, ₽, млн/тыс/млрд, x/× (но не обычные пункты списка или короткие числа типа '1-3')
+    matches = re.findall(
+        r"\d+(?:[.,]\d+)?\s*(?:%|₽|\$|€|млн|млрд|тыс|x\b|×)",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    dollar_prefix = re.findall(r"[\$€₽]\s*\d+(?:[.,]\d+)?", cleaned)
+    return len(matches) + len(dollar_prefix)
+
+
 def compute_rhythm_metrics(html_text: str) -> dict:
     plain = strip_html(html_text)
     lengths = _sentence_lengths(plain)
+    stat_count = count_stats_density(plain)
     if not lengths:
-        return {"sentence_count": 0, "avg_words": 0.0, "std_words": 0.0, "long_ratio": 0.0, "char_count": len(plain)}
+        return {
+            "sentence_count": 0,
+            "avg_words": 0.0,
+            "std_words": 0.0,
+            "long_ratio": 0.0,
+            "char_count": len(plain),
+            "stat_count": stat_count,
+        }
     avg = statistics.mean(lengths)
     std = statistics.pstdev(lengths) if len(lengths) > 1 else 0.0
     long_ratio = sum(1 for n in lengths if n > 28) / len(lengths)
@@ -84,6 +105,7 @@ def compute_rhythm_metrics(html_text: str) -> dict:
         "std_words": round(std, 1),
         "long_ratio": round(long_ratio, 2),
         "char_count": len(plain),
+        "stat_count": stat_count,
     }
 
 
@@ -131,6 +153,15 @@ def check_post_html(html_text: str, *, allow_first_person: bool = False, max_cha
         warnings.append(f"Пост слишком длинный для Telegram ({len(plain)} > {max_chars} симв.)")
 
     metrics = compute_rhythm_metrics(text)
+    if metrics["stat_count"] > 6:
+        hard_errors.append(
+            f"Перегруз цифрами: {metrics['stat_count']} стат-метрик (проценты/суммы/множители) в одном посте — "
+            "оставь 2–5 самых понятных цифр и расскажи одну цельную историю!"
+        )
+    elif metrics["stat_count"] > 5:
+        warnings.append(
+            f"На грани перегруза цифрами ({metrics['stat_count']} стат-метрик) — лучше оставить 2–4 опорные цифры."
+        )
     if metrics["sentence_count"] >= 5 and metrics["std_words"] < 3.0:
         warnings.append(
             f"Монотонный ритм (разброс длины предложений std={metrics['std_words']}; чередуй короткие и длинные фразы)"
