@@ -128,38 +128,39 @@ def _call_polza_structured_once(
                 raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:350]}")
             return resp.json()
 
-    # Стратегия 1: forced tool calling (идеально работает на Claude 5.6, GPT-6.2, DeepSeek V4.1, Gemini 4)
-    try:
-        payload = {
-            "model": model,
-            "messages": base_messages,
-            "max_tokens": max_tokens,
-            "tools": [
-                {
-                    "type": "function",
-                    "function": {
-                        "name": tool_name,
-                        "description": f"Отправь строго структурированный результат по схеме {schema_cls.__name__}.",
-                        "parameters": schema,
-                    },
-                }
-            ],
-            "tool_choice": {"type": "function", "function": {"name": tool_name}},
-        }
-        data = _post(payload)
-        _record_usage(model, data.get("usage"))
-        msg = data["choices"][0]["message"]
-        tool_calls = msg.get("tool_calls") or []
-        if tool_calls:
-            args_raw = tool_calls[0]["function"]["arguments"]
-            args_obj = json.loads(args_raw) if isinstance(args_raw, str) else args_raw
-            return schema_cls.model_validate(args_obj)
-        content = msg.get("content") or ""
-        if content:
-            return schema_cls.model_validate(_extract_json_object(content))
-        raise ValueError("Ответ tool_choice не содержал ни tool_calls, ни content")
-    except Exception as e_tool:
-        logger.debug(f"[{model}] tool_choice не сработал ({e_tool}), пробую response_format json_schema...")
+    # Стратегия 1: forced tool calling (надёжно для OpenAI, DeepSeek, Gemini; у Anthropic на Polza.ai — сразу json_schema без лишнего 400)
+    if not model.startswith("anthropic/"):
+        try:
+            payload = {
+                "model": model,
+                "messages": base_messages,
+                "max_tokens": max_tokens,
+                "tools": [
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": tool_name,
+                            "description": f"Отправь строго структурированный результат по схеме {schema_cls.__name__}.",
+                            "parameters": schema,
+                        },
+                    }
+                ],
+                "tool_choice": {"type": "function", "function": {"name": tool_name}},
+            }
+            data = _post(payload)
+            _record_usage(model, data.get("usage"))
+            msg = data["choices"][0]["message"]
+            tool_calls = msg.get("tool_calls") or []
+            if tool_calls:
+                args_raw = tool_calls[0]["function"]["arguments"]
+                args_obj = json.loads(args_raw) if isinstance(args_raw, str) else args_raw
+                return schema_cls.model_validate(args_obj)
+            content = msg.get("content") or ""
+            if content:
+                return schema_cls.model_validate(_extract_json_object(content))
+            raise ValueError("Ответ tool_choice не содержал ни tool_calls, ни content")
+        except Exception as e_tool:
+            logger.debug(f"[{model}] tool_choice не сработал ({e_tool}), пробую response_format json_schema...")
 
     # Стратегия 2: response_format json_schema
     try:
