@@ -83,21 +83,26 @@ SEARCH_KEYWORDS = [
     '(CRM OR lifecycle OR onboarding) ("retention" OR "repeat customers" OR "LTV") ("AI" OR "automation")',
 ]
 
-# Запросы для глубокого живого веб-поиска через Perplexity Sonar (приоритет — яркие истории брендов и понятные кейсы!)
+# Запросы для глубокого живого веб-поиска через Perplexity Sonar (ТОЛЬКО истории конкретных брендов — не сводные PDF-отчёты!)
 DEEP_RESEARCH_QUERIES = [
-    "Find 4 recent (last 30 days) concrete brand case studies showing how a specific company grew customer retention, LTV, repeat purchases, or lifecycle value through smart product strategy, loyalty, community, or marketing. Real brand name, clear story, 2-4 key numbers, direct URL.",
-    "Find 4 recent (last 30 days) real marketing or product experiments (onboarding, subscription, CRM, winback, pricing, or brand campaign) where a company noticeably improved retention or reduced churn. Prefer single-company stories and primary blog posts with direct URLs.",
+    "Find 4 recent (last 30 days) stories about ONE specific well-known or growing consumer, DTC, ecommerce, or app brand (like Ritual, Duolingo, Sephora, Starbucks, Netflix, etc.) launching a product line, loyalty program, campaign, or retention strategy to grow LTV or keep customers longer. Skip 'State of' reports and generic benchmark lists. Include direct article URLs.",
+    "Find 4 recent (last 30 days) concrete marketing case studies from Marketing Brew, Modern Retail, Retail Dive, Harvard Business Review, Bain, or brand blogs explaining how a single company reduced churn or increased repeat purchases with a clear human story. Include direct article URLs.",
 ]
 
-# 15 проверенных живых профильных RSS-источников (HTTP 200 проверен 2026-12-28)
+# Проверенные живые профильные RSS-источники (HTTP 200 проверен 2026-12-28):
+# 1) Истории конкретных брендов (как кейс Ritual!) + 2) Глубокие SaaS/подписочные/DTC блоги
 RSS_FEEDS = [
-    "https://www.revenuecat.com/blog/rss.xml",       # Подписки, paywall, LTV, мобильные когорты
-    "https://churnkey.co/blog/rss.xml",              # Отток, cancel flow, involuntary churn
-    "https://chartmogul.com/blog/feed.xml",          # SaaS retention, NRR, churn benchmarks
-    "https://adapty.io/blog/feed/",                  # Монетизация подписок, LTV, paywalls
+    "https://www.modernretail.co/feed",              # DTC и ритейл бренды: живые истории, повторные покупки, LTV
+    "https://www.marketingdive.com/feeds/news/",     # Маркетинг-стратегии и кампании крупных брендов
+    "https://www.glossy.co/feed/",                   # Fashion/Beauty бренды, скидки, лояльность, удержание
+    "https://www.retaildive.com/feeds/news/",        # Ритейл, программы лояльности, отток покупателей
+    "https://www.revenuecat.com/blog/rss.xml",       # Подписки, кейсы мобильных приложений, LTV
+    "https://churnkey.co/blog/rss.xml",              # Отток, cancel flow, удержание подписок
+    "https://chartmogul.com/blog/feed.xml",          # SaaS retention, NRR, кейсы роста базы
+    "https://adapty.io/blog/feed/",                  # Монетизация подписок и кейсы приложений
     "https://commonthreadco.com/blogs/coachs-corner.atom",  # Ecommerce DTC LTV/CAC, повторные заказы
-    "https://www.lennysnewsletter.com/feed",         # Рост продукта, активация, retention curves
-    "https://www.growthunhinged.com/feed",           # Kyle Poyar: PLG, прайсинг, NRR, expansion
+    "https://www.lennysnewsletter.com/feed",         # Продуктовый рост и удержание
+    "https://www.growthunhinged.com/feed",           # Kyle Poyar: кейсы прайсинга и роста компаний
     "https://www.elenaverna.com/feed",               # PLG, retention loops, монетизация
     "https://clevertap.com/blog/feed/",              # CRM и мобильное удержание
     "https://useinsider.com/blog/feed/",             # Customer engagement, lifecycle, CRM

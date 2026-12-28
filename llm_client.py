@@ -128,8 +128,9 @@ def _call_polza_structured_once(
                 raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:350]}")
             return resp.json()
 
-    # Стратегия 1: forced tool calling (надёжно для OpenAI, DeepSeek, Gemini; у Anthropic на Polza.ai — сразу json_schema без лишнего 400)
-    if not model.startswith("anthropic/"):
+    # Стратегия 1: forced tool calling (у Anthropic и gpt-6.2-sol-pro на Polza.ai — сразу json_schema без 400/502)
+    skip_tool_choice = model.startswith("anthropic/") or model == "openai/gpt-6.2-sol-pro"
+    if not skip_tool_choice:
         try:
             payload = {
                 "model": model,

@@ -64,23 +64,31 @@ def run_scout(dry_run: bool = False):
         fs = ai_agent.screen_article_for_ltv(title, text, source)
         rel_score = int(fs.get("relevance_score", 0))
         depth_score = int(fs.get("ltv_depth_score", 0))
-        combined = int(round(rel_score * 0.55 + depth_score * 0.45))
+        clarity_score = int(fs.get("story_clarity_score", 50))
+        has_brand = bool(fs.get("has_named_brand_story"))
+        combined = ai_agent.compute_article_score(fs)
 
         if fs.get("is_relevant") and combined >= config.MIN_RELEVANCE_SCORE:
-            logger.info(f"Сильный кандидат! Итог: {combined}/100 (rel={rel_score}, ltv_depth={depth_score})")
+            logger.info(
+                f"Сильный кандидат! Итог: {combined}/100 "
+                f"(rel={rel_score}, ltv={depth_score}, clarity={clarity_score}, brand_story={has_brand})"
+            )
             candidates.append(
                 {
                     "article": article,
                     "fact_sheet": fs,
                     "score": combined,
                     "ltv_depth_score": depth_score,
+                    "has_named_brand_story": has_brand,
                 }
             )
             if len(candidates) >= 4:
                 logger.info("Собрано 4 сильных кандидата, завершаем скрининг.")
                 break
         else:
-            reason = fs.get("rejection_reason") or f"низкий балл ({combined} < {config.MIN_RELEVANCE_SCORE}, ltv={depth_score})"
+            reason = fs.get("rejection_reason") or (
+                f"низкий балл ({combined} < {config.MIN_RELEVANCE_SCORE}, brand_story={has_brand}, clarity={clarity_score})"
+            )
             logger.info(f"Отклонено: {reason}")
             if not dry_run and not str(reason).startswith("Error:"):
                 db.mark_url_processed(url, title, source, pub_date, "ignored")
