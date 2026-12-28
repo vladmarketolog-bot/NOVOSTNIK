@@ -169,19 +169,27 @@ def record_published_post(
     summary: str,
     telegram_message_id: int,
     url: str = "",
+    editorial_score: int | None = None,
+    models_used: list[str] | None = None,
+    research_sources: list[str] | None = None,
 ):
-    """Фиксирует опубликованный пост любой рубрики для еженедельного дайджеста и анти-дублей."""
+    """Фиксирует опубликованный пост любой рубрики для еженедельного дайджеста, анти-дублей и аналитики качества."""
     state = load_editorial_state()
-    state["published_posts"].append(
-        {
-            "rubric": rubric,
-            "title": title,
-            "summary": summary,
-            "url": url,
-            "telegram_message_id": telegram_message_id,
-            "published_at": datetime.now().isoformat(),
-        }
-    )
+    entry = {
+        "rubric": rubric,
+        "title": title,
+        "summary": summary,
+        "url": url,
+        "telegram_message_id": telegram_message_id,
+        "published_at": datetime.now().isoformat(),
+    }
+    if editorial_score is not None:
+        entry["editorial_score"] = editorial_score
+    if models_used:
+        entry["models_used"] = models_used
+    if research_sources:
+        entry["research_sources"] = research_sources[:5]
+    state["published_posts"].append(entry)
     state["last_rubric_runs"][rubric] = datetime.now().isoformat()
     save_editorial_state(state)
 

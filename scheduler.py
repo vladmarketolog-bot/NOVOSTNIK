@@ -1,8 +1,6 @@
 import argparse
 import html
 import logging
-import sys
-import time
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 
@@ -10,88 +8,140 @@ import ai_agent
 import bot
 import config
 import db
+import llm_client
 import scraper
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
 
-def run_scout():
-    """Собирает сильные материалы по Retention/LTV/CRM и отправляет лучший бриф автору (или в канал, если ADMIN_CHAT_ID не задан)."""
-    logger.info("=== Запуск режима SCOUT (поиск сильных кейсов) ===")
+def _format_stats_footer() -> str:
+    stats = llm_client.get_run_stats()
+    models = ", ".join(stats["models"][:4]) or "n/a"
+    cost = f"~{stats['cost_rub']:.2f} ₽" if stats["cost_rub"] > 0 else "по тарифу API"
+    return f"<i>Модели: {html.escape(models)} | Запросов: {stats['calls']} | Стоимость: {cost}</i>"
+
+
+def run_scout(dry_run: bool = False):
+    """Собирает глубокие материалы по LTV/Retention (RSS + Google News + Perplexity), отбирает лучший и прогоняет через всю редакцию."""
+    logger.info(f"=== Запуск режима SCOUT (Pro Editorial Stack, dry_run={dry_run}) ===")
     config.validate_config()
+    llm_client.reset_run_stats()
 
-    try:
-        db.delete_old_records(days=60)
-    except Exception as e:
-        logger.warning(f"Не удалось очистить старые записи БД: {e}")
+    if not dry_run:
+        try:
+            db.delete_old_records(days=60)
+        except Exception as e:
+            logger.warning(f"Не удалось очистить старые записи БД: {e}")
 
-    new_articles = scraper.get_all_new_articles()
+    # Этап 0: Активный глубокий веб-поиск свежих LTV/Retention кейсов через Perplexity Sonar
+    discovered = ai_agent.discover_deep_ltv_articles(max_per_query=4)
+
+    new_articles = scraper.get_all_new_articles(extra_articles=discovered)
     if not new_articles:
         logger.info("Новых необработанных статей не найдено.")
         return
 
     candidates = []
-    articles_to_process = new_articles[:24]
-    logger.info(f"Анализ {len(articles_to_process)} статей (round-robin по источникам)...")
+    articles_to_screen = new_articles[:30]
+    logger.info(f"Этап 1 (дешёвый скрининг фактов): {len(articles_to_screen)} кандидатов...")
 
-    for article in articles_to_process:
+    for article in articles_to_screen:
         url = article["url"]
         title = article["title"]
         source = article["source"]
-        pub_date = article["published_at"]
+        pub_date = article.get("published_at", "")
+        snippet = article.get("snippet", "")
 
-        logger.info(f"Обработка: '{title}' ({source})")
-        text = scraper.fetch_article_text(url)
+        logger.info(f"Скрининг: '{title}' ({source}, priority={article.get('ltv_priority', 0)})")
+        text = scraper.fetch_article_text(url, rss_fallback=snippet)
         if not text or len(text.split()) < 120:
-            logger.info("Статья пропущена (слишком короткий или недоступный текст).")
-            db.mark_url_processed(url, title, source, pub_date, "ignored")
+            logger.info("Пропуск (слишком короткий или недоступный текст).")
+            if not dry_run:
+                db.mark_url_processed(url, title, source, pub_date, "ignored")
             continue
 
-        analysis = ai_agent.analyze_and_format_article(title, text, source)
-        score = analysis.get("relevance_score", 0)
-        is_rel = analysis.get("is_relevant", False)
+        fs = ai_agent.screen_article_for_ltv(title, text, source)
+        rel_score = int(fs.get("relevance_score", 0))
+        depth_score = int(fs.get("ltv_depth_score", 0))
+        combined = int(round(rel_score * 0.55 + depth_score * 0.45))
 
-        if is_rel and score >= config.MIN_RELEVANCE_SCORE:
-            logger.info(f"Сильный кандидат! Оценка: {score}/100")
-            candidates.append({"article": article, "analysis": analysis, "score": score})
-            if len(candidates) >= 3:
-                logger.info("Собрано 3 сильных кандидата, завершаем перебор.")
+        if fs.get("is_relevant") and combined >= config.MIN_RELEVANCE_SCORE:
+            logger.info(f"Сильный кандидат! Итог: {combined}/100 (rel={rel_score}, ltv_depth={depth_score})")
+            candidates.append(
+                {
+                    "article": article,
+                    "fact_sheet": fs,
+                    "score": combined,
+                    "ltv_depth_score": depth_score,
+                }
+            )
+            if len(candidates) >= 4:
+                logger.info("Собрано 4 сильных кандидата, завершаем скрининг.")
                 break
         else:
-            reason = analysis.get("rejection_reason") or f"низкий балл ({score} < {config.MIN_RELEVANCE_SCORE})"
+            reason = fs.get("rejection_reason") or f"низкий балл ({combined} < {config.MIN_RELEVANCE_SCORE}, ltv={depth_score})"
             logger.info(f"Отклонено: {reason}")
-            if not str(reason).startswith("Error:"):
+            if not dry_run and not str(reason).startswith("Error:"):
                 db.mark_url_processed(url, title, source, pub_date, "ignored")
 
     if not candidates:
-        logger.info("Сегодня ни один материал не прошел жесткий порог качества. Тишина лучше мусора.")
+        logger.info("Сегодня ни один материал не прошел порог качества по LTV/Retention. Тишина лучше воды.")
         return
 
-    candidates.sort(key=lambda c: c["score"], reverse=True)
+    # Приоритет отдаём самым глубоким по LTV/Retention материалам
+    candidates.sort(key=lambda c: (c["score"], c["ltv_depth_score"]), reverse=True)
     best = candidates[0]
     best_art = best["article"]
-    best_an = best["analysis"]
+    best_fs = best["fact_sheet"]
 
-    # Остальных кандидатов помечаем как ignored, чтобы не копился устаревший хвост
-    for c in candidates[1:]:
-        art = c["article"]
-        db.mark_url_processed(art["url"], art["title"], art["source"], art["published_at"], "ignored")
+    if not dry_run:
+        for c in candidates[1:]:
+            art = c["article"]
+            db.mark_url_processed(art["url"], art["title"], art["source"], art.get("published_at", ""), "ignored")
 
-    # Полный автопилот: публикуем лучший разбор сразу в канал без ожидания подтверждения
-    msg_id = bot.post_to_channel(best_an.get("post_text", ""), best_art["url"])
+    # Этапы 2-5: Perplexity Pro Search -> Claude Sonnet 5.6 -> GPT-6.2 Sol Pro Критик -> (опционально) перепись
+    logger.info(
+        f"Этап 2-5 (полный цикл редакции) для победителя: '{best_art['title']}' "
+        f"(score={best['score']}, ltv_depth={best['ltv_depth_score']})"
+    )
+    produced = ai_agent.produce_deep_case_post(best_art, best_fs)
+    stats = llm_client.get_run_stats()
+
+    if dry_run:
+        logger.info("=== DRY RUN: публикация в канал отключена ===")
+        print("\n--- ГОТОВЫЙ ПОСТ ---")
+        print(produced.get("post_text", ""))
+        print("\n--- REELS HOOK ---")
+        print(produced.get("reels_hook", ""))
+        print(f"\n--- QUALITY: {produced.get('editorial_score')}/100 | CITATIONS: {produced.get('research_citations')} ---")
+        print(f"--- STATS: {stats} ---")
+        return
+
+    msg_id = bot.post_to_channel(produced.get("post_text", ""), best_art["url"])
     if msg_id:
-        db.mark_url_processed(best_art["url"], best_art["title"], best_art["source"], best_art["published_at"], "posted", msg_id)
+        db.mark_url_processed(
+            best_art["url"], best_art["title"], best_art["source"], best_art.get("published_at", ""), "posted", msg_id
+        )
         db.record_published_post(
             rubric="case",
-            title=best_an.get("hook_title") or best_art["title"],
-            summary="; ".join(best_an.get("key_facts", [])[:2]),
+            title=produced.get("hook_title") or best_art["title"],
+            summary=produced.get("summary") or "; ".join(produced.get("key_facts", [])[:2]),
             telegram_message_id=msg_id,
             url=best_art["url"],
+            editorial_score=produced.get("editorial_score"),
+            models_used=stats["models"],
+            research_sources=produced.get("research_citations"),
         )
+        extra_links = ""
+        if produced.get("research_citations"):
+            extra_links = f"\n🔎 <b>Доп. источников фактчека:</b> {len(produced['research_citations'])}"
         bot.notify_admin(
-            f"📰 <b>Вышел авто-разбор в канал:</b> {html.escape(best_an.get('hook_title') or best_art['title'])}\n\n"
-            f"🎬 <b>Хук для Reels:</b> <i>{html.escape(best_an.get('reels_hook', ''))}</i>"
+            f"📰 <b>Вышел разбор в канал</b> (редакция: <b>{produced.get('editorial_score', 0)}/100</b> | LTV-глубина: <b>{best['ltv_depth_score']}/100</b>)\n"
+            f"<b>{html.escape(produced.get('hook_title') or best_art['title'])}</b>\n\n"
+            f"🎬 <b>Хук для Reels:</b> <i>{html.escape(produced.get('reels_hook', ''))}</i>"
+            f"{extra_links}\n"
+            f"{_format_stats_footer()}"
         )
 
 
@@ -165,20 +215,22 @@ def _handle_admin_message(msg):
 
     text = (msg.text or msg.caption or "").strip()
 
-    # Команды управления прямо из Telegram
     if text.startswith("/"):
         cmd = text.split()[0].lower()
         if cmd in ("/start", "/help"):
+            stack = "Polza.ai Pro Stack" if llm_client.has_polza() else "Gemini резервный"
             bot.notify_admin(
-                f"👋 <b>Редактор канала на связи (Полный автопилот)!</b>\n"
-                f"Канал сам публикует кейсы (Пн/Ср/Пт), Фичу недели (Вт), Слепой тест (Чт) и Дайджест (Вс).\n\n"
+                f"👋 <b>Редактор канала на связи ({stack})!</b>\n"
+                f"Канал сам копает LTV/Retention (Пн/Ср/Пт), публикует прикладную механику (Вт), "
+                f"опрос по реальному кейсу (Чт) и LTV-дайджест (Вс).\n\n"
                 f"<b>Как дополнять канал собой:</b>\n"
-                f"Просто кидай сюда голосовое или текст — бот сам красиво оформит и <b>сразу опубликует в канал</b> (плюс пришлёт хук для Reels).\n"
-                f"<i>Если сначала хочешь посмотреть текст до выхода — добавь слово «черновик».</i>"
+                f"Кидай сюда голосовое или текст — расшифрую, бережно упакую в твоём стиле и <b>сразу опубликую</b> (+ хук для Reels).\n"
+                f"<i>Добавь слово «черновик», если сначала хочешь посмотреть текст.</i>\n\n"
+                f"Команды: /scout /feature /test /digest"
             )
             return
         if cmd == "/scout":
-            bot.notify_admin("🔎 Ищу свежий кейс...")
+            bot.notify_admin("🔎 Копаю свежие кейсы по LTV/Retention...")
             run_scout()
             return
         if cmd == "/feature":
@@ -191,11 +243,11 @@ def _handle_admin_message(msg):
             run_digest()
             return
 
-    # Проверяем голос / аудио / текст
     voice_obj = msg.voice or msg.audio
     if not voice_obj and not text:
         return
 
+    llm_client.reset_run_stats()
     audio_bytes = None
     mime_type = "audio/ogg"
     if voice_obj:
@@ -206,7 +258,7 @@ def _handle_admin_message(msg):
     if msg.reply_to_message:
         brief = db.find_brief_by_admin_msg(msg.reply_to_message.message_id)
 
-    bot.notify_admin("✍️ Собираю пост из твоего комментария...")
+    bot.notify_admin("✍️ Расшифровываю и собираю пост в твоём стиле...")
     result = ai_agent.compose_post_from_voice_or_note(
         audio_bytes=audio_bytes,
         mime_type=mime_type,
@@ -256,7 +308,8 @@ def _handle_admin_message(msg):
             bot.notify_admin(
                 f"🚀 <b>Твой пост (#{brief_id}) опубликован в канал!</b>\n"
                 f"<b>{html.escape(result['title'])}</b>\n\n"
-                f"🎬 <b>Хук для Reels:</b> <i>{html.escape(result.get('reels_hook', ''))}</i>"
+                f"🎬 <b>Хук для Reels:</b> <i>{html.escape(result.get('reels_hook', ''))}</i>\n"
+                f"{_format_stats_footer()}"
             )
             return
 
@@ -278,7 +331,7 @@ def run_inbox_sync():
         return
 
     state = db.load_editorial_state()
-    # Автоматически публикуем готовые черновики, ожидавшие отправки
+    # Автоматически публикуем готовые черновики, ожидавшие отправки (если не было отправлено превью)
     for bid, brief in list(state.get("briefs", {}).items()):
         if brief.get("status") == "draft_ready" and not brief.get("preview_message_id") and brief.get("draft_post_html"):
             pub_id = _publish_brief(brief, use_draft=True)
@@ -298,7 +351,7 @@ def run_inbox_sync():
             allowed_updates=["message", "callback_query"],
         )
     except Exception as e:
-        logger.error(f"Не удалось получить обновления Telegram (возможно, запущен другой polling/webhook): {e}")
+        logger.error(f"Не удалось получить обновления Telegram: {e}")
         return
 
     if not updates:
@@ -312,7 +365,6 @@ def run_inbox_sync():
         if upd.update_id > max_update_id:
             max_update_id = upd.update_id
 
-        # Сначала фиксируем offset, чтобы не зациклиться на сбойном сообщении
         st = db.load_editorial_state()
         st["update_offset"] = max_update_id + 1
         db.save_editorial_state(st)
@@ -324,15 +376,22 @@ def run_inbox_sync():
                 _handle_admin_message(upd.message)
         except Exception as e:
             logger.error(f"Ошибка обработки update {upd.update_id}: {e}")
-            bot.notify_admin("⚠️ Временный сбой при обработке сообщения (Gemini/Telegram). Попробуй переслать ещё раз.")
+            bot.notify_admin("⚠️ Временный сбой при обработке сообщения (Polza/Gemini/Telegram). Попробуй переслать ещё раз.")
 
 
-def run_feature():
-    """Публикует еженедельную прикладную рубрику 'Фича недели'."""
-    logger.info("=== Запуск рубрики: Фича недели ===")
+def run_feature(dry_run: bool = False):
+    """Публикует еженедельную прикладную механику LTV/Retention."""
+    logger.info(f"=== Запуск рубрики: Прикладная механика (dry_run={dry_run}) ===")
     config.validate_config()
+    llm_client.reset_run_stats()
     recent = db.get_recent_topics()
     res = ai_agent.generate_weekly_feature(recent)
+    stats = llm_client.get_run_stats()
+
+    if dry_run:
+        print(res["post_html"])
+        print(f"\n--- QUALITY: {res.get('editorial_score')}/100 | STATS: {stats} ---")
+        return
 
     msg_id = bot.post_to_channel(res["post_html"], source_url=None, disable_preview=True)
     if msg_id:
@@ -341,19 +400,33 @@ def run_feature():
             title=res["title"],
             summary=res["summary"],
             telegram_message_id=msg_id,
+            editorial_score=res.get("editorial_score"),
+            models_used=stats["models"],
         )
         bot.notify_admin(
-            f"🔧 <b>Фича недели опубликована!</b>\n<b>{html.escape(res['title'])}</b>\n\n"
-            f"🎬 <b>Идея Reels к этому посту:</b>\n<i>{html.escape(res.get('reels_hook', ''))}</i>"
+            f"🔧 <b>Прикладная механика опубликована</b> (редакция: <b>{res.get('editorial_score', 0)}/100</b>)\n"
+            f"<b>{html.escape(res['title'])}</b>\n\n"
+            f"🎬 <b>Идея Reels к этому посту:</b>\n<i>{html.escape(res.get('reels_hook', ''))}</i>\n"
+            f"{_format_stats_footer()}"
         )
 
 
-def run_blind_test():
-    """Публикует интерактивный опрос по кейсу: контекст -> опрос -> разбор под спойлером."""
-    logger.info("=== Запуск рубрики: Опрос по кейсу ===")
+def run_blind_test(dry_run: bool = False):
+    """Публикует опрос по реальному A/B-кейсу: контекст -> опрос -> разбор под спойлером."""
+    logger.info(f"=== Запуск рубрики: Опрос по кейсу (dry_run={dry_run}) ===")
     config.validate_config()
+    llm_client.reset_run_stats()
     recent = db.get_recent_topics()
     res = ai_agent.generate_blind_test(recent)
+    stats = llm_client.get_run_stats()
+
+    if dry_run:
+        print("--- SETUP ---\n", res["setup_post_html"])
+        print("--- QUESTION ---\n", res["poll_question"])
+        print("--- OPTIONS ---\n", res["poll_options"])
+        print("--- ANSWER ---\n", res["answer_post_html"])
+        print(f"\n--- QUALITY: {res.get('editorial_score')}/100 | STATS: {stats} ---")
+        return
 
     poll_msg_id = bot.send_poll_to_channel(
         question=res["poll_question"],
@@ -367,20 +440,34 @@ def run_blind_test():
             title=res["title"],
             summary=res["summary"],
             telegram_message_id=poll_msg_id,
+            editorial_score=res.get("editorial_score"),
+            models_used=stats["models"],
         )
-        bot.notify_admin(f"🎯 <b>Опрос по кейсу опубликован!</b> ({html.escape(res['title'])})")
+        bot.notify_admin(
+            f"🎯 <b>Опрос по кейсу опубликован</b> (редакция: <b>{res.get('editorial_score', 0)}/100</b>)\n"
+            f"<b>{html.escape(res['title'])}</b>\n"
+            f"{_format_stats_footer()}"
+        )
 
 
-def run_digest():
+def run_digest(dry_run: bool = False):
     """Публикует еженедельный 'LTV-дайджест недели' из материалов за последние 7 дней."""
-    logger.info("=== Запуск рубрики: LTV-дайджест недели ===")
+    logger.info(f"=== Запуск рубрики: LTV-дайджест недели (dry_run={dry_run}) ===")
     config.validate_config()
+    llm_client.reset_run_stats()
     recent_posts = db.get_recent_published_posts(days=7)
     if len(recent_posts) < 2:
         logger.info(f"Недостаточно постов за неделю для дайджеста ({len(recent_posts)}). Пропускаем.")
         return
 
     res = ai_agent.generate_weekly_digest(recent_posts)
+    stats = llm_client.get_run_stats()
+
+    if dry_run:
+        print(res["post_html"])
+        print(f"\n--- STATS: {stats} ---")
+        return
+
     msg_id = bot.post_to_channel(res["post_html"], source_url=None, disable_preview=True)
     if msg_id:
         db.record_published_post(
@@ -388,8 +475,12 @@ def run_digest():
             title="LTV-дайджест недели",
             summary=f"Сводка {len(recent_posts)} материалов недели",
             telegram_message_id=msg_id,
+            models_used=stats["models"],
         )
-        bot.notify_admin(f"📬 <b>Еженедельный LTV-дайджест опубликован</b> ({len(recent_posts)} материалов).")
+        bot.notify_admin(
+            f"📬 <b>Еженедельный LTV-дайджест опубликован</b> ({len(recent_posts)} материалов).\n"
+            f"{_format_stats_footer()}"
+        )
 
 
 def run_listen_loop():
@@ -408,13 +499,14 @@ def run_listen_loop():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Telegram Editorial & Growth Engine")
+    parser = argparse.ArgumentParser(description="Telegram Editorial & Growth Engine (Polza.ai Pro Stack)")
     parser.add_argument(
         "--mode",
         choices=["scout", "inbox", "feature", "blind_test", "digest"],
         default="scout",
         help="Режим однократного запуска",
     )
+    parser.add_argument("--dry-run", action="store_true", help="Тестовый прогон без публикации в канал и без записи состояния")
     parser.add_argument("--loop", action="store_true", help="Алиас для --listen")
     parser.add_argument("--listen", action="store_true", help="Постоянный режим с polling лички и расписанием")
     args = parser.parse_args()
@@ -424,14 +516,17 @@ def main():
         run_listen_loop()
         return
 
-    mode_map = {
-        "scout": run_scout,
-        "inbox": run_inbox_sync,
-        "feature": run_feature,
-        "blind_test": run_blind_test,
-        "digest": run_digest,
-    }
-    mode_map[args.mode]()
+    if args.mode == "scout":
+        run_scout(dry_run=args.dry_run)
+    elif args.mode == "inbox":
+        run_inbox_sync()
+    elif args.mode == "feature":
+        run_feature(dry_run=args.dry_run)
+    elif args.mode == "blind_test":
+        run_blind_test(dry_run=args.dry_run)
+    elif args.mode == "digest":
+        run_digest(dry_run=args.dry_run)
+
     logger.info("Работа завершена.")
 
 

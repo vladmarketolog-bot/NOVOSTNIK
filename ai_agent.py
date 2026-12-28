@@ -1,208 +1,538 @@
-import base64
+"""Профессиональная мульти-агентная редакция (Polza.ai + Voice Bible + Perplexity + Red-Team Критик)."""
+
 import logging
+import re
+import urllib.parse
 from typing import List, Optional
 
-from google import genai
-from google.genai import types
 from pydantic import BaseModel, Field
 
 import config
+import editorial_checks
+import llm_client
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-BANNED_CLICHES = (
-    "СТРОГИЙ ЗАПРЕТ НА ШТАМПЫ И МУСОР: Никогда не используй фразы «Я часто сталкиваюсь с тем», "
-    "«На мой взгляд», «Главная ошибка маркетологов», «В современном мире», «Давайте разберёмся», "
-    "«Играйте вдолгую», «Развивайте когортный анализ», «Ключевой вызов», «Подводя итоги», "
-    "«Уникальный», «Революционный», «Но самое важное тут другое», «Лабораторный эксперимент», "
-    "«Разбор и ответ (жми после голосования)». "
-    "ЗАПРЕЩЕНЫ мусорные префиксы и ярлыки: «Слепой тест:», «Тест:», «Битва механик:», "
-    "«Кейс:», «Фича недели:», «Вариант А:», «Вариант Б:»."
+_voice_bible_cache: Optional[str] = None
+
+
+def load_voice_bible(force_reload: bool = False) -> str:
+    """Подгружает Конституцию вкуса (voice_bible.md) — правила ритма, стоп-лист и пары «Было → Стало»."""
+    global _voice_bible_cache
+    if _voice_bible_cache is None or force_reload:
+        try:
+            _voice_bible_cache = config.VOICE_BIBLE_PATH.read_text(encoding="utf-8")
+        except Exception as e:
+            logger.warning(f"Не удалось прочитать voice_bible.md: {e}")
+            _voice_bible_cache = (
+                "Пиши живо, как предприниматель-практик, без штампов, без вложенных скобок, "
+                "короткие абзацы, минимум эмодзи."
+            )
+    return _voice_bible_cache
+
+
+HTML_TECH_RULES = (
+    "ТЕХНИЧЕСКИЙ ФОРМАТ TELEGRAM HTML: "
+    "Используй ТОЛЬКО теги <b>...</b>, <i>...</i>, <code>...</code>, <tg-spoiler>...</tg-spoiler>. "
+    "ЗАПРЕЩЕНЫ <br>, <p>, <div>, <ul>, <li>, <h1>-<h3>, **жирный**, ### заголовки, [текст](ссылка). "
+    "Только обычные переносы строк (\\n)."
 )
 
-HTML_RULES = (
-    "ФОРМАТ И ЖИВОЙ СТИЛЬ (TELEGRAM HTML): "
-    "1) Теги: используй ТОЛЬКО <b>...</b>, <i>...</i>, <code>...</code>, <tg-spoiler>...</tg-spoiler>. "
-    "НИКОГДА не используй <br>, <p>, <div>, <ul>, <li>, <h1>-<h3>, **жирный**, # или [текст](ссылка) — только обычные переносы строк (\\n). "
-    "2) ЯЗЫК КАК У ЖИВОГО ПРЕДПРИНИМАТЕЛЯ, А НЕ УЧЕБНИКА ИИ: пиши просто, хлёстко, по делу. "
-    "ЗАПРЕЩЕНО ставить скобки внутри скобок (например, «(Churn (отток))»). "
-    "ЗАПРЕЩЕНО расшифровывать в скобках слова, которые и так знает любой бизнес/маркетолог: "
-    "CRM, SaaS, промпт, онбординг, оффер, скрипт, воронка, ИИ, конверсия, трафик, чек. "
-    "Редкие аббревиатуры (LTV, CAC, MRR, Churn, AOV) либо сразу пиши по-русски («отток», «повторные оплаты», «стоимость привлечения»), "
-    "либо один раз естественно поясни через тире (например: «LTV — сколько денег клиент приносит за всё время»), без нагромождения скобок. "
-    "3) Короткие абзацы по 2-4 строки. Минимум эмодзи (0-2 на пост, без эмодзи в конце каждого предложения)."
-)
 
-_client: Optional[genai.Client] = None
+# --- Pydantic схемы этапов редакции ---
 
 
-def _get_client() -> genai.Client:
-    global _client
-    if _client is None:
-        if not config.GEMINI_API_KEY:
-            raise ValueError("GEMINI_API_KEY не установлен.")
-        _client = genai.Client(
-            api_key=config.GEMINI_API_KEY,
-            http_options=types.HttpOptions(
-                timeout=30_000,
-                retry_options=types.HttpRetryOptions(attempts=1),
-            ),
-        )
-    return _client
+class DiscoveredArticleItem(BaseModel):
+    title: str = Field(description="Точный заголовок найденного кейса/исследования.")
+    url: str = Field(description="Прямой URL первоисточника (только реально существующие URL из поиска!).")
+    why_ltv: str = Field(description="1 строка: какая цифра/механика по LTV, Retention, оттоку или повторным продажам внутри.")
 
 
-def _run_structured_interaction(
-    *,
-    system_instruction: str,
-    user_input,
-    schema_cls: type[BaseModel],
-    thinking_level: str = "medium",
-) -> BaseModel:
-    """Выполняет Interactions API вызов с быстрым retry и fallback на резервные модели."""
-    import time
-
-    client = _get_client()
-    models_to_try = [config.GEMINI_MODEL]
-    for fb in (config.GEMINI_FALLBACK_MODEL, getattr(config, "GEMINI_LITE_MODEL", "gemini-3.5-flash-lite")):
-        if fb and fb not in models_to_try:
-            models_to_try.append(fb)
-
-    last_err = None
-    for round_idx in range(2):
-        for model_name in models_to_try:
-            try:
-                interaction = client.interactions.create(
-                    model=model_name,
-                    system_instruction=system_instruction,
-                    input=user_input,
-                    generation_config={"thinking_level": thinking_level},
-                    response_format={
-                        "type": "text",
-                        "mime_type": "application/json",
-                        "schema": schema_cls.model_json_schema(),
-                    },
-                )
-                return schema_cls.model_validate_json(interaction.output_text)
-            except Exception as e:
-                last_err = e
-                logger.warning(f"Модель {model_name} (раунд {round_idx + 1}) не ответила: {e}")
-        if round_idx == 0:
-            time.sleep(2)
-    logger.error(f"Все модели Gemini API недоступны: {last_err}")
-    raise last_err
+class DiscoveryResult(BaseModel):
+    articles: List[DiscoveredArticleItem] = Field(default_factory=list)
 
 
-# --- Pydantic схемы ответов ---
+class FactSheetResult(BaseModel):
+    """Этап 1 (Scout): ТОЛЬКО факты, цифры и скоринг — НИКАКОЙ готовой прозы, чтобы не заразить стиль."""
+    is_relevant: bool = Field(description="Подходит ли статья для канала про повторные продажи, Retention, LTV, отток, CRM и подписки.")
+    relevance_score: int = Field(description="Общая оценка практической пользы и новизны (0-100).")
+    ltv_depth_score: int = Field(description="Насколько глубоко материал раскрывает LTV, Retention, когорты, отток, прайсинг или повторные покупки (0-100).")
+    rejection_reason: str = Field(default="", description="Короткая причина отклонения, если не подходит.")
+    core_thesis: str = Field(default="", description="Главный тезис исследования или кейса в 1-2 сухих предложениях.")
+    hard_facts: List[str] = Field(default_factory=list, description="4-6 конкретных фактов, цифр, выборок, периодов, процентов (без воды).")
+    mechanics: List[str] = Field(default_factory=list, description="Конкретные механики/триггеры/действия, которые сработали (или провалились).")
+    caveats: str = Field(default="", description="Слабые места, перекос выборки, ограничения применимости (B2B vs B2C, рынок США vs СНГ, размер базы).")
+    suggested_angle: str = Field(default="", description="Самый острый денежный или парадоксальный угол подачи.")
 
 
-class ArticleBriefResult(BaseModel):
-    is_relevant: bool = Field(description="Подходит ли статья для канала про повторные продажи, Retention, LTV, CRM и AI-маркетинг.")
-    relevance_score: int = Field(description="Оценка качества и практической пользы от 0 до 100.")
-    rejection_reason: str = Field(default="", description="Короткая причина отклонения, если статья не подходит.")
-    hook_title: str = Field(default="", description="Цепляющий заголовок без клише, через деньги, парадокс или конфликт.")
-    key_facts: List[str] = Field(default_factory=list, description="3-4 конкретных факта или цифры из статьи.")
-    catch_or_debate: str = Field(default="", description="Где подвох в этой истории, кому это НЕ подойдет и о чем поспорить.")
-    reels_hook: str = Field(default="", description="1-2 предложения в стиле живого фаундера для первых 3 секунд Reels по этой теме.")
-    auto_post_html: str = Field(default="", description="Готовый пост в Telegram HTML без фальшивого 'я', с плейсхолдером {link} в конце.")
+class DraftCaseResult(BaseModel):
+    hook_title: str = Field(description="Цепляющий заголовок без клише и ярлыков, через деньги, парадокс или потерю.")
+    summary: str = Field(description="1-2 строки сути для воскресного дайджеста.")
+    reels_hook: str = Field(description="1-2 разговорных предложения на первые 3 секунды Reels в стиле практика.")
+    post_html: str = Field(description="Готовый пост в Telegram HTML (до 1650 символов) без фальшивого 'я', с плейсхолдером {link} в самом конце.")
+
+
+class CriticResult(BaseModel):
+    """Этап 4 (Red-Team Критик + LLM-Судья из другого семейства моделей)."""
+    overall_score: int = Field(description="Итоговая оценка готовности к публикации (0-100).")
+    voice_authenticity: int = Field(description="Насколько текст звучит как живой предприниматель, а не ИИ-учебник (0-100).")
+    ltv_depth: int = Field(description="Глубина по LTV, Retention, экономике, цифрам и прикладным механикам (0-100).")
+    clarity_no_slop: int = Field(description="Чистота русского языка, отсутствие штампов, вложенных скобок и канцелярита (0-100).")
+    logic_and_honesty: int = Field(description="Точность фактов, отсутствие выдуманных экспериментов и честные ограничения (0-100).")
+    hard_failures: List[str] = Field(default_factory=list, description="Конкретные провалы, из-за которых пост нельзя выпускать как есть.")
+    critique_memo: str = Field(description="Жёсткий, конкретный список правок для Писателя (какую именно фразу вырезать и как переписать).")
 
 
 class VoicePostResult(BaseModel):
     title: str = Field(description="Короткий сильный заголовок поста.")
     summary: str = Field(description="1-2 предложения сути для дайджеста недели.")
-    post_html: str = Field(description="Финальный пост в Telegram HTML, сохраняющий живую позицию и обороты автора.")
+    post_html: str = Field(description="Финальный пост в Telegram HTML, сохраняющий живую позицию, обороты и оффер автора.")
     reels_hook: str = Field(description="Готовый 3-секундный хук для Reels по мотивам этой мысли.")
 
 
 class WeeklyFeatureResult(BaseModel):
-    title: str = Field(description="Заголовок фичи недели (без воды).")
+    title: str = Field(description="Прикладной заголовок без префикса 'Фича недели:'.")
     summary: str = Field(description="1 строка сути для дайджеста.")
-    post_html: str = Field(description="Пост в Telegram HTML: механика, шаблон/формула/триггер, какую метрику смотреть и где не слить маржу.")
-    reels_hook: str = Field(description="Идея захода в Reels, чтобы вести трафик на этот пост.")
+    post_html: str = Field(description="Пост в Telegram HTML: потеря денег -> пошаговая механика -> шаблон в <code> -> метрика проверки и риск.")
+    reels_hook: str = Field(description="Идея захода в Reels, ведущая на этот пост.")
 
 
 class BlindTestResult(BaseModel):
-    title: str = Field(description="Короткий человеческий заголовок задачи для дайджеста, без слов 'Слепой тест'.")
+    title: str = Field(description="Короткий человеческий заголовок задачи для дайджеста, без слова 'Слепой тест'.")
     summary: str = Field(description="1 живая строка сути для дайджеста.")
-    setup_post_html: str = Field(description="Первый пост ПЕРЕД опросом (контекст в 3-5 строк: бизнес, проблема с цифрой, какие подходы тестировали и короткий призыв проголосовать ниже).")
-    poll_question: str = Field(description="Самодостаточный 1-2-строчный вопрос для опроса (до 160 символов), БЕЗ перечисления вариантов ответа внутри вопроса и БЕЗ слова 'Слепой тест'.")
-    poll_options: List[str] = Field(description="2 или 3 параллельных по грамматике и похожих по длине варианта ответа (до 60 символов каждый), БЕЗ префиксов 'Вариант А/Б'.")
-    answer_post_html: str = Field(description="Ответ-разбор ПОСЛЕ опроса: короткая строка заголовка + <tg-spoiler>победивший вариант, цифра эффекта и живое объяснение почему</tg-spoiler>.")
+    setup_post_html: str = Field(description="Первый пост ДО опроса (3 коротких абзаца от третьего лица: бизнес и боль -> конкретные решения -> призыв голосовать ниже).")
+    poll_question: str = Field(description="Самодостаточный 1-2-строчный вопрос (до 150 символов), БЕЗ ярлыка 'Слепой тест' и БЕЗ перечисления вариантов ответа внутри вопроса.")
+    poll_options: List[str] = Field(description="2 или 3 параллельных по грамматике и похожих по длине варианта ответа (15-55 символов), БЕЗ префиксов 'Вариант А/Б'.")
+    answer_post_html: str = Field(description="Третий пост ПОСЛЕ опроса: <b>Что сработало на самом деле (жми после ответа):</b>\\n<tg-spoiler>...</tg-spoiler>.")
 
 
 class DigestResult(BaseModel):
-    post_html: str = Field(description="Готовый 'LTV-дайджест недели' в Telegram HTML.")
+    post_html: str = Field(description="Готовый воскресный LTV-дайджест в Telegram HTML (до 1650 символов).")
 
 
-# --- Публичные функции ---
+# --- Вспомогательные функции ролевой маршрутизации ---
 
 
-def analyze_and_format_article(title: str, text: str, source_name: str) -> dict:
-    """Анализирует статью и формирует как бриф для автора, так и чистый автопост без фальшивого 'я'."""
-    if not config.GEMINI_API_KEY:
-        return {"is_relevant": False, "relevance_score": 0, "post_text": None, "rejection_reason": "API key missing"}
+def _scout_models() -> list[str]:
+    return [config.POLZA_SCOUT_MODEL, *config.POLZA_SCOUT_FALLBACKS]
 
-    truncated_text = text[:15000]
-    system_instruction = (
-        "Ты — жесткий главный редактор бизнес-медиа о повторных продажах, удержании клиентов (Retention), "
-        "LTV (пожизненной ценности клиента), unit-экономике, CRM и ИИ-автоматизации маркетинга. "
-        "Твоя задача — безжалостно отсеивать пиар-воду и вытаскивать только реальные кейсы с цифрами, "
-        "механиками и деньгами.\n"
-        f"{BANNED_CLICHES}\n{HTML_RULES}"
+
+def _writer_models() -> list[str]:
+    return [config.POLZA_WRITER_MODEL, *config.POLZA_WRITER_FALLBACKS]
+
+
+def _critic_models() -> list[str]:
+    return [config.POLZA_CRITIC_MODEL, *config.POLZA_CRITIC_FALLBACKS]
+
+
+def _format_checks_feedback(chk: dict) -> str:
+    lines = []
+    for err in chk.get("hard_errors", []):
+        lines.append(f"HARD ERROR: {err}")
+    for warn in chk.get("warnings", []):
+        lines.append(f"WARNING: {warn}")
+    if chk.get("metrics"):
+        lines.append(f"METRICS: {chk['metrics']}")
+    return "\n".join(lines) if lines else "Автопроверки пройдены без ошибок."
+
+
+def _critic_review_text(
+    *,
+    content_type: str,
+    draft_summary_text: str,
+    source_facts: str,
+    det_checks: dict,
+    allow_first_person: bool = False,
+) -> CriticResult:
+    """Кросс-модельный Red-Team Критик: режет воду, клише, слабую логику и фейковые факты."""
+    bible = load_voice_bible()
+    system = (
+        "Ты — беспощадный главный редактор и Red-Team критик ведущего Telegram-канала про LTV и Retention. "
+        "Твоя единственная задача — ловить «плохой ИИ», канцелярит, воду, слабый ритм, натянутую логику, "
+        "выдуманные цифры и непонятные формулировки. НЕ льсти автору — режь беспощадно, но по делу.\n\n"
+        f"{bible}"
+    )
+    first_person_rule = (
+        "В этом посте ДОПУСКАЕТСЯ и нужно сохранить живое «я» автора и его реальный призыв/оффер, НЕ приписывая ему выдуманных экспериментов."
+        if allow_first_person
+        else "В этом автопосте ЗАПРЕЩЕНО фейковое «я» и выдуманные «мы протестировали у себя»."
+    )
+    prompt = f"""Проверь черновик типа `{content_type}` перед публикацией в канал.
+{first_person_rule}
+
+ИСХОДНЫЕ ФАКТЫ / ОПОРА (сверяй, чтобы не было выдумок!):
+{source_facts[:5500]}
+
+ЧЕРНОВИК:
+{draft_summary_text}
+
+АВТОМАТИЧЕСКИЕ ПРОВЕРКИ (CI/CD ДЛЯ ТЕКСТА):
+{_format_checks_feedback(det_checks)}
+
+Выстави честные оценки (0-100):
+- overall_score (если есть хоть 1 HARD ERROR или откровенный ИИ-слоп — ставь <= 72!)
+- voice_authenticity (как живой предприниматель vs учебник ИИ)
+- ltv_depth (конкретика по LTV, Retention, деньгам, механикам)
+- clarity_no_slop (простой русский язык, рваный ритм, без вложенных скобок и словарных определений)
+- logic_and_honesty (точность фактов, честные ограничения, понятность опроса без контекста)
+
+В critique_memo укажи 2-5 хирургических правок: какую конкретно фразу переписать/убрать и на что заменить."""
+
+    return llm_client.structured_completion(
+        role="critic",
+        system_instruction=system,
+        user_prompt=prompt,
+        schema_cls=CriticResult,
+        models=_critic_models(),
+        max_tokens=1600,
+        gemini_thinking="medium",
     )
 
-    prompt = f"""Проанализируй статью:
+
+def _compute_combined_score(critic: CriticResult, det_checks: dict) -> int:
+    penalty = len(det_checks.get("hard_errors", [])) * 12 + len(det_checks.get("warnings", [])) * 3
+    return max(0, min(100, critic.overall_score - penalty))
+
+
+def _sanitize_poll_payload(data: dict) -> dict:
+    """Программно зачищает ярлыки и префиксы в опросе."""
+    label_prefix_re = re.compile(
+        r"^\s*(?:слепой\s*тест|тест|опрос|кейс|битва\s*механик|рубрика)\s*[:\-–—]\s*",
+        flags=re.IGNORECASE,
+    )
+    option_prefix_re = re.compile(
+        r"^\s*(?:вариант\s*[абвabc123]\s*[:\)\.\-–—]*|[абвabc123]\s*[\)\.\:])\s*",
+        flags=re.IGNORECASE,
+    )
+    data = dict(data)
+    data["title"] = label_prefix_re.sub("", data.get("title", "")).strip()
+    data["poll_question"] = label_prefix_re.sub("", data.get("poll_question", "")).strip()
+    data["poll_options"] = [
+        option_prefix_re.sub("", opt).strip()[:85]
+        for opt in data.get("poll_options", [])
+        if opt and opt.strip()
+    ]
+    for field in ("setup_post_html", "answer_post_html", "poll_question"):
+        data[field] = re.sub(r"\(([^()]*)\(([^()]*)\)([^()]*)\)", r"(\1— \2\3)", data.get(field, ""))
+    return data
+
+
+# --- Этап 0: Активный глубокий поиск свежих LTV/Retention статей через Perplexity Sonar ---
+
+
+def discover_deep_ltv_articles(max_per_query: int = 4) -> list[dict]:
+    """Ищет свежие исследования и кейсы по LTV/Retention по всему вебу (включая Bain, Reforge, Paddle, Klaviyo)."""
+    if not llm_client.has_polza() or not config.ENABLE_WEB_RESEARCH:
+        return []
+
+    discovered: list[dict] = []
+    seen_urls: set[str] = set()
+
+    for query in config.DEEP_RESEARCH_QUERIES:
+        res = llm_client.web_research(
+            query=query,
+            system_instruction=(
+                "You are a senior growth research analyst. Return only genuine, recent primary articles, "
+                "data studies, or practitioner case studies with real numbers on LTV, retention, churn, "
+                "paywalls, onboarding, or repeat purchases. Include exact URLs."
+            ),
+            deep=False,
+            max_tokens=1400,
+        )
+        raw_text = res.get("text", "")
+        citations = res.get("citations", [])
+        if not raw_text:
+            continue
+
+        try:
+            parsed: DiscoveryResult = llm_client.structured_completion(
+                role="discovery_parse",
+                system_instruction=(
+                    "Extract structured article leads ONLY from the provided research text and citation URLs. "
+                    "Never invent or modify URLs. Skip homepage-only URLs."
+                ),
+                user_prompt=(
+                    f"Research notes:\n{raw_text}\n\nVerified citation URLs:\n"
+                    + "\n".join(citations[:20])
+                ),
+                schema_cls=DiscoveryResult,
+                models=_scout_models(),
+                max_tokens=1000,
+                gemini_thinking="low",
+            )
+            allowed = set(citations)
+            for item in parsed.articles[:max_per_query]:
+                url = (item.url or "").strip()
+                if not url.startswith("http") or url in seen_urls:
+                    continue
+                # Проверяем, что URL действительно пришёл из citations или текста поиска
+                if allowed and url not in allowed and url not in raw_text:
+                    continue
+                domain = urllib.parse.urlparse(url).netloc.replace("www.", "")
+                seen_urls.add(url)
+                discovered.append(
+                    {
+                        "title": item.title.strip(),
+                        "url": url,
+                        "source": f"perplexity:{domain}",
+                        "published_at": "",
+                        "snippet": item.why_ltv.strip(),
+                    }
+                )
+        except Exception as e:
+            logger.warning(f"Не удалось разобрать результаты Perplexity discovery: {e}")
+
+    logger.info(f"[discovery] Perplexity нашёл {len(discovered)} глубоких LTV/Retention кандидатов.")
+    return discovered
+
+
+def enrich_topic_with_research(title: str, core_facts: list[str], source_url: str = "") -> dict:
+    """Глубокий доресёрч победившего кейса через Perplexity Sonar Pro Search (бенчмарки, критика, контекст)."""
+    if not llm_client.has_polza() or not config.ENABLE_WEB_RESEARCH:
+        return {"notes": "", "citations": []}
+
+    facts_block = "\n".join(f"- {f}" for f in core_facts[:6])
+    query = (
+        f"Verify and enrich this retention/LTV marketing case study:\n"
+        f"Title: {title}\n"
+        f"Source URL: {source_url or 'N/A'}\n"
+        f"Key extracted facts:\n{facts_block}\n\n"
+        f"Return concisely (max 300 words, bullet points, zero fluff):\n"
+        f"1. Any comparable industry benchmarks (SaaS, subscription app, or ecommerce retention/LTV/churn/NRR) with named sources.\n"
+        f"2. Any follow-up outcome, independent critique, sample-size caveat, or reason this tactic might NOT generalize.\n"
+        f"3. One concrete tactical detail or counter-example that makes a practitioner's analysis sharper."
+    )
+    res = llm_client.web_research(
+        query=query,
+        system_instruction=(
+            "You are a rigorous fact-checker and LTV/retention analyst. Be skeptical, concise, and cite concrete numbers and sources."
+        ),
+        deep=True,
+        max_tokens=1100,
+    )
+    return {
+        "notes": res.get("text", ""),
+        "citations": res.get("citations", []),
+        "model": res.get("model", ""),
+    }
+
+
+# --- Этап 1: Быстрый отбор и извлечение чистых фактов (DeepSeek V4.1 Flash) ---
+
+
+def screen_article_for_ltv(title: str, text: str, source_name: str) -> dict:
+    """Дёшево отбирает сильные LTV/Retention материалы и формирует чистый Fact Sheet без прозы."""
+    if not llm_client.has_polza() and not llm_client.has_gemini():
+        return {"is_relevant": False, "relevance_score": 0, "ltv_depth_score": 0, "rejection_reason": "API keys missing"}
+
+    truncated_text = text[:18000]
+    system = (
+        "Ты — жёсткий аналитик-фильтр редакции про удержание клиентов (Retention), LTV, отток (Churn), "
+        "когорты, экономику подписок, повторные покупки, CRM и прикладную AI-автоматизацию маркетинга. "
+        "Извлекай ТОЛЬКО сухие факты, цифры, выборки, таблицы и механики. НЕ пиши готовую художественную прозу."
+    )
+    prompt = f"""Оцени материал и извлеки сухую фактуру.
 Заголовок: {title}
 Источник: {source_name}
-Текст:
+Текст (включая таблицы/списки):
 {truncated_text}
 
-Критерии жёсткого отбора (ставь is_relevant=false и низкий score, если это не про практику):
-1. Пропускаем ТОЛЬКО материалы с реальными цифрами, механиками удержания, онбординга, монетизации, подписок, CRM-воронок, снижения оттока или прикладной AI-автоматизации маркетинга.
-2. ОТКЛОНЯЙ: общие новости шоу-бизнеса/спонсорства брендов, биржевые сводки без механики роста, прописные истины без фактуры, чистый SEO-спам или HR-удержание сотрудников.
-3. Оценка 80+ — только за редкую, прикладную фактуру, которую владелец бизнеса или маркетолог захочет сохранить.
-
-Если статья сильная, сформируй:
-- hook_title: заголовок через деньги, парадокс или ошибку (без клише и слова «Заголовок»).
-- key_facts: 3-4 сжатых факта с цифрами.
-- catch_or_debate: где в этом кейсе подвох, перекос выборки или почему в СНГ/малом бизнесе это может не взлететь.
-- reels_hook: 1-2 разговорных предложения для первых 3 секунд Reels (формат «практик с улицы»).
-- auto_post_html: готовый пост в Telegram HTML (до 1400 символов). Структура:
-  1) <b>Цепляющий заголовок</b>
-  2) Короткое интро (2 строки: кто, что сделал, зачем)
-  3) Список фактов (простые буллеты <code>•</code> или <code>-</code> без визуального шума)
-  4) Раздел <b>Кому брать, а где подвох</b> — без фейкового местоимения «я», четкий прагматичный фильтр: кому реально применимо, где скрытый риск и один конкретный шаг проверки.
-  5) Плейсхолдер {{link}} в самом конце. Никаких URL внутри текста."""
+ЖЁСТКИЙ ФИЛЬТР:
+- Пропускай (is_relevant=true) ТОЛЬКО статьи с реальными цифрами, бенчмарками, кейсами, механиками удержания, онбординга, paywall, cancel flow, winback, повторных продаж, NRR, LTV/CAC, прайсинга, CRM-автоматизации или прикладного AI в retention.
+- ОТКЛОНЯЙ: общие прогнозы без цифр, новости шоу-бизнеса/инвестиций без механики роста, SEO-пересказы базовых определений, обзоры инструментов («10 лучших email-сервисов»), HR-удержание сотрудников, вакансии, события/митапы.
+- ltv_depth_score (0-100): 80+ ставь ТОЛЬКО если внутри есть конкретная механика и/или цифры именно по Retention, LTV, Churn, когортам, NRR, повторным заказам или монетизации базы."""
 
     try:
-        res: ArticleBriefResult = _run_structured_interaction(
-            system_instruction=system_instruction,
-            user_input=prompt,
-            schema_cls=ArticleBriefResult,
-            thinking_level="low",
+        res: FactSheetResult = llm_client.structured_completion(
+            role="scout",
+            system_instruction=system,
+            user_prompt=prompt,
+            schema_cls=FactSheetResult,
+            models=_scout_models(),
+            max_tokens=1400,
+            gemini_thinking="low",
         )
-        return {
-            "is_relevant": res.is_relevant,
-            "relevance_score": res.relevance_score,
-            "rejection_reason": res.rejection_reason,
-            "hook_title": res.hook_title,
-            "key_facts": res.key_facts,
-            "catch_or_debate": res.catch_or_debate,
-            "reels_hook": res.reels_hook,
-            "post_text": res.auto_post_html,
-        }
+        return res.model_dump()
     except Exception as e:
-        logger.error(f"Ошибка при анализе статьи в Gemini API: {e}")
+        logger.error(f"Ошибка при скрининге статьи '{title}': {e}")
         return {
             "is_relevant": False,
             "relevance_score": 0,
-            "post_text": None,
-            "hook_title": "",
-            "key_facts": [],
-            "catch_or_debate": "",
-            "reels_hook": "",
+            "ltv_depth_score": 0,
             "rejection_reason": f"Error: {e}",
+            "hard_facts": [],
+            "mechanics": [],
         }
+
+
+# --- Этап 2-5: Глубокий разбор победителя (Perplexity -> Sonnet 5.6 -> GPT-6.2 Sol Pro Критик -> Перепись) ---
+
+
+def produce_deep_case_post(article: dict, fact_sheet: dict) -> dict:
+    """Полный редакционный цикл для победившего кейса."""
+    title = article.get("title", "")
+    source = article.get("source", "")
+    url = article.get("url", "")
+    raw_facts = fact_sheet.get("hard_facts", [])
+    mechanics = fact_sheet.get("mechanics", [])
+
+    # 2) Глубокий доресёрч и фактчек через Perplexity Sonar Pro Search
+    enrichment = enrich_topic_with_research(title, raw_facts, source_url=url)
+    enrichment_text = enrichment.get("notes", "")
+    extra_citations = [c for c in enrichment.get("citations", []) if c != url][:5]
+
+    facts_context = (
+        f"ПЕРВОИСТОЧНИК: {title} ({source})\n"
+        f"ТЕЗИС: {fact_sheet.get('core_thesis', '')}\n"
+        f"УГОЛ ПОДАЧИ: {fact_sheet.get('suggested_angle', '')}\n"
+        f"ФАКТЫ И ЦИФРЫ:\n" + "\n".join(f"- {f}" for f in raw_facts) + "\n\n"
+        f"МЕХАНИКИ:\n" + "\n".join(f"- {m}" for m in mechanics) + "\n\n"
+        f"ОГРАНИЧЕНИЯ И ПОДВОХИ:\n{fact_sheet.get('caveats', '')}\n"
+    )
+    if enrichment_text:
+        facts_context += f"\nДОПОЛНИТЕЛЬНЫЕ БЕНЧМАРКИ И ФАКТЧЕК (Perplexity Sonar):\n{enrichment_text}\n"
+
+    bible = load_voice_bible()
+    writer_system = (
+        "Ты — ведущий автор и редактор Telegram-канала про повторные продажи, Retention и LTV. "
+        "Опирайся ТОЛЬКО на факты из брифа и доресёрча — ничего не выдумывай.\n\n"
+        f"{HTML_TECH_RULES}\n\n{bible}"
+    )
+    writer_prompt = f"""Напиши сильный, острый, плотный пост-разбор по этим проверенным фактам (до 1650 символов).
+
+{facts_context}
+
+СТРУКТУРА ПОСТА (post_html):
+1. <b>Цепляющий заголовок</b> — через деньги, парадокс или потерю, без ярлыков «Кейс:» и клише.
+2. Короткий ударный заход (2-3 строки): что случилось, какая цифра и почему это бьёт по бизнесу.
+3. Разбор механики и ключевых цифр (короткие абзацы или простые буллеты `•` без визуального шума). Если из доресёрча есть сильный бенчмарк или контраст — вплети 1-2 строками органично, не перегружай!
+4. <b>Кому брать, а где подвох</b> — без фейкового «я»: кому реально применимо (SaaS / подписка / e-com / сервис), в чём скрытый риск или перекос выборки, и 1 конкретный шаг проверки у себя.
+5. Плейсхолдер {{link}} отдельной строкой в самом конце. Никаких голых URL в тексте.
+
+Также верни:
+- hook_title (совпадает с заголовком),
+- summary (1-2 строки сути для воскресного дайджеста),
+- reels_hook (1-2 разговорных предложения на первые 3 секунды Reels в стиле практика)."""
+
+    draft: DraftCaseResult = llm_client.structured_completion(
+        role="writer_case",
+        system_instruction=writer_system,
+        user_prompt=writer_prompt,
+        schema_cls=DraftCaseResult,
+        models=_writer_models(),
+        max_tokens=2400,
+        gemini_thinking="medium",
+    )
+
+    best_draft = draft
+    best_checks = editorial_checks.check_post_html(draft.post_html, allow_first_person=False)
+    best_critic = _critic_review_text(
+        content_type="case",
+        draft_summary_text=f"ЗАГОЛОВОК: {draft.hook_title}\n\n{draft.post_html}\n\nREELS HOOK: {draft.reels_hook}",
+        source_facts=facts_context,
+        det_checks=best_checks,
+        allow_first_person=False,
+    )
+    best_score = _compute_combined_score(best_critic, best_checks)
+    logger.info(
+        f"[editorial] Case раунд 1: score={best_score}/100 "
+        f"(voice={best_critic.voice_authenticity}, depth={best_critic.ltv_depth}, "
+        f"slop={best_critic.clarity_no_slop}, hard_errors={len(best_checks['hard_errors'])})"
+    )
+
+    for r in range(config.MAX_REWRITE_ROUNDS):
+        needs_rewrite = best_score < config.EDITORIAL_QUALITY_THRESHOLD or not best_checks["passed"]
+        if not needs_rewrite:
+            break
+
+        logger.info(f"[editorial] Запускаю хирургическую перепись #{r + 1}...")
+        rewrite_prompt = f"""Перепиши пост так, чтобы закрыть ВСЕ замечания Главреда и автопроверок, НЕ потеряв цифры и факты.
+
+ИСХОДНЫЕ ФАКТЫ:
+{facts_context}
+
+ТЕКУЩИЙ ЧЕРНОВИК:
+{best_draft.post_html}
+
+ЗАМЕЧАНИЯ АВТОПРОВЕРОК:
+{_format_checks_feedback(best_checks)}
+
+РАЗБОР КРИТИКА:
+{best_critic.critique_memo}
+Провалы: {best_critic.hard_failures}
+
+Сохрани плейсхолдер {{link}} в самом конце. Сделай текст короче, острее и живее."""
+
+        revised: DraftCaseResult = llm_client.structured_completion(
+            role="writer_case_rewrite",
+            system_instruction=writer_system,
+            user_prompt=rewrite_prompt,
+            schema_cls=DraftCaseResult,
+            models=_writer_models(),
+            max_tokens=2400,
+            gemini_thinking="medium",
+        )
+        rev_checks = editorial_checks.check_post_html(revised.post_html, allow_first_person=False)
+        rev_critic = _critic_review_text(
+            content_type="case",
+            draft_summary_text=f"ЗАГОЛОВОК: {revised.hook_title}\n\n{revised.post_html}\n\nREELS HOOK: {revised.reels_hook}",
+            source_facts=facts_context,
+            det_checks=rev_checks,
+            allow_first_person=False,
+        )
+        rev_score = _compute_combined_score(rev_critic, rev_checks)
+        logger.info(f"[editorial] Case после переписи #{r + 1}: score={rev_score}/100 (было {best_score}/100)")
+        if rev_score >= best_score:
+            best_draft, best_checks, best_critic, best_score = revised, rev_checks, rev_critic, rev_score
+
+    return {
+        "hook_title": best_draft.hook_title,
+        "summary": best_draft.summary,
+        "key_facts": raw_facts[:4],
+        "catch_or_debate": fact_sheet.get("caveats", ""),
+        "reels_hook": best_draft.reels_hook,
+        "post_text": best_draft.post_html,
+        "research_citations": extra_citations,
+        "editorial_score": best_score,
+        "editorial_report": {
+            "voice": best_critic.voice_authenticity,
+            "depth": best_critic.ltv_depth,
+            "clarity": best_critic.clarity_no_slop,
+            "honesty": best_critic.logic_and_honesty,
+            "hard_errors": best_checks["hard_errors"],
+            "critique": best_critic.critique_memo,
+        },
+    }
+
+
+def analyze_and_format_article(title: str, text: str, source_name: str, url: str = "") -> dict:
+    """Удобная обёртка: сначала дешёвый скрининг, затем (если проходит порог) полный цикл редакции."""
+    fs = screen_article_for_ltv(title, text, source_name)
+    score = max(int(fs.get("relevance_score", 0)), 0)
+    depth = max(int(fs.get("ltv_depth_score", 0)), 0)
+    combined_screen = int(round(score * 0.55 + depth * 0.45))
+
+    if not fs.get("is_relevant") or combined_screen < config.MIN_RELEVANCE_SCORE:
+        return {
+            "is_relevant": False,
+            "relevance_score": combined_screen,
+            "ltv_depth_score": depth,
+            "post_text": None,
+            "rejection_reason": fs.get("rejection_reason") or f"низкий балл ({combined_screen} < {config.MIN_RELEVANCE_SCORE})",
+        }
+
+    article = {"title": title, "source": source_name, "url": url}
+    produced = produce_deep_case_post(article, fs)
+    return {
+        "is_relevant": True,
+        "relevance_score": combined_screen,
+        "ltv_depth_score": depth,
+        **produced,
+    }
+
+
+# --- Voice-to-Post Pro Pipeline (Whisper Large V3 / GigaAM-v3 -> Sonnet 5.6 -> GPT-6.2 Sol Pro) ---
 
 
 def compose_post_from_voice_or_note(
@@ -212,175 +542,322 @@ def compose_post_from_voice_or_note(
     text_note: str | None = None,
     brief: dict | None = None,
 ) -> dict:
-    """Превращает голосовую заметку или текст автора в живой пост (по статье или как сольный Build-in-Public пост)."""
-    system_instruction = (
-        "Ты — личный редактор и ghostwriter основателя/маркетолога (стиль: живой документальный практик, "
-        "как Casey Neistat в текстах — прямо, с фактами, легкой самоиронией, без корпоративной шелухи). "
-        "Твоя главная задача — СОХРАНИТЬ голос, позицию, живые примеры и остроту автора, не превращая их в ИИ-шаблон.\n"
-        f"{BANNED_CLICHES}\n{HTML_RULES}"
+    """Транскрибирует голосовое через Whisper/GigaAM и оформляет живой пост с проверкой Критика."""
+    parts = []
+    if audio_bytes:
+        ext = "ogg"
+        if "mp3" in mime_type:
+            ext = "mp3"
+        elif "wav" in mime_type:
+            ext = "wav"
+        elif "m4a" in mime_type:
+            ext = "m4a"
+        transcript = llm_client.transcribe_audio(
+            audio_bytes=audio_bytes,
+            mime_type=mime_type,
+            filename=f"voice.{ext}",
+        )
+        if transcript:
+            parts.append(f"Расшифровка голосового автора:\n{transcript}")
+    if text_note:
+        parts.append(f"Текстовая заметка автора:\n{text_note}")
+
+    author_raw = "\n\n".join(parts).strip()
+    if not author_raw:
+        raise ValueError("Пустая заметка автора (ни аудио, ни текста).")
+
+    bible = load_voice_bible()
+    system = (
+        "Ты — личный редактор и ghostwriter предпринимателя (стиль: живой документальный практик, "
+        "как в сильных Reels — прямо, без корпоративной воды). "
+        "Главная задача: СОХРАНИТЬ голос, примеры, позицию и офферы автора без искажений и без ИИ-шаблонов.\n\n"
+        f"{HTML_TECH_RULES}\n\n{bible}"
     )
 
     if brief:
         facts = "\n".join(f"- {f}" for f in brief.get("key_facts", []))
-        context_text = f"""У тебя есть статья-первоисточник и живая реакция автора (в голосе или тексте).
+        prompt = f"""У тебя есть кейс-первоисточник и живой комментарий автора.
 Заголовок кейса: {brief.get('hook_title') or brief.get('title')}
 Источник: {brief.get('source')}
-Факты из материала:
+Факты:
 {facts}
 
-Задача:
-1. Сначала коротко и ярко дай суть и цифры из кейса (4-6 строк, чтобы читатель был в контексте).
-2. Затем добавь раздел <b>Мой комментарий</b> — раскрой ИМЕННО ТО, что сказал автор в заметке, его живым языком (убери только слова-паразиты вроде «эээ/короче», но не переписывай в канцелярит!).
+{author_raw}
+
+ЗАДАЧА:
+1. Коротко и ярко дай суть и цифры кейса (4-6 строк).
+2. Добавь раздел <b>Мой комментарий</b> — раскрой ИМЕННО мысль автора его живым языком (убери только слова-паразиты вроде «эээ/короче», НЕ превращай в канцелярит и НИКОГДА не пиши «мнение автора»).
 3. В конце поставь плейсхолдер {{link}}.
-4. Сделай заголовок, 1-строчное summary и короткий хук для Reels по этой связке."""
+4. Сохрани все реальные офферы/призывы автора, если он их упомянул."""
     else:
-        context_text = """Автор надиктовал или написал сольную заметку/идею для своего канала.
-Задача:
-1. Упакуй это в сильный, живой пост в Telegram HTML (до 1500 символов): цепляющий заголовок -> суть идеи/механики/истории -> конкретный практический смысл или шаг.
-2. КРИТИЧЕСКИ ВАЖНО: Передай ТОЧНО то, что сказал автор, НЕ выдумывая от себя несуществующих «проведённых экспериментов» и «лабораторных результатов», если автор делится идеей или подходом!
-3. Если автор упоминает свой ресурс/оффер (например, «у меня есть промпты, можете запросить» / «шаблон» / «таблица») — ОБЯЗАТЕЛЬНО сохрани этот призыв в конце поста.
-4. Сохрани живой человеческий тон от первого лица, не превращая речь в канцелярит.
-5. Сделай 1-строчное summary для дайджеста и 3-секундный хук для Reels."""
+        prompt = f"""Автор прислал сольную заметку или голосовое для своего канала.
 
-    if text_note:
-        context_text += f"\n\nТекстовая заметка автора:\n{text_note}"
+{author_raw}
 
-    user_input: list[dict] = [{"type": "text", "text": context_text}]
-    if audio_bytes:
-        user_input.append(
-            {
-                "type": "audio",
-                "data": base64.b64encode(audio_bytes).decode("utf-8"),
-                "mime_type": mime_type,
-            }
-        )
+ЗАДАЧА:
+1. Упакуй в живой, плотный пост в Telegram HTML (до 1500 символов): цепляющий заголовок -> суть идеи/наблюдения/механики -> конкретный смысл или следующий шаг.
+2. КРИТИЧЕСКИ ВАЖНО: НЕ выдумывай несуществующих «проведённых экспериментов» и цифр, которых автор не говорил!
+3. Если автор упоминает свой ресурс/оффер («у меня есть промпты, можете запросить», «таблица», «шаблон») — ОБЯЗАТЕЛЬНО сохрани этот призыв в конце.
+4. Сохрани живой тон от первого лица, не добавляй словарные скобки к CRM/SaaS/промпт/онбординг.
+5. Сделай summary (1 строка) и reels_hook (3 секунды)."""
 
-    res: VoicePostResult = _run_structured_interaction(
-        system_instruction=system_instruction,
-        user_input=user_input if audio_bytes else context_text,
+    draft: VoicePostResult = llm_client.structured_completion(
+        role="writer_voice",
+        system_instruction=system,
+        user_prompt=prompt,
         schema_cls=VoicePostResult,
-        thinking_level="medium",
+        models=_writer_models(),
+        max_tokens=2000,
+        gemini_thinking="medium",
     )
-    return res.model_dump()
+
+    best_draft = draft
+    best_checks = editorial_checks.check_post_html(draft.post_html, allow_first_person=True)
+    if not best_checks["passed"] or config.MAX_REWRITE_ROUNDS > 0:
+        critic = _critic_review_text(
+            content_type="author_voice",
+            draft_summary_text=f"ЗАГОЛОВОК: {draft.title}\n\n{draft.post_html}",
+            source_facts=author_raw,
+            det_checks=best_checks,
+            allow_first_person=True,
+        )
+        score = _compute_combined_score(critic, best_checks)
+        if score < config.EDITORIAL_QUALITY_THRESHOLD or not best_checks["passed"]:
+            revised: VoicePostResult = llm_client.structured_completion(
+                role="writer_voice_rewrite",
+                system_instruction=system,
+                user_prompt=(
+                    f"Исправь черновик по замечаниям Критика, СОХРАНИВ точную мысль и оффер автора:\n\n"
+                    f"ИСХОДНАЯ РЕЧЬ АВТОРА:\n{author_raw}\n\n"
+                    f"ЧЕРНОВИК:\n{draft.post_html}\n\n"
+                    f"АВТОПРОВЕРКИ:\n{_format_checks_feedback(best_checks)}\n\n"
+                    f"КРИТИКА:\n{critic.critique_memo}"
+                ),
+                schema_cls=VoicePostResult,
+                models=_writer_models(),
+                max_tokens=2000,
+                gemini_thinking="medium",
+            )
+            rev_checks = editorial_checks.check_post_html(revised.post_html, allow_first_person=True)
+            if len(rev_checks["hard_errors"]) <= len(best_checks["hard_errors"]):
+                best_draft = revised
+
+    return best_draft.model_dump()
+
+
+# --- Еженедельная рубрика: Прикладная LTV-механика (вторник) ---
 
 
 def generate_weekly_feature(recent_topics: list[str]) -> dict:
-    """Генерирует практическую 'Фичу недели' для сохранения и внедрения в бизнес."""
-    system_instruction = (
-        "Ты — директор по продуктовому росту и Retention-архитектор. "
-        "Пишешь короткие, предельно прикладные разборы механик повторных продаж, которые читатели сохраняют в Избранное "
-        "и пересылают команде.\n"
-        f"{BANNED_CLICHES}\n{HTML_RULES}"
-    )
+    """Генерирует глубокую прикладную LTV/Retention механику на внедрение за 1-3 дня."""
     avoid = "\n".join(f"- {t}" for t in recent_topics) if recent_topics else "пока пусто"
-    prompt = f"""Сгенерируй ОДНУ сильную прикладную механику (фичу недели) для роста повторных продаж, удержания (Retention) или LTV, которую можно внедрить в бизнес (e-com, сервис, подписка, школа, B2B/B2C) за 1-3 дня без переписывания всего продукта.
 
-Не повторяй недавние темы:
+    research_notes = ""
+    if llm_client.has_polza() and config.ENABLE_WEB_RESEARCH:
+        res = llm_client.web_research(
+            query=(
+                "Give ONE concrete, high-ROI customer retention or LTV tactic (not in this list: "
+                f"{', '.join(recent_topics[-8:]) if recent_topics else 'none'}) with a real documented benchmark or % lift "
+                "from SaaS, subscription apps, or ecommerce (e.g., involuntary churn dunning, pause-vs-cancel, "
+                "post-purchase day-N replenishment, annual-plan nudge, onboarding milestone activation, RFM winback)."
+            ),
+            system_instruction="Return concise factual evidence: tactic, target segment, exact % lift/benchmark, and source URL.",
+            deep=False,
+            max_tokens=700,
+        )
+        research_notes = res.get("text", "")
+
+    bible = load_voice_bible()
+    system = (
+        "Ты — директор по продуктовому росту и Retention-архитектор. "
+        "Пишешь короткие, предельно прикладные разборы механик повторных продаж, которые владельцы бизнеса сохраняют в Избранное.\n\n"
+        f"{HTML_TECH_RULES}\n\n{bible}"
+    )
+    prompt = f"""Сгенерируй ОДНУ сильную прикладную механику для роста повторных продаж, удержания или LTV, которую реально внедрить за 1-3 дня.
+
+НЕ повторяй недавние темы:
 {avoid}
 
-Структура поста в post_html (до 1500 символов):
-- <b>[Сильный прикладной заголовок без префикса 'Фича недели:' — через выгоду или боль]</b>
-- Короткий заход (2 строки: где бизнес прямо сейчас теряет деньги на своей базе).
-- <b>Как это устроено:</b> чётко по шагам (триггер -> действие -> условие без слива маржи скидками).
-- <b>Готовый шаблон:</b> конкретное сообщение или правило в <code>...</code>, чтобы скопировать и запустить.
-- <b>Как проверить результат:</b> одна конкретная метрика через 14 дней и главный риск.
+{"ОПОРА НА РЕАЛЬНЫЕ БЕНЧМАРКИ (Perplexity):\n" + research_notes if research_notes else ""}
 
-Пиши живым языком практика, без воды и без вопросов-интерактивов в конце."""
+Структура post_html (до 1550 символов):
+- <b>Сильный прикладной заголовок</b> (без префикса «Фича недели:», через выгоду или потерю денег).
+- Короткий заход (2 строки: где бизнес прямо сейчас теряет деньги на уже купленной базе).
+- <b>Как устроено:</b> чётко по шагам (триггер -> действие -> условие, без слива маржи тупыми скидками).
+- <b>Готовый шаблон:</b> конкретное сообщение/правило в <code>...</code> — скопируй и запускай.
+- <b>Как проверить результат:</b> одна точная метрика через 14 дней и главный риск.
 
-    res: WeeklyFeatureResult = _run_structured_interaction(
-        system_instruction=system_instruction,
-        user_input=prompt,
+Без фейкового «я» и без вопросов-интерактивов в конце."""
+
+    best: WeeklyFeatureResult = llm_client.structured_completion(
+        role="writer_feature",
+        system_instruction=system,
+        user_prompt=prompt,
         schema_cls=WeeklyFeatureResult,
-        thinking_level="medium",
+        models=_writer_models(),
+        max_tokens=2200,
+        gemini_thinking="medium",
     )
-    return res.model_dump()
-
-
-def _sanitize_poll_payload(res: BlindTestResult) -> dict:
-    """Программно гарантирует соблюдение жесткого регламента опроса (убирает ярлыки и префиксы)."""
-    import re
-
-    data = res.model_dump()
-    label_prefix_re = re.compile(
-        r"^\s*(?:слепой\s*тест|тест|опрос|кейс|битва\s*механик|рубрика)\s*[:\-–—]\s*",
-        flags=re.IGNORECASE,
+    best_chk = editorial_checks.check_post_html(best.post_html, allow_first_person=False)
+    critic = _critic_review_text(
+        content_type="feature",
+        draft_summary_text=f"ЗАГОЛОВОК: {best.title}\n\n{best.post_html}",
+        source_facts=research_notes or "Прикладная механика (не выдумывать несуществующие названия компаний и фейковые цифры).",
+        det_checks=best_chk,
+        allow_first_person=False,
     )
-    option_prefix_re = re.compile(
-        r"^\s*(?:вариант\s*[абвabc123]\s*[:\)\.\-–—]*|[абвabc123]\s*[\)\.\:])\s*",
-        flags=re.IGNORECASE,
-    )
+    best_score = _compute_combined_score(critic, best_chk)
+    if (best_score < config.EDITORIAL_QUALITY_THRESHOLD or not best_chk["passed"]) and config.MAX_REWRITE_ROUNDS > 0:
+        rev: WeeklyFeatureResult = llm_client.structured_completion(
+            role="writer_feature_rewrite",
+            system_instruction=system,
+            user_prompt=(
+                f"Перепиши пост по критике, сохранив конкретный шаблон и метрику проверки:\n\n"
+                f"ЧЕРНОВИК:\n{best.post_html}\n\n"
+                f"АВТОПРОВЕРКИ:\n{_format_checks_feedback(best_chk)}\n\n"
+                f"КРИТИКА:\n{critic.critique_memo}"
+            ),
+            schema_cls=WeeklyFeatureResult,
+            models=_writer_models(),
+            max_tokens=2200,
+            gemini_thinking="medium",
+        )
+        rev_chk = editorial_checks.check_post_html(rev.post_html, allow_first_person=False)
+        rev_critic = _critic_review_text(
+            content_type="feature",
+            draft_summary_text=f"ЗАГОЛОВОК: {rev.title}\n\n{rev.post_html}",
+            source_facts=research_notes or "Прикладная механика.",
+            det_checks=rev_chk,
+            allow_first_person=False,
+        )
+        if _compute_combined_score(rev_critic, rev_chk) >= best_score:
+            best, best_score = rev, _compute_combined_score(rev_critic, rev_chk)
 
-    data["title"] = label_prefix_re.sub("", data["title"]).strip()
-    data["poll_question"] = label_prefix_re.sub("", data["poll_question"]).strip()
-    data["poll_options"] = [
-        option_prefix_re.sub("", opt).strip()[:85]
-        for opt in data.get("poll_options", [])
-        if opt and opt.strip()
-    ]
-    # Убираем вложенные скобки, если модель случайно их вставила
-    for field in ("setup_post_html", "answer_post_html", "poll_question"):
-        data[field] = re.sub(r"\(([^()]*)\(([^()]*)\)([^()]*)\)", r"(\1— \2\3)", data[field])
-    return data
+    out = best.model_dump()
+    out["editorial_score"] = best_score
+    return out
+
+
+# --- Еженедельная рубрика: Опрос по реальному кейсу (четверг) ---
 
 
 def generate_blind_test(recent_topics: list[str]) -> dict:
-    """Генерирует связку из контекста, чистого опроса по жесткому регламенту и разбора под спойлером."""
-    system_instruction = (
-        "Ты — владелец сильного бизнес-блога в Telegram. "
-        "Пишешь как живой предприниматель: простыми словами, без канцелярита («гибкие альтернативы», «процесс знакомства»), "
-        "без падежных ошибок и без школьных скобок. "
-        "Делаешь короткие кейсы-головоломки на 15 секунд: сначала понятная история, потом чистый опрос, потом ответ под спойлером.\n"
-        f"{BANNED_CLICHES}\n{HTML_RULES}"
-    )
+    """Генерирует задачу-опрос по жёсткому регламенту, опираясь на реальный A/B-кейс через Perplexity."""
     avoid = "\n".join(f"- {t}" for t in recent_topics) if recent_topics else "пока пусто"
-    prompt = f"""Придумай один реальный A/B-кейс из практики удержания клиентов, повторных продаж, ценообразования, CRM или онбординга (НЕ повторяй темы и механики из списка ниже!).
 
-УЖЕ БЫЛО (нельзя повторять даже под другим соусом):
+    real_case_notes = ""
+    if llm_client.has_polza() and config.ENABLE_WEB_RESEARCH:
+        res = llm_client.web_research(
+            query=(
+                "Find ONE real, documented A/B test or controlled experiment on customer retention, LTV, "
+                "churn reduction, pricing, paywall, onboarding, or repeat purchases with a surprising winner "
+                "and exact % result. Avoid repeating: "
+                + (", ".join(recent_topics[-8:]) if recent_topics else "none")
+            ),
+            system_instruction="Return concise factual summary: business type, problem, exact variants tested, winner, % lift, why it worked, source URL.",
+            deep=False,
+            max_tokens=700,
+        )
+        real_case_notes = res.get("text", "")
+
+    bible = load_voice_bible()
+    system = (
+        "Ты — владелец сильного бизнес-блога в Telegram. "
+        "Пишешь как живой предприниматель: простыми словами, без канцелярита и школьных скобок. "
+        "Делаешь короткие кейсы-головоломки на 15 секунд: понятная история -> чистый самодостаточный опрос -> разбор под спойлером.\n\n"
+        f"{HTML_TECH_RULES}\n\n{bible}"
+    )
+    prompt = f"""Собери связку из контекста, опроса и ответа по ЖЁСТКОМУ РЕГЛАМЕНТУ из Voice Bible.
+
+УЖЕ БЫЛО (нельзя повторять):
 {avoid}
 
-ЖЁСТКИЙ РЕГЛАМЕНТ ОФОРМЛЕНИЯ (соблюдать дословно):
+{"РЕАЛЬНЫЙ A/B-КЕЙС ДЛЯ ОСНОВЫ (Perplexity):\n" + real_case_notes if real_case_notes else "Опирайся на типичный, реалистичный и честный кейс из практики удержания/LTV."}
 
-1) setup_post_html (ПЕРВЫЙ пост — идёт ДО опроса, 3 коротких абзаца):
-   - Абзац 1: конкретный бизнес и живая боль в цифрах (например: «В онлайн-школе 45% учеников бросали курс на 3-м уроке» или «В доставке еды половина новых клиентов не возвращалась за вторым заказом»). Пиши от третьего лица («команда сервиса», «ребята из проекта»), НЕ пиши «мы решили», чтобы не приписывать чужой бизнес автору канала.
-   - Абзац 2: какие именно 2 (или 3) решения проверили — НАЗОВИ ИХ КОНКРЕТНО, без абстрактных слов вроде «гибкие альтернативы» или «мотивационные триггеры»!
-   - Абзац 3: «Как думаете, что принесло больше денег? Проголосуйте ниже 👇»
-   - ЗАПРЕЩЕНО: слово «Слепой тест», вложенные скобки, словарные определения базовых терминов.
+Проверь перед выдачей:
+1) setup_post_html — 3 коротких абзаца от третьего лица, без слова «Слепой тест» и без вложенных скобок.
+2) poll_question — до 150 символов, понятен ДАЖЕ без верхнего поста, БЕЗ перечисления вариантов ответа внутри вопроса и БЕЗ «Слепой тест:».
+3) poll_options — 2 или 3 варианта (15-55 символов), БЕЗ префиксов «Вариант А/Б/1.», одинаковая грамматика и близкая длина.
+4) answer_post_html — строка 1: <b>Что сработало на самом деле (жми после ответа):</b>\nстрока 2: <tg-spoiler>Победил [точный вариант] — [+цифра]. Живое объяснение психологии на 2-3 предложения.</tg-spoiler>"""
 
-2) poll_question (ВОПРОС ОПРОСА — до 150 символов):
-   - 1–2 коротких предложения: мини-контекст бизнеса + прямой вопрос («Что сильнее подняло... / Что принесло больше...»).
-   - Вопрос должен быть на 100% понятен даже отдельно от верхнего поста.
-   - ЗАПРЕЩЕНО: писать «Слепой тест:», перечислять сами варианты внутри вопроса («Вариант А — ..., Вариант Б — ...»).
-
-3) poll_options (2 или 3 ВАРИАНТА ОТВЕТА — каждый 15–55 символов):
-   - ЗАПРЕЩЕНЫ префиксы «Вариант А:», «Вариант Б:», «1.», «А)».
-   - ЕДИНАЯ ГРАММАТИКА И ДЛИНА: все варианты отвечают на вопрос одной и той же формой речи и примерно равны по длине. Все звучат правдоподобно.
-   - Эталон хорошего опроса:
-     • Вопрос: «В доставке роллов половина новичков не делает второй заказ. Что сработало лучше на 14-й день?»
-     • Вариант 1: «Промокод на скидку 20%»
-     • Вариант 2: «Подарочный ролл к заказу от 1500 ₽»
-     • Вариант 3: «Обычное напоминание без бонуса»
-
-4) answer_post_html (ТРЕТИЙ пост — идёт ПОСЛЕ опроса, БЕЗ пересказа задачи!):
-   - Строка 1: <b>Что сработало на самом деле (жми после ответа):</b>
-   - Строка 2: <tg-spoiler>Победил [точный вариант] — [+цифра]. Живое грамотное объяснение на 2–3 предложения, почему так сработала психология покупателя и как это повторить у себя.</tg-spoiler>
-
-Проверь русский язык на идеальное согласование падежей и отсутствие «роботизированных» фраз перед ответом."""
-
-    res: BlindTestResult = _run_structured_interaction(
-        system_instruction=system_instruction,
-        user_input=prompt,
+    best_raw: BlindTestResult = llm_client.structured_completion(
+        role="writer_poll",
+        system_instruction=system,
+        user_prompt=prompt,
         schema_cls=BlindTestResult,
-        thinking_level="medium",
+        models=_writer_models(),
+        max_tokens=2000,
+        gemini_thinking="medium",
     )
-    return _sanitize_poll_payload(res)
+    best = _sanitize_poll_payload(best_raw.model_dump())
+    best_chk = editorial_checks.check_poll_bundle(
+        best["setup_post_html"], best["poll_question"], best["poll_options"], best["answer_post_html"]
+    )
+    critic = _critic_review_text(
+        content_type="poll_case",
+        draft_summary_text=(
+            f"ПОСТ ДО ОПРОСА:\n{best['setup_post_html']}\n\n"
+            f"ВОПРОС ОПРОСА:\n{best['poll_question']}\n\n"
+            f"ВАРИАНТЫ:\n" + "\n".join(f"- {o}" for o in best["poll_options"]) + "\n\n"
+            f"ОТВЕТ ПОСЛЕ ОПРОСА:\n{best['answer_post_html']}"
+        ),
+        source_facts=real_case_notes or "Проверь реалистичность цифр, согласование падежей и понятность вопроса БЕЗ контекста.",
+        det_checks=best_chk,
+        allow_first_person=False,
+    )
+    best_score = _compute_combined_score(critic, best_chk)
+    logger.info(f"[editorial] Poll раунд 1: score={best_score}/100 (hard_errors={len(best_chk['hard_errors'])})")
+
+    if (best_score < config.EDITORIAL_QUALITY_THRESHOLD or not best_chk["passed"]) and config.MAX_REWRITE_ROUNDS > 0:
+        rev_raw: BlindTestResult = llm_client.structured_completion(
+            role="writer_poll_rewrite",
+            system_instruction=system,
+            user_prompt=(
+                f"Исправь опрос и оба поста, закрыв ВСЕ замечания:\n\n"
+                f"ТЕКУЩИЙ ВАРИАНТ:\n{best}\n\n"
+                f"АВТОПРОВЕРКИ:\n{_format_checks_feedback(best_chk)}\n\n"
+                f"КРИТИКА:\n{critic.critique_memo}"
+            ),
+            schema_cls=BlindTestResult,
+            models=_writer_models(),
+            max_tokens=2000,
+            gemini_thinking="medium",
+        )
+        rev = _sanitize_poll_payload(rev_raw.model_dump())
+        rev_chk = editorial_checks.check_poll_bundle(
+            rev["setup_post_html"], rev["poll_question"], rev["poll_options"], rev["answer_post_html"]
+        )
+        rev_critic = _critic_review_text(
+            content_type="poll_case",
+            draft_summary_text=(
+                f"ПОСТ ДО ОПРОСА:\n{rev['setup_post_html']}\n\n"
+                f"ВОПРОС ОПРОСА:\n{rev['poll_question']}\n\n"
+                f"ВАРИАНТЫ:\n" + "\n".join(f"- {o}" for o in rev["poll_options"]) + "\n\n"
+                f"ОТВЕТ ПОСЛЕ ОПРОСА:\n{rev['answer_post_html']}"
+            ),
+            source_facts=real_case_notes or "Проверь реалистичность цифр и понятность вопроса без контекста.",
+            det_checks=rev_chk,
+            allow_first_person=False,
+        )
+        rev_score = _compute_combined_score(rev_critic, rev_chk)
+        logger.info(f"[editorial] Poll после переписи: score={rev_score}/100 (было {best_score}/100)")
+        if rev_score >= best_score:
+            best, best_score = rev, rev_score
+
+    best["editorial_score"] = best_score
+    return best
+
+
+# --- Еженедельный воскресный дайджест ---
 
 
 def generate_weekly_digest(published_posts: list[dict]) -> dict:
-    """Собирает еженедельный LTV-дайджест из лучших публикаций за неделю."""
-    system_instruction = (
+    """Собирает плотный воскресный LTV-дайджест из материалов недели."""
+    bible = load_voice_bible()
+    system = (
         "Ты — редактор делового канала о повторных продажах, LTV и AI-маркетинге. "
-        "Собираешь сжатый воскресный дайджест, ради которого люди заглядывают в канал раз в неделю.\n"
-        f"{BANNED_CLICHES}\n{HTML_RULES}"
+        "Собираешь сжатый воскресный дайджест, ради которого люди заглядывают в канал раз в неделю.\n\n"
+        f"{HTML_TECH_RULES}\n\n{bible}"
     )
     items_str = "\n".join(
         f"- [{p.get('rubric', 'post')}] {p.get('title')}: {p.get('summary', '')} (url: {p.get('url') or 'в канале'})"
@@ -389,15 +866,22 @@ def generate_weekly_digest(published_posts: list[dict]) -> dict:
     prompt = f"""Вот материалы, которые вышли в канале за эту неделю:
 {items_str}
 
-Собери <b>LTV-дайджест недели</b> в Telegram HTML (до 1600 символов):
-1. Короткий заголовок: <b>📬 Главное за неделю: деньги из базы, тесты и механики</b>
-2. По 1-2 сжатые строки на каждый материал выше (что конкретно там полезного или какая цифра).
-3. Финальный блок <b>Один вывод недели</b>: самая практичная мысль в 2 предложения, с которой стоит начать понедельник."""
+Собери <b>LTV-дайджест недели</b> в Telegram HTML (до 1650 символов):
+1. Короткий заголовок: <b>Главное за неделю: деньги из базы, тесты и механики</b>
+2. По 1-2 сжатые живые строки на каждый материал (главная цифра или прикладная мысль).
+3. Финальный блок <b>Один вывод недели</b>: самая практичная мысль в 2 предложения на понедельник.
+Без воды, штампов и вопросов в конце."""
 
-    res: DigestResult = _run_structured_interaction(
-        system_instruction=system_instruction,
-        user_input=prompt,
+    res: DigestResult = llm_client.structured_completion(
+        role="writer_digest",
+        system_instruction=system,
+        user_prompt=prompt,
         schema_cls=DigestResult,
-        thinking_level="low",
+        models=_writer_models(),
+        max_tokens=1800,
+        gemini_thinking="low",
     )
+    chk = editorial_checks.check_post_html(res.post_html, allow_first_person=False)
+    if not chk["passed"]:
+        logger.warning(f"[editorial] Digest warnings/errors: {chk['hard_errors']}")
     return res.model_dump()

@@ -2,11 +2,11 @@ name: Telegram Growth & Editorial Engine
 
 on:
   schedule:
-    # Пн, Ср, Пт 10:00 МСК (07:00 UTC) — поиск сильных кейсов (scout)
+    # Пн, Ср, Пт 10:00 МСК (07:00 UTC) — глубокий поиск и разбор LTV/Retention кейсов (scout)
     - cron: '0 7 * * 1,3,5'
-    # Вт 10:00 МСК (07:00 UTC) — Фича недели на внедрение
+    # Вт 10:00 МСК (07:00 UTC) — Прикладная LTV-механика на внедрение
     - cron: '0 7 * * 2'
-    # Чт 15:00 МСК (12:00 UTC) — Слепой тест (интерактивный опрос)
+    # Чт 15:00 МСК (12:00 UTC) — Опрос по реальному A/B-кейсу
     - cron: '0 12 * * 4'
     # Вс 18:00 МСК (15:00 UTC) — LTV-дайджест недели
     - cron: '0 15 * * 0'
@@ -25,6 +25,11 @@ on:
           - feature
           - blind_test
           - digest
+      dry_run:
+        description: 'Тестовый прогон без публикации в канал'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -59,12 +64,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          POLZA_AI_API_KEY: ${{ secrets.POLZA_AI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
         run: |
           EVENT_NAME="${{ github.event_name }}"
           CRON="${{ github.event.schedule }}"
           MANUAL_MODE="${{ github.event.inputs.mode }}"
+          DRY_RUN="${{ github.event.inputs.dry_run }}"
 
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             MODE="$MANUAL_MODE"
@@ -80,8 +87,13 @@ jobs:
             MODE="scout"
           fi
 
-          echo "Running scheduler.py --mode $MODE"
-          python scheduler.py --mode "$MODE"
+          EXTRA_ARGS=""
+          if [ "$DRY_RUN" = "true" ] && [ "$MODE" != "inbox" ]; then
+            EXTRA_ARGS="--dry-run"
+          fi
+
+          echo "Running scheduler.py --mode $MODE $EXTRA_ARGS"
+          python scheduler.py --mode "$MODE" $EXTRA_ARGS
 
       - name: Commit and push state changes
         run: |

@@ -15,53 +15,109 @@ else:
 # Telegram конфигурация
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID")
-# Опционально: ID личного чата с автором (для режима AI-продюсера и Voice-to-Post)
+# Опционально: ID личного чата с автором (уведомления и Voice-to-Post)
 ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID")
 
-# Настройки Gemini (SDK google-genai + Interactions API)
+# --- Polza.ai: главный шлюз профессиональной редакции (400+ моделей, оплата в рублях) ---
+POLZA_AI_API_KEY = os.getenv("POLZA_AI_API_KEY") or os.getenv("POLZA_API_KEY")
+POLZA_BASE_URL = os.getenv("POLZA_BASE_URL", "https://polza.ai/api/v1").rstrip("/")
+
+# Ролевая маршрутизация моделей (точные ID проверены по живому каталогу polza.ai/api/v1/models):
+# 1) Scout / Triage / Извлечение фактов — сверхдешёвый быстрый JSON-фильтр
+POLZA_SCOUT_MODEL = os.getenv("POLZA_SCOUT_MODEL", "deepseek/deepseek-v4.1-flash-1214")
+POLZA_SCOUT_FALLBACKS = [
+    os.getenv("POLZA_SCOUT_FALLBACK", "openai/gpt-6-luna"),
+    "google/gemini-3.8-flash",
+]
+
+# 2) Живой веб-ресёрч и фактчекинг (Perplexity Sonar)
+POLZA_RESEARCH_MODEL = os.getenv("POLZA_RESEARCH_MODEL", "perplexity/sonar")
+POLZA_DEEP_RESEARCH_MODEL = os.getenv("POLZA_DEEP_RESEARCH_MODEL", "perplexity/sonar-pro-search")
+ENABLE_WEB_RESEARCH = os.getenv("ENABLE_WEB_RESEARCH", "true").strip().lower() in ("1", "true", "yes")
+
+# 3) Писатель (лучший живой русский язык без «плохого ИИ»)
+POLZA_WRITER_MODEL = os.getenv("POLZA_WRITER_MODEL", "anthropic/claude-sonnet-5.6")
+POLZA_WRITER_FALLBACKS = [
+    os.getenv("POLZA_WRITER_FALLBACK", "openai/gpt-6.2-sol-pro"),
+    "google/gemini-4-hydrogen",
+]
+
+# 4) Red-Team Критик и LLM-судья (ДРУГОЕ семейство моделей, чтобы ловить слепые зоны Писателя!)
+POLZA_CRITIC_MODEL = os.getenv("POLZA_CRITIC_MODEL", "openai/gpt-6.2-sol-pro")
+POLZA_CRITIC_FALLBACKS = [
+    os.getenv("POLZA_CRITIC_FALLBACK", "anthropic/claude-opus-5.6"),
+    "google/gemini-4-neon",
+    "deepseek/deepseek-v4.1-flash-1214",
+]
+
+# 5) Транскрибация голосовых (Voice-to-Post)
+POLZA_STT_MODEL = os.getenv("POLZA_STT_MODEL", "openai/whisper-large-v3")
+POLZA_STT_FALLBACK = os.getenv("POLZA_STT_FALLBACK", "ai-sage/gigaam-v3")
+
+# --- Пороги редакции и контроля качества ---
+# Порог отбора исходных материалов (0-100): ниже порога статьи отсекаются
+MIN_RELEVANCE_SCORE = int(os.getenv("MIN_RELEVANCE_SCORE", "75"))
+# Порог прохождения гейта «Главреда» (Критик + автопроверки)
+EDITORIAL_QUALITY_THRESHOLD = int(os.getenv("EDITORIAL_QUALITY_THRESHOLD", "80"))
+# Сколько раз возвращать черновик Писателю на хирургическую доработку
+MAX_REWRITE_ROUNDS = int(os.getenv("MAX_REWRITE_ROUNDS", "1"))
+# Файл «Конституции вкуса» (редактируемые правила + примеры Было → Стало)
+VOICE_BIBLE_PATH = BASE_DIR / "voice_bible.md"
+
+# --- Резервный прямой Gemini API (работает, если POLZA_AI_API_KEY ещё не добавлен) ---
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
 GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.8-flash")
 GEMINI_LITE_MODEL = os.getenv("GEMINI_LITE_MODEL", "gemini-3.5-flash-lite")
 
-# Порог качества материала (0-100): ниже порога статьи отсекаются и не публикуются
-MIN_RELEVANCE_SCORE = int(os.getenv("MIN_RELEVANCE_SCORE", "75"))
-
 # Настройки базы данных
 DATABASE_PATH = os.getenv("DATABASE_PATH", str(BASE_DIR / "bot_database.db"))
 
-# Целевые поисковые запросы в Google News (строго retention, LTV, unit-экономика, без ипотеки и HR)
+# Целевые поисковые запросы в Google News — глубоко в LTV, Retention, Churn, Cohorts, Subscription & CRM
 SEARCH_KEYWORDS = [
-    '"customer retention" ("case study" OR "benchmark" OR "%") -mortgage -employee -teacher -staff',
-    '"lifetime value" (marketing OR subscription OR ecommerce OR SaaS OR CRM) -mortgage -loan -motorhome -rv',
-    '"churn rate" OR "repeat purchase" (retention OR loyalty OR cohort) marketing -employee',
-    '(CRM OR onboarding OR loyalty) ("repeat customers" OR "customer retention") AI automation',
+    '"customer retention" ("case study" OR "benchmark" OR "cohort" OR "%") -mortgage -employee -teacher -staff',
+    '"lifetime value" OR "LTV" ("CAC" OR "payback" OR "retention" OR "subscription" OR "ecommerce") -mortgage -loan -rv',
+    '"churn rate" OR "net revenue retention" OR "NRR" ("case study" OR "benchmark" OR "data") -employee',
+    '"repeat purchase" OR "cancel flow" OR "involuntary churn" OR "winback" (marketing OR DTC OR SaaS)',
+    '"paywall" OR "subscription pricing" ("LTV" OR "retention" OR "trial conversion") app OR SaaS',
+    '(CRM OR lifecycle OR onboarding) ("retention" OR "repeat customers" OR "LTV") ("AI" OR "automation")',
 ]
 
-# Проверенные профильные RSS-источники (Product Growth, Retention, Subscription LTV, CRM, CRO)
+# Запросы для глубокого живого веб-поиска через Perplexity Sonar (вытаскивает Bain, Reforge, Paddle, Klaviyo, Braze и др.)
+DEEP_RESEARCH_QUERIES = [
+    "Find 4 recent (last 30 days) in-depth case studies, benchmark reports, or data-backed essays on customer retention, LTV, cohort retention, or churn reduction in SaaS, subscription apps, or ecommerce. Only concrete numbers, real company names, and direct primary source URLs.",
+    "Find 4 recent (last 30 days) practical experiments or benchmarks on subscription paywalls, cancel flows, winback campaigns, onboarding retention, or AI-powered CRM lifecycle automation that improved repeat purchases or NRR. Prefer primary blogs and data studies with URLs.",
+]
+
+# 15 проверенных живых профильных RSS-источников (HTTP 200 проверен 2026-12-28)
 RSS_FEEDS = [
-    "https://www.lennysnewsletter.com/feed",
-    "https://chartmogul.com/blog/feed.xml",
-    "https://www.revenuecat.com/blog/rss.xml",
-    "https://clevertap.com/blog/feed/",
-    "https://www.elenaverna.com/feed",
-    "https://rss.beehiiv.com/feeds/ypPdTTDhTZ.xml",
-    "https://www.howtheygrow.co/feed",
-    "https://churnkey.co/blog/rss.xml",
-    "https://posthog.com/rss.xml",
-    "https://www.caseyaccidental.com/feed",
+    "https://www.revenuecat.com/blog/rss.xml",       # Подписки, paywall, LTV, мобильные когорты
+    "https://churnkey.co/blog/rss.xml",              # Отток, cancel flow, involuntary churn
+    "https://chartmogul.com/blog/feed.xml",          # SaaS retention, NRR, churn benchmarks
+    "https://adapty.io/blog/feed/",                  # Монетизация подписок, LTV, paywalls
+    "https://commonthreadco.com/blogs/coachs-corner.atom",  # Ecommerce DTC LTV/CAC, повторные заказы
+    "https://www.lennysnewsletter.com/feed",         # Рост продукта, активация, retention curves
+    "https://www.growthunhinged.com/feed",           # Kyle Poyar: PLG, прайсинг, NRR, expansion
+    "https://www.elenaverna.com/feed",               # PLG, retention loops, монетизация
+    "https://clevertap.com/blog/feed/",              # CRM и мобильное удержание
+    "https://useinsider.com/blog/feed/",             # Customer engagement, lifecycle, CRM
+    "https://www.onesignal.com/blog/rss/",           # Email/push lifecycle и возврат клиентов
+    "https://www.gorgias.com/blog/rss.xml",          # Ecommerce CX и повторные продажи
+    "https://newsletter.mkt1.co/feed",               # B2B SaaS GTM и экономика роста
+    "https://www.saastr.com/feed/",                  # SaaS NRR, churn, выручка с базы
+    "https://www.caseyaccidental.com/feed",          # Продуктовое удержание и growth loops
 ]
 
 
 def validate_config():
-    """Проверяет наличие обязательных параметров конфигурации."""
+    """Проверяет наличие обязательных параметров конфигурации (нужен Polza.ai ИЛИ Gemini ключ)."""
     missing = []
     if not TELEGRAM_BOT_TOKEN:
         missing.append("TELEGRAM_BOT_TOKEN")
     if not TELEGRAM_CHANNEL_ID:
         missing.append("TELEGRAM_CHANNEL_ID")
-    if not GEMINI_API_KEY:
-        missing.append("GEMINI_API_KEY")
+    if not POLZA_AI_API_KEY and not GEMINI_API_KEY:
+        missing.append("POLZA_AI_API_KEY (или GEMINI_API_KEY)")
 
     if missing:
         raise ValueError(
@@ -73,6 +129,7 @@ def validate_config():
 if __name__ == "__main__":
     try:
         validate_config()
-        print("Конфигурация успешно загружена и валидна!")
+        provider = "Polza.ai Pro Stack" if POLZA_AI_API_KEY else "Gemini Fallback"
+        print(f"Конфигурация валидна! Активный режим: {provider}")
     except ValueError as e:
         print(e)
