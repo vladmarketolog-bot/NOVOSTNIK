@@ -172,8 +172,10 @@ def record_published_post(
     editorial_score: int | None = None,
     models_used: list[str] | None = None,
     research_sources: list[str] | None = None,
+    post_html: str = "",
+    blind_test_data: dict | None = None,
 ):
-    """Фиксирует опубликованный пост любой рубрики для еженедельного дайджеста, анти-дублей и аналитики качества."""
+    """Фиксирует опубликованный пост любой рубрики для еженедельного дайджеста, анти-дублей и авто-генерации Reels."""
     state = load_editorial_state()
     entry = {
         "rubric": rubric,
@@ -189,6 +191,10 @@ def record_published_post(
         entry["models_used"] = models_used
     if research_sources:
         entry["research_sources"] = research_sources[:5]
+    if post_html:
+        entry["post_html"] = post_html[:4000]
+    if blind_test_data:
+        entry["blind_test_data"] = blind_test_data
     state["published_posts"].append(entry)
     state["last_rubric_runs"][rubric] = datetime.now().isoformat()
     save_editorial_state(state)

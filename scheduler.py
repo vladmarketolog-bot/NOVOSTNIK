@@ -410,6 +410,7 @@ def run_feature(dry_run: bool = False):
             telegram_message_id=msg_id,
             editorial_score=res.get("editorial_score"),
             models_used=stats["models"],
+            post_html=res.get("post_html", ""),
         )
         bot.notify_admin(
             f"🔧 <b>Прикладная механика опубликована</b> (редакция: <b>{res.get('editorial_score', 0)}/100</b>)\n"
@@ -450,6 +451,12 @@ def run_blind_test(dry_run: bool = False):
             telegram_message_id=poll_msg_id,
             editorial_score=res.get("editorial_score"),
             models_used=stats["models"],
+            blind_test_data={
+                "setup_post_html": res.get("setup_post_html", ""),
+                "poll_question": res.get("poll_question", ""),
+                "poll_options": res.get("poll_options", []),
+                "answer_post_html": res.get("answer_post_html", ""),
+            },
         )
         bot.notify_admin(
             f"🎯 <b>Опрос по кейсу опубликован</b> (редакция: <b>{res.get('editorial_score', 0)}/100</b>)\n"
